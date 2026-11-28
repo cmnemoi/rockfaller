@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { chooseLanguage } from "../../web/language.mjs";
+import { chooseLanguage } from "../../web/flash/language.mjs";
 
 test("the language in the address wins, so a shared link opens in that language", () => {
   assert.equal(chooseLanguage({ requested: "de", saved: "fr", browserLanguages: ["es"] }), "de");
