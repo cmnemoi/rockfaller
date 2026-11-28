@@ -1,7 +1,6 @@
-// The /pixi/ page, in Chrome: PixiJS shows exactly what the h2d layer asks to draw.
-// The page runs the debug bundle (dist/html5-test/main.js), which exposes window.rockfallerDebug.
+// The demo page (/demo/), in Chrome: PixiJS shows exactly what the h2d layer asks to draw.
+// Its bundle is built in debug, and exposes window.rockfallerDebug.
 import { test, expect } from '@playwright/test';
-import { readFile } from 'node:fs/promises';
 
 const GRIP_FRAME_TO_CATCH = 5;
 
@@ -15,9 +14,7 @@ test.beforeEach(async ({ page }) => {
       return createBufferSource.call(this);
     };
   });
-  const debugBundle = await readFile('dist/html5-test/main.js');
-  await page.route('**/pixi/main.js', (route) => route.fulfill({ body: debugBundle, contentType: 'text/javascript' }));
-  await page.goto('/pixi/');
+  await page.goto('/demo/');
   // The duck, the grip, then the title's glyphs. Like the fork's, the scene drops pointer events until its first
   // step has checked them: the first frame can be drawn before that step, when the timer starts a little under one.
   await page.waitForFunction(() => window.rockfallerDebug?.context.drawn.length > 2 && window.rockfallerDebug.scene.pendingEvents != null);

@@ -10,7 +10,7 @@ import pixi.core.Pixi.MipmapModes;
 import pixi.core.textures.BaseTexture;
 
 /**
- * Entry point of the PixiJS page (/pixi/): the game's own SpriteLib, drawn by the h2d layer on PixiJS.
+ * Entry point of the PixiJS demo page (/demo/, built for the tests only): the game's own SpriteLib, drawn by the h2d layer on PixiJS.
  * @spec html5.slb::page-plays-grip-anim
  */
 class Demo {

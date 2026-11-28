@@ -11,7 +11,7 @@ La racine mélangeait le jeu (`client/client/src`), le serveur hors ligne (`src/
 ```
 project.xml        build Flash (OpenFL), ex-client/client/application.xml + include.xml
 js.hxml            build JS (Haxe 4)
-demo.hxml          la page de démo PixiJS (/pixi/), que les tests de bout en bout pilotent
+demo.hxml          la page de démo PixiJS (/demo/), que les tests de bout en bout pilotent
 test.hxml          tests unitaires du jeu (utest)
 libs-flash.hxml    bibliothèques du build Flash, versions épinglées (ex-deps/flash.hxml)
 libs-js.hxml       bibliothèques du build JS (ex-deps/js.hxml)

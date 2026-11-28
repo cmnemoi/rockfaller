@@ -4,12 +4,12 @@ Remise en route de **Rockfaller Journey** (Motion-Twin, 2015), un jeu de puzzle 
 
 Le serveur d'origine n'existe plus. Le jeu tourne donc hors-ligne : un faux serveur local répond à sa place, et les 180 niveaux ont été reconstruits à partir d'une vidéo de partie.
 
-**Jouer dans le navigateur :** https://rockfaller.cmnemoi.com/, la version HTML5 (Haxe 4 et [PixiJS](https://pixijs.com)). La version Flash d'origine, avec [Ruffle](https://ruffle.rs), l'émulateur Flash : https://rockfaller.cmnemoi.com/flash/.
+**Jouer dans le navigateur :** https://rockfaller.cmnemoi.com/, la version HTML5 (Haxe 4 et [PixiJS](https://pixijs.com)). Le site ne sert plus la version Flash d'origine ; le build Flash reste dans le dépôt (`project.xml`).
 
 ## État
 
 - Les 180 niveaux sont jouables. 22 niveaux à gélatine ont peut-être moins de cases de gélatine que dans le jeu d'origine.
-- La progression (niveaux débloqués et meilleurs scores) est sauvegardée dans le navigateur, par le stockage local de Ruffle.
+- La progression (niveaux débloqués et meilleurs scores) est sauvegardée dans le stockage local du navigateur. Celle de la version Flash (Ruffle) est reprise au premier lancement.
 - Les mécaniques propres à certains niveaux (eau, magma, motifs, geysers) ne sont pas encore reconstruites.
 - L'éditeur de niveaux ne compile pas.
 
@@ -20,7 +20,8 @@ Prérequis : [mise](https://mise.jdx.dev). Il installe Haxe 3.2.1 et Neko 2.1 po
 ```bash
 mise run install   # bibliothèques Haxe (libs-*.hxml, dans .haxelib/) et npm
 mise run test      # tests unitaires (test.hxml) et de l'extraction des niveaux
-mise run web       # construit le site dans dist/web : la version HTML5 à /, la version Flash à /flash/
+mise run web       # construit le site dans dist/web
+mise run build     # construit le SWF de la version Flash, hors du site
 mise run test:site # tests de bout en bout (Playwright, Chrome), après mise run web
 mise run serve     # sert le site sur http://localhost:8000, et recompile la version HTML5 à chaque changement
 ```
@@ -43,7 +44,7 @@ Le site est déployé sur un VPS par une image Docker (`Dockerfile`, `.github/wo
 | `src/editor` | L'éditeur de niveaux de Motion-Twin (avec son `project.xml`). |
 | `res` | Ressources : atlas, sons, traductions, polices, données (dont `levels.json`, les 180 niveaux). |
 | `test/unit`, `test/e2e` | Tests unitaires et de bout en bout. |
-| `web` | Les pages servies telles quelles : `web/game` à `/`, `web/flash` à `/flash/`, `web/pixi` (la démo des tests et l'ancienne adresse du jeu) à `/pixi/`. |
+| `web` | Les pages servies telles quelles : `web/game` à `/`, `web/pixi` (l'ancienne adresse du jeu) à `/pixi/`, `web/demo` (la démo que pilotent les tests, hors du site déployé) à `/demo/`. |
 | `tools` | Scripts de build, reconstruction des niveaux à partir de la vidéo, des atlas de polices, sonde de performance. |
 | `docs/specs` | Specs et plans. |
 

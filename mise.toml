@@ -65,11 +65,9 @@ description = "Build the release Flash client"
 run = "bash tools/build-flash.sh client release"
 
 [tasks.web]
-description = "Assemble the web version in dist/web: the PixiJS game at /, the Flash version at /flash/"
-depends = ["build"]
+description = "Assemble the web version in dist/web: the PixiJS game at /"
 run = [
   "bash tools/build-web.sh",
-  "mise -E haxe4 exec -- haxe demo.hxml -js dist/web/pixi/main.js",
   "mise -E haxe4 exec -- haxe js.hxml",
 ]
 
@@ -84,8 +82,10 @@ description = "Measure the PixiJS version's screens in Chrome on the real GPU (n
 run = "node tools/perf.mjs"
 
 [tasks."test:site"]
-description = "Check the built site in headless Chrome: run `mise run web` first"
+description = "Check the built site in headless Chrome, with the demo page at /demo/: run `mise run web` first"
 run = [
-  "mise -E haxe4 exec -- haxe demo.hxml -debug -js dist/html5-test/main.js",
+  # The demo is not part of the site: only the tests serve it.
+  "mise -E haxe4 exec -- haxe demo.hxml",
+  "cp web/demo/index.html res/atlases/assets1.png res/atlases/assets1.xml res/atlases/taupinotron.png res/atlases/taupinotron.xml dist/web/demo/",
   "npx playwright test",
 ]

@@ -25,7 +25,7 @@ Décisions du 28 novembre 2026, prises en entretien. Inspiré de la PWA de Kadok
 ### Adresses
 
 `{#pwa::game-at-root}`
-Le jeu PixiJS s'ouvre à `/`. La version Flash reste jouable à `/flash/` jusqu'à l'étape (b).
+Le jeu PixiJS s'ouvre à `/`. La version Flash a été jouable à `/flash/` jusqu'à l'étape (b) : le site ne la construit plus.
 
 `{#pwa::old-address-redirects}`
 `/pixi/game.html?lang=en` ouvre `/?lang=en` : les liens déjà partagés gardent leur langue.
