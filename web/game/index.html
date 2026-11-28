@@ -41,6 +41,16 @@
   .loading { width: min(640px, 100%); text-align: center; }
   .loading progress { width: 60%; }
   .loading.error p { color: #ff8a7a; font-weight: bold; }
+  /* @spec pwa::install-button: discreet, in a corner, over the game until the player plays. */
+  .install {
+    position: fixed; z-index: 5; display: flex; align-items: center; gap: 4px; max-width: min(320px, 100vw - 16px);
+    top: calc(env(safe-area-inset-top) + 8px); left: calc(env(safe-area-inset-left) + 8px);
+    padding: 4px; border-radius: 8px; background: rgb(27 20 16 / 0.85); font-size: 14px;
+  }
+  .install button { font: inherit; color: inherit; border: 0; border-radius: 6px; cursor: pointer; }
+  .install-action { padding: 6px 12px; background: #b5651d; font-weight: bold; }
+  .install-steps { margin: 0; padding: 4px 6px; }
+  .install-close { padding: 4px 8px; background: none; font-size: 18px; line-height: 1; }
 </style>
 </head>
 <body>
@@ -49,6 +59,8 @@
 <script type="module">
   import { chooseLanguage } from "./language.mjs";
   import { startOnLatestVersion } from "./service-worker.mjs";
+  import { offerInstall } from "./install.mjs";
+  import { keepTheSave, keepTheScreenOn } from "./keep-save-and-screen.mjs";
 
   const SAVED_LANGUAGE_KEY = "rockfaller.language";
 
@@ -67,6 +79,9 @@
   // The game plays in the page's language: it reads it when it starts.
   document.documentElement.lang = language;
   await startOnLatestVersion();
+  keepTheSave();
+  keepTheScreenOn();
+  offerInstall(language);
   const game = document.createElement("script");
   game.src = "game.js";
   document.body.append(game);

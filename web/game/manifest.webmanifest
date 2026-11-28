@@ -14,6 +14,14 @@
   "theme_color": "#1b1410",
   "categories": ["games", "entertainment"],
   "launch_handler": { "client_mode": "focus-existing" },
+  "screenshots": [
+    { "src": "screenshots/narrow-map.jpg", "sizes": "813x1016", "type": "image/jpeg", "form_factor": "narrow", "label": "La carte du voyage vers le centre de la Terre" },
+    { "src": "screenshots/narrow-level.jpg", "sizes": "813x1016", "type": "image/jpeg", "form_factor": "narrow", "label": "Un niveau, au début de la partie" },
+    { "src": "screenshots/narrow-combo.jpg", "sizes": "813x1016", "type": "image/jpeg", "form_factor": "narrow", "label": "Un combo x4" },
+    { "src": "screenshots/narrow-laser.jpg", "sizes": "813x1016", "type": "image/jpeg", "form_factor": "narrow", "label": "Des pierres spéciales qui explosent" },
+    { "src": "screenshots/narrow-professor.jpg", "sizes": "813x974", "type": "image/jpeg", "form_factor": "narrow", "label": "Le professeur et son robot" },
+    { "src": "screenshots/wide-game.jpg", "sizes": "1920x1080", "type": "image/jpeg", "form_factor": "wide", "label": "La carte, un combo et des pierres spéciales" }
+  ],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

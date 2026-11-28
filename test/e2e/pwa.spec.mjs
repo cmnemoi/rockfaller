@@ -84,3 +84,51 @@ test('in a landscape window, the game takes the whole height, centred', async ({
   expect(box.width).toBeCloseTo(600, 0);
   expect(box.x).toBeCloseTo((1280 - 600) / 2, 0);
 });
+
+/** @spec pwa::install-button */
+test('when the browser can install the game, a button offers it, and asks the browser', async ({ page }) => {
+  await page.goto('/?lang=fr');
+  await page.evaluate(() => {
+    const offer = new Event('beforeinstallprompt', { cancelable: true });
+    offer.prompt = () => { window.installPrompted = true; return Promise.resolve(); };
+    offer.userChoice = Promise.resolve({ outcome: 'accepted' });
+    window.dispatchEvent(offer);
+  });
+
+  await page.getByRole('button', { name: 'Installer' }).click();
+
+  expect(await page.evaluate(() => window.installPrompted)).toBe(true);
+  await expect(page.getByRole('button', { name: 'Installer' })).toHaveCount(0);
+});
+
+test.describe('on an iPhone', () => {
+  test.use({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1' });
+
+  /** @spec pwa::install-button */
+  test('the game shows how to install it from the Share menu, until the player closes it', async ({ page }) => {
+    await page.goto('/?lang=fr');
+    await expect(page.getByText('Sur l’écran d’accueil')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Fermer' }).click();
+    await page.reload();
+
+    await expect(page.locator('canvas')).toHaveCount(1, { timeout: 30000 });
+    await expect(page.getByText('Sur l’écran d’accueil')).toHaveCount(0);
+  });
+});
+
+/** @spec pwa::save-kept */
+test('the game asks to keep its save, and to keep the screen on', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.asked = [];
+    navigator.storage.persist = () => { window.asked.push('persist'); return Promise.resolve(true); };
+    Object.defineProperty(navigator, 'wakeLock', { value: { request: (type) => {
+      window.asked.push(`wakeLock ${type}`);
+      return Promise.resolve({ addEventListener() {} });
+    } } });
+  });
+
+  await page.goto('/?lang=fr');
+
+  await expect.poll(() => page.evaluate(() => window.asked)).toEqual(expect.arrayContaining(['persist', 'wakeLock screen']));
+});

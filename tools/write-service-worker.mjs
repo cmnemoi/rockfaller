@@ -9,8 +9,8 @@ import { fileURLToPath } from "node:url";
 const SITE = "dist/web";
 const WORKER = "sw.js";
 const WORKER_SOURCE = "web/game/sw.js";
-/** The worker does not keep itself; the demo is served by the tests only (mise run test:site). */
-const NOT_KEPT = [WORKER, "demo/"];
+/** The worker does not keep itself; the screenshots are for the install dialog, online; the demo is the tests' only. */
+const NOT_KEPT = [WORKER, "screenshots/", "demo/"];
 const REVISION_LENGTH = 16;
 
 /** The files the service worker keeps, by their address from the root, and the version they make together. */

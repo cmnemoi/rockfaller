@@ -57,7 +57,10 @@ Une nouvelle version se télécharge en fond. Elle s'applique au lancement suiva
 Le canevas occupe le plus grand rectangle 640 × 768 possible dans la fenêtre, hors zones sûres. Pas de « tirer pour rafraîchir » ni de défilement.
 
 `{#pwa::install-button}`
-Quand le navigateur propose l'installation (`beforeinstallprompt`), un bouton discret « Installer » apparaît par-dessus le jeu ; il disparaît une fois l'application installée. Sur iPhone et iPad hors application installée, il explique « Partager, puis Sur l'écran d'accueil ».
+Quand le navigateur propose l'installation (`beforeinstallprompt`), un bouton discret « Installer » apparaît dans un coin, par-dessus le jeu. Sur iPhone et iPad, hors application installée, un texte explique « Partager, puis Sur l'écran d'accueil ». L'offre part dès que le joueur touche le jeu, et revient au lancement suivant ; plus jamais une fois l'application installée, ou une fois fermée par sa croix.
+
+`{#pwa::screenshots}`
+La fenêtre d'installation montre les captures d'origine de Motion-Twin (`www/img/screens`, retrouvées dans l'historique) : cinq en portrait, et une composition de trois en paysage pour les ordinateurs. Le service worker ne les garde pas : elles ne servent qu'en ligne.
 
 `{#pwa::save-kept}`
 Le jeu demande `navigator.storage.persist()` au lancement, et garde l'écran allumé (Wake Lock) tant que la page est visible. Un refus ou une absence de ces API ne change rien au jeu.

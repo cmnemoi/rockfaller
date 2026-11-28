@@ -23,9 +23,9 @@ test("every file of the site is kept, by its address from the root", async () =>
   assert.deepEqual(files.map((file) => file.url), ["assets/design.png", "index.html", "sfx/WIN.mp3"]);
 });
 
-/** @spec pwa::offline: the worker does not keep itself, nor the demo only the tests serve */
-test("the service worker and the tests' demo are not kept", async () => {
-  const site = await siteWith({ "index.html": "", "sw.js": "", "demo/main.js": "" });
+/** @spec pwa::offline: the worker does not keep itself, nor what is useless offline */
+test("the service worker, the install dialog's screenshots and the tests' demo are not kept", async () => {
+  const site = await siteWith({ "index.html": "", "sw.js": "", "screenshots/narrow-map.jpg": "", "demo/main.js": "" });
 
   const { files } = await precacheList(site);
 
