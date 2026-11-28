@@ -18,7 +18,7 @@ Décisions du 28 novembre 2026, prises en entretien. Inspiré de la PWA de Kadok
 | 4 | Hors ligne | Le service worker met tout le jeu en cache à l'installation. Écrit à la main, sans Workbox : le site n'est pas construit par Vite. |
 | 5 | Affichage | Plein écran, repli `standalone`. Portrait. Le canevas garde ses proportions (640 × 768) dans les zones sûres. |
 | 6 | Extras | `navigator.storage.persist()`, Wake Lock en partie, bouton « Installer » (et instructions sur iPhone), captures pour la fenêtre d'installation. Pas de raccourcis ni de partage. |
-| 7 | Manifeste | `lang: fr`, « Rockfaller Journey », nom court « Rockfaller », couleur `#1b1410`. Les icônes sont celles de Motion-Twin, retrouvées dans l'historique (`assets/img/iOS`). |
+| 7 | Manifeste | `lang: fr`, « Rockfaller Journey », nom court « Rockfaller », couleur `#05060b` (la nuit de la page d'origine). Les icônes sont celles de Motion-Twin, retrouvées dans l'historique (`assets/img/iOS`). |
 
 ## Règles
 
@@ -53,8 +53,11 @@ Après une première visite, le jeu se lance et se joue sans réseau. Le service
 `{#pwa::update-between-games}`
 Une nouvelle version se télécharge en fond. Elle s'applique au lancement suivant, jamais en pleine partie : le service worker n'appelle pas `skipWaiting` de lui-même. L'ancien cache est supprimé quand la nouvelle version prend la main.
 
+`{#pwa::original-page}`
+La page est celle de Motion-Twin, comme pour la version Flash : fond de nuit, menu (Jouer, Code source, Licence), drapeaux des six langues au-dessus du jeu, pied de page. Le canevas du jeu prend la place du lecteur Ruffle, aux mêmes proportions (640 × 768). Un drapeau recharge le jeu dans sa langue.
+
 `{#pwa::fits-the-screen}`
-Le canevas occupe le plus grand rectangle 640 × 768 possible dans la fenêtre, hors zones sûres. Pas de « tirer pour rafraîchir » ni de défilement.
+Dans le navigateur, la page garde la mise en page d'origine, sur téléphone aussi : le jeu prend la largeur de la page, sans défilement horizontal. Installée, l'application ne montre que les drapeaux et le jeu, le plus grand possible hors zones sûres, sans « tirer pour rafraîchir ».
 
 `{#pwa::install-button}`
 Quand le navigateur propose l'installation (`beforeinstallprompt`), un bouton discret « Installer » apparaît dans un coin, par-dessus le jeu. Sur iPhone et iPad, hors application installée, un texte explique « Partager, puis Sur l'écran d'accueil ». L'offre part dès que le joueur touche le jeu, et revient au lancement suivant ; plus jamais une fois l'application installée, ou une fois fermée par sa croix.

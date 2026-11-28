@@ -63,26 +63,37 @@ test('after a first visit, the game starts and plays without network', async ({ 
 async function canvasBoxIn(page, viewport) {
   await page.setViewportSize(viewport);
   await page.goto('/?lang=fr');
-  await expect(page.locator('canvas')).toHaveCount(1, { timeout: 30000 });
-  return page.locator('canvas').boundingBox();
+  await expect(page.locator('#game canvas')).toHaveCount(1, { timeout: 30000 });
+  return page.locator('#game canvas').boundingBox();
 }
 
-/** @spec pwa::fits-the-screen */
-test('on a phone, the game takes the whole width, without scrolling', async ({ page }) => {
-  const box = await canvasBoxIn(page, { width: 390, height: 844 });
+/** @spec pwa::original-page */
+test('the game shows in Motion-Twin\'s page, with its menu and its flags, where Ruffle was', async ({ page }) => {
+  const box = await canvasBoxIn(page, { width: 1280, height: 720 });
 
-  expect(box.width).toBeCloseTo(390, 0);
-  expect(box.height).toBeCloseTo(390 * 768 / 640, 0);
-  expect(await page.evaluate(() => document.scrollingElement.scrollHeight)).toBeLessThanOrEqual(844);
+  await expect(page.getByRole('link', { name: 'Jouer' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'English' })).toBeVisible();
+  expect(box.width / box.height).toBeCloseTo(640 / 768, 2);
+  expect(box.y + box.height).toBeLessThanOrEqual(720);
+});
+
+/** @spec pwa::original-page: a flag reloads the game in its language */
+test('a flag switches the game to its language', async ({ page }) => {
+  await page.goto('/?lang=fr');
+
+  await page.getByRole('link', { name: 'Deutsch' }).click();
+
+  await expect(page).toHaveURL('/?lang=de');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  await expect(page.getByRole('link', { name: 'Spielen' })).toBeVisible();
 });
 
 /** @spec pwa::fits-the-screen */
-test('in a landscape window, the game takes the whole height, centred', async ({ page }) => {
-  const box = await canvasBoxIn(page, { width: 1280, height: 720 });
+test('on a phone, the game takes the width of the page, without scrolling sideways', async ({ page }) => {
+  const box = await canvasBoxIn(page, { width: 390, height: 844 });
 
-  expect(box.height).toBeCloseTo(720, 0);
-  expect(box.width).toBeCloseTo(600, 0);
-  expect(box.x).toBeCloseTo((1280 - 600) / 2, 0);
+  expect(box.width).toBeCloseTo(390 - 2 * 16, 0);
+  expect(await page.evaluate(() => document.scrollingElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
 /** @spec pwa::install-button */
