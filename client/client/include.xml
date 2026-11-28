@@ -5,10 +5,8 @@
 	<assets path="../../res/sfx" include="*.mp3" rename="" unless="cpp" />
 	<assets path="../../res/sfx" include="*.ogg" rename="" if="cpp" />
 
-	<source path="." />
-	<source path="src" />
-	<source path=".." />
-	<source path="../../src/com" />
+	<source path="../../src/game" />
+	<source path="../../src/server" />
 	<source path="../../res" />
 	<source path="../../res/data" />
 	

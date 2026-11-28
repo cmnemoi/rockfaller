@@ -70,7 +70,7 @@ SPRITES = {
     "roc": ["roc", "rocOver"],
     "sand": ["sand", "sandOver"],
     "vegeta": ["vegeta", "vegetaOver"],
-    # The other pieces the level editor can place (client/levelEditor/src/mod/ModAssets.hx).
+    # The other pieces the level editor can place (src/editor/mod/ModAssets.hx).
     # The number is the TypeRock parameter, which Common.GET_HSID_FROM_TYPEROCK turns into the sprite name.
     "bubble": ["bubble"],
     "block3": ["blocBreak00"],

@@ -30,7 +30,7 @@
 	
 	<assets path="../../res/fonts" rename="" />
 	<assets path="../../res/atlases" rename="" exclude="loading.swf" />
-	<assets path="../../src/com" rename="com" />
+	<assets path="../../src/server" rename="com" />
 	
 	<source path="../../res/atlases" />
 	<include path="." />

@@ -11,7 +11,7 @@ import progress.ProgressJson;
 /**
  * Checks the player's progress: unlocking levels, keeping best scores, and saving
  * them through the offline server.
- * Run: haxe -cp . -cp src/com -D version2_1 -resource res/data/levels.json@levels -main tools.ProgressCheck --interp
+ * Run: haxe -cp . -cp src/server -D version2_1 -resource res/data/levels.json@levels -main tools.ProgressCheck --interp
  */
 class ProgressCheck {
 	static inline var LAST_LEVEL = 180;

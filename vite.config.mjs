@@ -5,7 +5,7 @@ import { spawn } from 'node:child_process';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
-const HAXE_SOURCES = ['client', 'html5/src', 'src/com', 'data'];
+const HAXE_SOURCES = ['src', 'res/data'];
 const GAME = resolve('dist/web/pixi/game.js');
 
 function rebuildGameOnHaxeChange() {

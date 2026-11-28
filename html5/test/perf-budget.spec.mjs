@@ -33,7 +33,7 @@ test('with ?perf, the meter shows the rendered frames per second', async ({ page
   await expect(page.locator('#perf-meter')).toContainText(/\d+ images\/s/, { timeout: 5000 });
 });
 
-// A progress with level 5 unlocked: the game opens on the map (see src/com/progress/ProgressJson.hx).
+// A progress with level 5 unlocked: the game opens on the map (see src/server/progress/ProgressJson.hx).
 const LEVEL_5_UNLOCKED = JSON.stringify({ version: 1, unlockedLevel: 5, bestScores: { 1: 5000, 2: 5000, 3: 5000, 4: 5000 },
   tutorialsSeen: [1, 2, 3, 4, 5], inventory: { pickaxes: 1, loots: {} } });
 const LOGIN_CLOSE = [606, 60];

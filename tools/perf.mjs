@@ -10,7 +10,7 @@ const options = parseOptions(process.argv.slice(2));
 const PORT = 4175;
 const PAGE = `http://127.0.0.1:${PORT}/pixi/game.html?lang=fr&perf`;
 const CANVAS_ORIGIN = 16; // game.html's body padding
-// A progress with level 5 unlocked: the map and level 5 are reachable (see src/com/progress/ProgressJson.hx).
+// A progress with level 5 unlocked: the map and level 5 are reachable (see src/server/progress/ProgressJson.hx).
 const LEVEL_5_UNLOCKED = JSON.stringify({ version: 1, unlockedLevel: 5, bestScores: { 1: 5000, 2: 5000, 3: 5000, 4: 5000 },
   tutorialsSeen: [1, 2, 3, 4, 5], inventory: { pickaxes: 1, loots: {} } });
 // Game coordinates of what the probe clicks.

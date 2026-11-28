@@ -5,7 +5,7 @@ import Common;
 
 /**
  * Checks the offline server on the levels extracted from the playthrough.
- * Run: haxe -cp . -cp src/com -D version2_1 -resource res/data/levels.json@levels -main tools.ProtocolCheck --interp
+ * Run: haxe -cp . -cp src/server -D version2_1 -resource res/data/levels.json@levels -main tools.ProtocolCheck --interp
  */
 class ProtocolCheck {
 	static function main() {

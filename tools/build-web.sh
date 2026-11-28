@@ -37,7 +37,7 @@ mkdir -p "$site/pixi"
 pixi="node_modules/pixi.js/dist/browser/pixi.min.js"
 [ -f "$pixi" ] || { echo "missing $pixi: run npm ci (mise run install)" >&2; exit 1; }
 sed '/^\/\/# sourceMappingURL=/d' "$pixi" > "$site/pixi/pixi.min.js"
-# The game's assets, under the ids the game asks for (see html5/src/AssetManifest.hx).
+# The game's assets, under the ids the game asks for (see src/html5/AssetManifest.hx).
 mkdir -p "$site/pixi/assets/data" "$site/pixi/assets/assets"
 cp -R res/atlases/. "$site/pixi/assets/"
 cp res/data/loot.json "$site/pixi/assets/data/"

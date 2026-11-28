@@ -1,8 +1,8 @@
 # The game, built for the browser: run in html5/ through mise (Haxe 4.3.7).
 # The game's folders come first: common.hxml's src comes last and wins.
 -cp ../res
--cp ../client/client/src
--cp ../src/com
+-cp ../src/game
+-cp ../src/server
 -cp ../res/data
 -cp ../res/atlases
 -lib castle
