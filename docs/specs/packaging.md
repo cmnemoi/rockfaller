@@ -27,7 +27,7 @@ Décisions du 28 novembre 2026, prises en entretien. Ce document est le plan ; c
 | 12 | Versions | **SemVer pour les bibliothèques**, à partir de `0.1.0` ; **CalVer pour le jeu** (`2026.11.0`). |
 | 13 | Tests et specs | Ils suivent le code dans les nouveaux dépôts, avec leur CI. Les tests des bibliothèques passent sur un **vrai framework**, [utest](https://lib.haxe.org/p/utest/), en Haxe 4 (Node et `--interp`). Rockfaller garde les tests du jeu et les tests Playwright de bout en bout. |
 | 14 | GitHub Pages | **Retiré** quand le VPS tourne. |
-| 15 | Domaine | `rockfaller.cmnemoi.com`, port local 8170 dans `apps.yml`. |
+| 15 | Domaine | `rockfaller.cmnemoi.com`, port local 8190 dans `apps.yml` (8170 et 8180 sont pris par emush et site). |
 | 16 | Ordre | Celui des étapes ci-dessous. |
 
 ## Architecture visée
@@ -118,23 +118,16 @@ Dans ce dépôt :
 - `compose.prod.yaml`, comme celui de `monster-hotel` : le service `website`, l'image `ghcr.io/cmnemoi/rockfaller:${IMAGE_TAG}`, le port 8080 exposé.
 - `.github/workflows/image.yml` : construit l'image, vérifie qu'elle sert la page Flash, la page du jeu et leurs scripts, la publie sur ghcr.io (étiquettes `sha-…` et `main`), puis déploie par SSH. Le déploiement attend la variable de dépôt `DEPLOY_TO_VPS` à `true`.
 
-À faire sur le PC qui a les accès Ansible, dans l'ordre :
-1. **`my-vps`, `group_vars/all/main.yml`** : ajouter l'appli, puis `mise exec -- ansible-lint`, `ansible-playbook apps.yml --check --diff`, et `ansible-playbook apps.yml`.
-   ```yaml
-     - name: rockfaller
-       repository: https://github.com/cmnemoi/rockfaller
-       deployed_by: github-actions
-       routes:
-         - domain: rockfaller.cmnemoi.com
-           port: 8170
-           service: website
-           container_port: 8080
-   ```
-   Vérifier d'abord que le port 8170 est libre dans la liste.
-2. **DNS** : `rockfaller.cmnemoi.com` vers le VPS, si aucun enregistrement générique ne le couvre déjà.
-3. **GitHub, dépôt `cmnemoi/rockfaller`** : les secrets `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` et `VPS_PORT`, comme pour `monster-hotel` (la clé de déploiement que `apps.yml` crée), puis la variable `DEPLOY_TO_VPS` à `true`.
-4. **ghcr.io** : après la première publication, rendre le paquet `rockfaller` public, ou donner au VPS de quoi s'y connecter, comme pour `monster-hotel`.
-5. **Relancer le workflow `Image`** sur `main`, puis ouvrir `https://rockfaller.cmnemoi.com/pixi/game.html`.
+Fait le 28 novembre 2026, sur le PC qui a les accès Ansible :
+- `my-vps` (commit `0ca5e06`, pas encore poussé) : l'appli `rockfaller` dans `group_vars/all/main.yml` (`rockfaller.cmnemoi.com`, port 8190, service `website`, port de conteneur 8080), sa clé de déploiement `files/ssh/deploy/rockfaller.pub`, et la ligne du plan d'adressage. `ansible-lint` passe ; `apps.yml --check` ne change que `rockfaller`.
+- Le DNS de `rockfaller.cmnemoi.com` pointe déjà vers le VPS.
+- Dépôt `cmnemoi/rockfaller` : secrets `VPS_HOST`, `VPS_PORT`, `VPS_USER` (`rockfaller`) et `VPS_SSH_KEY` (la clé privée de déploiement, effacée du poste).
+
+Reste, à lancer par toi (le garde-fou de Claude Code bloque l'application d'Ansible sur la production) :
+1. `cd ~/code/my-vps && mise exec -- ansible-playbook apps.yml --diff`, puis `git push`.
+2. `gh variable set DEPLOY_TO_VPS --body true -R cmnemoi/rockfaller`, puis relancer le workflow `Image` sur `main`.
+3. Si le VPS ne peut pas tirer l'image : rendre public le paquet `ghcr.io/cmnemoi/rockfaller` (réglages du paquet sur GitHub), comme les autres applis.
+4. Ouvrir `https://rockfaller.cmnemoi.com/pixi/game.html`.
 
 ### 6. Le devcontainer — fait
 
