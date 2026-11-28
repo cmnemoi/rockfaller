@@ -124,8 +124,8 @@ Fait le 28 novembre 2026, sur le PC qui a les accès Ansible :
 - Dépôt `cmnemoi/rockfaller` : secrets `VPS_HOST`, `VPS_PORT`, `VPS_USER` (`rockfaller`) et `VPS_SSH_KEY` (la clé privée de déploiement, effacée du poste).
 
 Reste, à lancer par toi (le garde-fou de Claude Code bloque l'application d'Ansible sur la production) :
-1. `cd ~/code/my-vps && mise exec -- ansible-playbook apps.yml --diff`, puis `git push`.
-2. `gh variable set DEPLOY_TO_VPS --body true -R cmnemoi/rockfaller`, puis relancer le workflow `Image` sur `main`.
+1. `cd ~/code/my-vps && mise exec -- ansible-playbook apps.yml --diff`, puis `git push`. Puis `mise exec -- ansible-playbook bootstrap.yml --diff` : le rôle `ssh` y ajoute l'utilisateur de l'appli à `AllowUsers` ; sans lui, sshd refuse la clé de déploiement.
+2. `gh variable set DEPLOY_TO_VPS --body true -R cmnemoi/rockfaller`, puis relancer le workflow `Image` sur `main` (une relance à la main publie et déploie aussi).
 3. Si le VPS ne peut pas tirer l'image : rendre public le paquet `ghcr.io/cmnemoi/rockfaller` (réglages du paquet sur GitHub), comme les autres applis.
 4. Ouvrir `https://rockfaller.cmnemoi.com/pixi/game.html`.
 
