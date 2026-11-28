@@ -67,11 +67,11 @@ Le jeu demande `navigator.storage.persist()` au lancement, et garde l'écran all
 
 ## Étapes
 
-1. PixiJS à `/`, Flash à `/flash/`, redirection de `/pixi/game.html`. Le jeu choisit sa langue.
-2. Migration des sauvegardes Ruffle.
-3. Le site ne construit plus Flash ni Ruffle ; la démo sort du site déployé.
-4. Un seul `mise.toml` (Haxe 4) et `build.hxml`.
-5. Manifeste et icônes.
-6. Service worker hors ligne, mise à jour entre deux parties.
-7. Affichage plein écran et zones sûres.
-8. Bouton « Installer », `persist()`, Wake Lock, captures.
+1. PixiJS à `/`, Flash à `/flash/`, redirection de `/pixi/game.html`. Le jeu choisit sa langue. — fait
+2. Migration des sauvegardes Ruffle. — fait
+3. Le site ne construit plus Flash ni Ruffle ; la démo sort du site déployé. — fait
+4. Un seul `mise.toml` (Haxe 4) et `build.hxml`. — fait
+5. Manifeste et icônes. — fait
+6. Service worker hors ligne, mise à jour entre deux parties. — fait
+7. Affichage plein écran et zones sûres. — fait
+8. Bouton « Installer », `persist()`, Wake Lock, captures. — fait
