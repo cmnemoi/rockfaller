@@ -14,7 +14,7 @@ common.hxml
 -D resourcesPath=../res/atlases
 -main GameMain
 -js ../dist/web/pixi/game.js
-# The resources the Flash build embeds (client/client/include.xml).
+# The resources the Flash build embeds (project.xml).
 -resource ../res/data/data.cdb@data
 -resource ../res/data/levels.json@levels
 -resource ../res/lang/client.fr.mo@fr

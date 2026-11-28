@@ -3,8 +3,8 @@
 html5/.haxelib
 node_modules
 dist
-client/client/bin
-client/levelEditor/bin
+bin
+src/editor/bin
 test-results
 playwright-report
 tools/levels/refs

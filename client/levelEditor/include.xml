@@ -1,6 +1,0 @@
-<extension>
-	<source path="../../src/editor" />
-	<source path="../../src/game" />
-	<source path="../../src/server" />
-	<source path="../../res/fonts"/>
-</extension>

@@ -8,7 +8,7 @@ ruffle_version="0.7.1"
 ruffle_sha256="ef12edbee135d581a9cd523837d746da30a07a64dbf1cf472d2e472c656f4b5e"
 
 cd "$(dirname "$0")/.."
-swf="client/client/bin/flash/bin/rockFallerMobile.swf"
+swf="bin/flash/bin/rockFallerMobile.swf"
 [ -f "$swf" ] || { echo "missing $swf: run tools/build-flash.sh client release" >&2; exit 1; }
 
 site="dist/web"

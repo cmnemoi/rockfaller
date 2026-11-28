@@ -33,10 +33,11 @@
 	<assets path="../../src/server" rename="com" />
 	
 	<source path="../../res/atlases" />
-	<include path="." />
+	<source path="." />
+	<source path="../game" />
+	<source path="../server" />
+	<source path="../../res/fonts" />
 	<haxeflag name="-D" value="resourcesPath=../../res/atlases" />
 	
-	<!--<postBuild if="flash" unless="display" command="obfu9 -fake bin/flash/bin/levelEditor.swf -o ../../www/swf/levelEditor.local.swf"/>-->
-	<!--<postBuild if="flash" unless="display" command="obfu9 -keyfile ../../src/com/obfu.key bin/flash/bin/levelEditor.swf -o ../../www/swf/levelEditor.swf"/>-->
 	<app swf-version="11.2" />
 </project>

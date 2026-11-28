@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Flash build (OpenFL 3.6.1, Haxe 3.2.1): mise run build. Libraries: libs-flash.hxml. -->
+<project>
+	<meta title="RockFaller Mobile" package="com.motiontwin.RFM" version="1.0.0" company="Motion-Twin" />
+
+	<app main="WebMain" file="rockFallerMobile" path="bin" preloader="PreloaderOFL" swf-version="11.2" />
+
+	<window background="#C0C0C0" fps="30" />
+	<!--Mandatory (important of the dead) for the GPU to function properly-->
+	<window width="640" height="768" unless="mobile" />
+	<window orientation="portrait" />
+
+	<set name="standalone"/>
+	<haxedef name="standalone"/>
+	<haxedef name="advanced-telemetry" if="standalone" />
+	<haxedef name="NoTextureGC"/>
+	<haxedef name="sound"/>
+	<haxedef name="version2_1"/>
+	<haxeflag name="-D" value="resourcesPath=res/atlases" />
+	<haxeflag name="-swf-lib" value="res/atlases/loading.swf"/>
+
+	<section unless="debug">
+		<haxedef name="prod"/>
+		<haxedef name="no-traces"/>
+		<haxedef name="parseGetText"/>
+	</section>
+
+	<source path="src/flash" />
+	<source path="src/game" />
+	<source path="src/server" />
+	<!-- Where the sound bank (sfx), CastleDB (data.cdb) and hxd.Res (atlases) look for their files. -->
+	<source path="res" />
+	<source path="res/data" />
+	<source path="res/atlases" />
+
+	<haxelib name="castle" />
+	<haxelib name="format" version="3.2.1" />
+	<haxelib name="openfl" />
+	<haxelib name="h3d" />
+	<haxelib name="mt" />
+
+	<!-- Asset ids are those of the original project: paths inside the atlases, data/…, assets/… for the fonts. -->
+	<assets path="res/atlases" rename="" exclude="*.eot|*.svg|*.woff" />
+	<assets path="res/sfx" include="*.mp3" rename="" />
+	<assets path="res/data" rename="data" exclude="goals.*"/>
+	<assets path="res/fonts/BenchNine-Regular.ttf" rename="assets/BenchNine-Regular.ttf"/>
+	<assets path="res/fonts/Mouse_Deco.ttf" rename="assets/Mouse_Deco.ttf"/>
+
+	<haxeflag name="-resource data.cdb@data" />
+	<haxeflag name="-resource levels.json@levels" />
+	<haxeflag name="-resource res/lang/client.fr.mo@fr" />
+	<haxeflag name="-resource res/lang/client.es.mo@es" />
+	<haxeflag name="-resource res/lang/client.en.mo@en" />
+	<haxeflag name="-resource res/lang/client.pt.mo@pt" />
+	<haxeflag name="-resource res/lang/client.it.mo@it" />
+	<haxeflag name="-resource res/lang/client.de.mo@de" />
+
+	<!-- After the haxelibs: h3d's own include.xml asks for SWF 12, which would compile Stage3D profiles in. -->
+	<app swf-version="11.2" />
+</project>

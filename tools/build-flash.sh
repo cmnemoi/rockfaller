@@ -5,8 +5,8 @@ project="${1:-client}"
 mode="${2:-release}"
 
 case "$project" in
-  client) dir="client/client"; asset_dir="../../res/atlases"; output="rockFallerMobile.swf" ;;
-  editor|levelEditor) dir="client/levelEditor"; asset_dir="../../res/atlases"; output="levelEditor.swf" ;;
+  client) dir="."; asset_dir="res/atlases"; output="rockFallerMobile.swf" ;;
+  editor|levelEditor) dir="src/editor"; asset_dir="../../res/atlases"; output="levelEditor.swf" ;;
   *) echo "usage: $0 [client|editor] [debug|release]" >&2; exit 2 ;;
 esac
 
@@ -22,7 +22,7 @@ fi
 
 # h3d and hxsl come from cmnemoi's forks, which carry the fixes this build used to patch in (docs/specs/packaging.md).
 
-args=(haxelib run openfl update application.xml flash)
+args=(haxelib run openfl update project.xml flash)
 [ "$mode" = debug ] && args+=( -debug )
 "${args[@]}"
 
