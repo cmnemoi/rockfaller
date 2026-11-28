@@ -4,4 +4,5 @@
 -cp ../client
 -cp src
 -lib h3d
+-lib mt
 -lib pixijs

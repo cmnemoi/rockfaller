@@ -5,7 +5,7 @@ import haxe.macro.Expr;
 
 /**
  * The game's assets, listed at compile time from the classpath's assetsWeb and sfx folders, with the ids the game
- * asks for (paths inside assetsWeb, sound file names). The loading screen preloads them all into AssetStore.
+ * asks for (paths inside assetsWeb, sound file names). The loading screen preloads them all into mt.AssetStore.
  * @spec html5.boot::everything-preloaded
  */
 class AssetManifest {

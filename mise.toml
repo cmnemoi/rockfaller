@@ -47,10 +47,6 @@ run = "haxe -cp . -cp src/com -D version2_1 -resource data/levels.json@levels -m
 description = "Check the player's progress"
 run = "haxe -cp . -cp src/com -D version2_1 -resource data/levels.json@levels -main tools.ProgressCheck --interp"
 
-[tasks."check:atlas"]
-description = "Check how TexturePacker atlases are read"
-run = "haxe -cp . -cp client -main tools.AtlasCheck --interp"
-
 [tasks."test:levels"]
 description = "Test the level extraction (without the videos)"
 dir = "{{config_root}}/tools/levels"
@@ -66,7 +62,7 @@ run = "node --test 'web/*.test.mjs'"
 
 [tasks.test]
 description = "Run every test that needs no video"
-depends = ["check:protocol", "check:progress", "check:atlas", "html5:check:atlas", "html5:check:h2d", "html5:check:sound", "html5:check:assets", "html5:check:boot", "html5:check:spritelib", "test:levels", "test:web"]
+depends = ["check:protocol", "check:progress", "html5:check:boot", "test:levels", "test:web"]
 
 [tasks.build]
 description = "Build the release Flash client"
@@ -87,41 +83,12 @@ depends = ["web"]
 run = "npx vite"
 
 # The JS build (PixiJS) runs in html5/, with Haxe 4.3.7 from html5/mise.toml.
-[tasks."html5:check:atlas"]
-description = "Check how TexturePacker atlases are read, with Haxe 4"
-run = "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -main tools.AtlasCheck --interp"
-
-[tasks."html5:check:h2d"]
-description = "Check the h2d layer of the JS build (what it draws), compiled to JS and run by Node like the browser would"
-run = [
-  "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -lib h3d -cp html5/src -main tools.H2dCheck -js dist/checks/h2d.js",
-  "node dist/checks/h2d.js",
-]
-
-[tasks."html5:check:sound"]
-description = "Check the game's Sfx on the JS build's sound classes, with a fake audio backend (compiled to JS, run by Node)"
-run = [
-  "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -lib h3d -cp html5/src -main tools.SoundCheck -js dist/checks/sound.js",
-  "node dist/checks/sound.js",
-]
-
-[tasks."html5:check:assets"]
-description = "Check how the JS build serves preloaded assets (compiled to JS, run by Node)"
-run = [
-  "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -lib h3d -cp html5/src -main tools.AssetCheck -js dist/checks/assets.js",
-  "node dist/checks/assets.js",
-]
-
 [tasks."html5:check:boot"]
 description = "Check the JS build's progress store and asset list (compiled to JS, run by Node)"
 run = [
-  "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -cp client/client -cp src/com -lib h3d -cp html5/src -main tools.BootCheck -js dist/checks/boot.js",
+  "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -cp client/client -cp src/com -lib h3d -lib mt -cp html5/src -main tools.BootCheck -js dist/checks/boot.js",
   "node dist/checks/boot.js",
 ]
-
-[tasks."html5:check:spritelib"]
-description = "Check the SpriteLib (BLib, HSprite, AnimManager) on the h2d layer, with Haxe 4"
-run = "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -lib h3d -cp html5/src -main tools.SpriteLibCheck --interp"
 
 [tasks.perf]
 description = "Measure the PixiJS version's screens in Chrome on the real GPU (not in CI: durations vary): run `mise run web` first. Options: --throttle 4, --texture-units 8, --gpu-time"

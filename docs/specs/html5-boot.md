@@ -1,6 +1,6 @@
 # Démarrage du jeu en JS : progression et ressources
 
-Partie de l'étape 4 de [`html5-migration.md`](html5-migration.md). Ces règles existaient dans le code et les tests (`tools/BootCheck.hx`, `tools/AssetCheck.hx`, `html5/test/game.spec.mjs`) sans spec : l'audit [`html5-performance.md`](html5-performance.md) a relevé cette dérive. Cette spec les écrit telles que les tests les vérifient.
+Partie de l'étape 4 de [`html5-migration.md`](html5-migration.md). Ces règles existaient dans le code et les tests (`tools/BootCheck.hx`, `html5/test/game.spec.mjs`, et `tests/AssetTest.hx` de `cmnemoi/mt`) sans spec : l'audit [`html5-performance.md`](html5-performance.md) a relevé cette dérive. Cette spec les écrit telles que les tests les vérifient.
 
 ## Pourquoi
 
@@ -24,7 +24,7 @@ La progression est le JSON que `ProgressJson` écrit, la même chaîne que le bu
 
 `{#html5.assets::preloaded-before-use}`
 
-`mt.Assets`, `openfl.Assets` et `hxd.Res` lisent les ressources chargées (`AssetStore`) : une image donne sa tuile, un texte se lit en texte ou en octets (UTF-8 gardé), une police se trouve par son nom de fichier. Une ressource qui n'a pas été chargée fait échouer la lecture, avec un message qui nomme son chemin.
+`mt.Assets`, `openfl.Assets` et `hxd.Res` lisent les ressources chargées (`mt.AssetStore`) : une image donne sa tuile, un texte se lit en texte ou en octets (UTF-8 gardé), une police se trouve par son nom de fichier. Une ressource qui n'a pas été chargée fait échouer la lecture, avec un message qui nomme son chemin.
 
 ### Les pixels se lisent comme en Flash
 
@@ -40,7 +40,7 @@ Pour une image qui garde ses pixels, `getPixel` rend la couleur sans l'alpha, co
 
 ## Critères d'acceptation
 
-Compilés en JS, lancés par Node (`BootCheck`, `AssetCheck`) :
+Compilés en JS, lancés par Node : `BootCheck` ici pour la progression et le manifeste ; les règles `html5.assets::*` dans [`cmnemoi/mt`](https://github.com/cmnemoi/mt) (`tests/AssetTest.hx`), avec `mt.AssetStore` :
 
 - Étant donné le niveau 1 gagné avec 4800 points et enregistré, quand la progression est relue, alors le niveau 2 est débloqué et le meilleur score du niveau 1 vaut 4800.
 - Étant donné un stockage vide, alors une nouvelle partie commence au niveau 1.

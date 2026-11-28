@@ -19,6 +19,7 @@
 	<haxelib name="format" version="3.2.1" />
 	<haxelib name="openfl" />
 	<haxelib name="h3d" />
+	<haxelib name="mt" />
 	<haxelib name="air3" />
 	<haxedef name="standalone"/>
 	<haxedef name="advanced-telemetry"/>

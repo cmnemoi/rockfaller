@@ -15,5 +15,8 @@ haxelib git pixijs https://github.com/cmnemoi/pixi-haxe.git acae97876199d4600026
 haxelib git hxsl https://github.com/cmnemoi/hxsl.git 466c46dec694a53259fbce8db00e42809262cba4 --always
 haxelib git h3d https://github.com/cmnemoi/h3d.git ef899e5c096933424cac563c587f6e77323ec30b --always
 
+# cmnemoi/mt 0.1.1: Motion-Twin's mt libraries and the JS shims (mt.Assets, mt.audio, openfl); the Flash build's commit.
+haxelib git mt https://github.com/cmnemoi/mt.git dde184180130861d1fe785a02a6591ecedecd7c9 --always
+
 # CastleDB, for the game's data.cdb; the same version as the Flash build.
 haxelib install castle 1.6.1 --always

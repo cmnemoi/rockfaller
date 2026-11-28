@@ -66,7 +66,7 @@ Chaque étape : ses règles d'abord, puis ses tests, puis le code. Le SWF reste 
 [`cmnemoi/h3d`](https://github.com/cmnemoi/h3d/tree/rockfaller), branche `rockfaller`, `0.1.0` (commit `49aba50`), épinglé par les deux scripts d'installation jusqu'à l'étape 4.
 - Les 19 fichiers sont des changements du fork, sous `#if (js || interp)` : des blocs fins pour `Sprite`, `Interactive` et `Timer`, les deux versions entières pour les autres. Les fins de ligne CRLF d'origine sont gardées : le diff ne montre que nos ajouts.
 - Le rendu PixiJS est dans `h2d.pixi`. `FlashDefaults.install()` est appelé par `extraParams.hxml` ; il ne fait rien en Flash ni sous Haxe 3.
-- 68 tests utest (`tests/H2dTest.hx`) tournent dans la CI du fork ; les 2 qui dépendent de `mt` restent dans `tools/H2dCheck.hx`.
+- 68 tests utest (`tests/H2dTest.hx`) tournent dans la CI du fork ; les 2 qui dépendent de `mt` sont passés dans `mt` à l'étape 3.
 - Le SWF de Rockfaller reste identique octet pour octet (`b6745166…`).
 - `0.1.1` (commit `ef899e5`) : les deux corrections d'API Flash que `tools/build-flash.sh` appliquait à chaque build (`Stage3dDriver`, `DrawProfiler`).
 - Ajout au plan, dans le même esprit : [`cmnemoi/hxsl`](https://github.com/cmnemoi/hxsl/tree/rockfaller) `0.1.0` (commit `466c46d`), fork de `ncannasse/hxsl` depuis `71a0e548`, le commit identique à `hxsl` 2.0.6 de haxelib. Il porte `Shader.invalidate` et `Shader.clone`, que le build ajoutait aussi à la volée. `build-flash.sh` ne modifie plus aucune bibliothèque, et le SWF reste identique.
@@ -81,7 +81,16 @@ Avant `mt` : la SpriteLib de `mt` utilise `h2d`, et les tests de `mt` en JS ont 
 - `H2dCheck` et la spec `html5-h2d-layer.md` y passent ; les tests réécrits avec utest.
 - Étiquette `0.1.0`. Rockfaller l'épingle, et ses deux builds le lisent.
 
-### 3. Le dépôt `mt`
+### 3. Le dépôt `mt` — fait
+
+[`cmnemoi/mt`](https://github.com/cmnemoi/mt) `0.1.1` (commit `dde1841`), épinglé par les deux scripts d'installation jusqu'à l'étape 4.
+- L'historique de `client/mt` est gardé (`git subtree split`, 13 commits), puis tout passe sous `src/mt`.
+- Les cales JS : `mt.Assets` garde sa version Flash à côté de la version JS ; `mt.audio` et `mt.AssetStore` (l'ancien `AssetStore` de `html5/src`) sont nouveaux. Les cales `openfl` sont dans `js/`, que `mt.Setup.install()` (appelé par `extraParams.hxml`) met dans le classpath des builds JS seulement : à côté du vrai OpenFL du build Flash, elles masqueraient ses classes.
+- Tests utest : `tests-interp.hxml` (atlas, SpriteLib : 32 assertions) et `tests-js.hxml` (ressources, sons dont 4 asynchrones, et les 2 tests de couche venus de `H2dCheck` : 28 assertions), dans la CI de `mt`. Trois atlas du jeu servent de fixtures. Rockfaller ne garde que `ProtocolCheck`, `ProgressCheck` et `BootCheck`.
+- Licence : CC BY-NC-SA 4.0, comme le jeu.
+- `mt` ne déclare pas `h3d` comme dépendance : haxelib cherche les dépendances sur lib.haxe.org, où notre fork n'existe pas.
+- **Le SWF change d'empreinte : `8bae0922…`.** Avec `-lib mt`, OpenFL place la bibliothèque avant les sources du jeu, et Haxe émet les classes dans un autre ordre. Preuve que le contenu est le même : avec `mt/src` remis à la place qu'avait `client/mt` dans le classpath, le SWF redevient identique octet pour octet (`b6745166…`), et les deux SWF ont exactement les mêmes chaînes. `8bae0922…` est la nouvelle référence.
+
 
 - Dépôt `cmnemoi/mt` : l'historique de `client/mt` (filtré depuis ce dépôt, pour garder les commits), et un `haxelib.json`.
 - Les cales JS `mt` et `openfl` de `html5/src` y entrent, sous `#if js`.

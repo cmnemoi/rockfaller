@@ -24,7 +24,7 @@ class GameMain {
 			preloads.push(loading.count(preloadText(text)));
 		for (font in FONTS)
 			preloads.push(loading.count(hxd.res.FontBuilder.load(font.family, ASSETS + font.id).then(function(_) {
-				AssetStore.addFont(font.id, font.family);
+				mt.AssetStore.addFont(font.id, font.family);
 				return null;
 			})));
 		for (sound in AssetManifest.SOUNDS)
@@ -48,7 +48,7 @@ class GameMain {
 			var picture = new js.html.Image();
 			picture.onload = function() {
 				var texture = h3d.mat.Texture.fromImage(picture);
-				AssetStore.addTexture(id, texture, keepPixels ? pixelsOf(picture) : null);
+				mt.AssetStore.addTexture(id, texture, keepPixels ? pixelsOf(picture) : null);
 				resolve(null);
 			};
 			picture.onerror = function() reject('$id could not be loaded');
@@ -72,7 +72,7 @@ class GameMain {
 				throw '$id could not be loaded (HTTP ${response.status})';
 			return response.text();
 		}).then(function(text) {
-			AssetStore.addText(id, text);
+			mt.AssetStore.addText(id, text);
 			return null;
 		});
 	}

@@ -13,3 +13,5 @@ haxelib set format 3.2.1 --always # castle pulls a newer format that breaks hxsl
 haxelib --never git hxsl https://github.com/cmnemoi/hxsl.git 466c46dec694a53259fbce8db00e42809262cba4 # --never: keeps format 3.2.1 current
 # cmnemoi's fork of delahee/h3d, 0.1.1: unchanged for Flash but two hxsl fixes, h2d drawn by PixiJS in JS (docs/specs/packaging.md).
 haxelib git h3d https://github.com/cmnemoi/h3d.git ef899e5c096933424cac563c587f6e77323ec30b --always
+# cmnemoi/mt 0.1.1: Motion-Twin's mt libraries, with the JS build's shims (docs/specs/packaging.md).
+haxelib git mt https://github.com/cmnemoi/mt.git dde184180130861d1fe785a02a6591ecedecd7c9 --always
