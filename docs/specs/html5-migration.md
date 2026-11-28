@@ -152,4 +152,4 @@ On ne reprend pas les skills `mt-to-haxe` (notre code est déjà en Haxe), `scal
 - Une haxelib séparée pour la couche `h2d` : on l'extraira si un deuxième jeu en a besoin.
 - Des parties automatiques complètes dans Chrome sans affichage : le hasard du jeu n'est pas fixé, et le jeu n'a pas de replays.
 - PixiJS 7 ou 8 : il n'existe pas d'externs Haxe maintenus pour ces versions. On changera de version seulement si PixiJS 6 bloque.
-- Les mécaniques de niveaux pas encore reconstruites (eau, magma, motifs, geysers). Elles suivent `docs/PLAN.md`, quel que soit le moteur.
+- Les mécaniques de niveaux pas encore reconstruites (eau, magma, motifs, geysers). Elles restent à faire, quel que soit le moteur.

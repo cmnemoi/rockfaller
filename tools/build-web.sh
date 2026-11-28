@@ -16,9 +16,9 @@ rm -rf "$site"
 mkdir -p "$site/ruffle"
 cp web/index.html web/language.mjs web/favicon.ico "$site/"
 mkdir -p "$site/img" "$site/font"
-cp www/img/bg_game.jpg www/img/ogFb.png "$site/img/"
+cp web/img/bg_game.jpg web/img/ogFb.png "$site/img/"
 cp -R web/img/flags "$site/img/"
-cp assets/BenchNine-Regular.ttf "$site/font/"
+cp client/client/assets/BenchNine-Regular.ttf "$site/font/"
 cp -R client/client/sfx "$site/sfx"  # the game's sounds, for the JS build
 cp "$swf" "$site/rockfaller.swf"
 

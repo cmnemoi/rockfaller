@@ -13,8 +13,6 @@ Le serveur d'origine n'existe plus. Le jeu tourne donc hors-ligne : un faux serv
 - Les mécaniques propres à certains niveaux (eau, magma, motifs, geysers) ne sont pas encore reconstruites.
 - L'éditeur de niveaux ne compile pas.
 
-Le détail est dans [`docs/PLAN.md`](docs/PLAN.md).
-
 ## Construire le jeu
 
 Prérequis : [mise](https://mise.jdx.dev) (il installe Haxe 3.2.1 et Neko 2.1, voir `mise.toml`).
