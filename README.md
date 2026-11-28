@@ -4,7 +4,7 @@ Remise en route de **Rockfaller Journey** (Motion-Twin, 2015), un jeu de puzzle 
 
 Le serveur d'origine n'existe plus. Le jeu tourne donc hors-ligne : un faux serveur local répond à sa place, et les 180 niveaux ont été reconstruits à partir d'une vidéo de partie.
 
-**Jouer dans le navigateur :** https://cmnemoi.github.io/rockfaller/ (avec [Ruffle](https://ruffle.rs), l'émulateur Flash).
+**Jouer dans le navigateur :** https://rockfaller.cmnemoi.com/, la version Flash d'origine avec [Ruffle](https://ruffle.rs), l'émulateur Flash. La version HTML5 (Haxe 4 et [PixiJS](https://pixijs.com)), en cours de portage : https://rockfaller.cmnemoi.com/pixi/game.html.
 
 ## État
 
@@ -15,30 +15,39 @@ Le serveur d'origine n'existe plus. Le jeu tourne donc hors-ligne : un faux serv
 
 ## Construire le jeu
 
-Prérequis : [mise](https://mise.jdx.dev) (il installe Haxe 3.2.1 et Neko 2.1, voir `mise.toml`).
+Prérequis : [mise](https://mise.jdx.dev). Il installe Haxe 3.2.1 et Neko 2.1 pour le build Flash (`mise.toml`), Haxe 4.3.7 et Neko 2.4.1 pour le build HTML5 et les tests (`mise.haxe4.toml`, chargé par `mise -E haxe4`), et Node.
 
 ```bash
-mise run install  # haxelibs aux versions fixées, dans .haxelib/
-mise run test     # faux serveur, progression et extraction des niveaux
-mise run serve    # construit le SWF et la page web, puis les sert sur http://localhost:8000
+mise run install   # bibliothèques Haxe (libs-*.hxml, dans .haxelib/) et npm
+mise run test      # tests unitaires (test.hxml) et de l'extraction des niveaux
+mise run web       # construit le site dans dist/web : la version Flash à /, la version HTML5 à /pixi/
+mise run test:site # tests de bout en bout (Playwright, Chrome), après mise run web
+mise run serve     # sert le site sur http://localhost:8000, et recompile la version HTML5 à chaque changement
 ```
 
-`mise tasks` liste toutes les tâches (`build`, `web`, `check:protocol`…).
+`mise tasks` liste toutes les tâches. `tools/levels/test_segment_video.py` demande les vidéos (`tools/levels/download_videos.sh`, 2,8 Go).
 
-`tools/levels/test_segment_video.py` demande les vidéos (`tools/levels/download_videos.sh`, 2,8 Go).
+Le site est déployé sur un VPS par une image Docker (`Dockerfile`, `.github/workflows/cd.yml`).
 
 ## Organisation
 
-| Dossier | Contenu |
+| Chemin | Contenu |
 |---|---|
-| `client/client` | Le client du jeu (Haxe, OpenFL, Heaps). |
-| `client/levelEditor` | L'éditeur de niveaux de Motion-Twin. |
-| `client/mt` | La bibliothèque `mt` de Motion-Twin, plus des stubs pour les modules absents des archives. |
-| `src/com` | Types partagés et faux serveur (`Protocol.hx`). |
-| `data` | Données du jeu, dont `levels.json` (les 180 niveaux). |
-| `tools/levels` | Reconstruction des niveaux à partir de la vidéo. |
-| `tools/fonts` | Reconstruction des atlas de polices manquants. |
-| `docs` | Audit, plan et notes de travail. |
+| `project.xml` | Build Flash (OpenFL). |
+| `js.hxml`, `demo.hxml` | Build HTML5, et la page de démo que les tests de bout en bout pilotent. |
+| `test.hxml` | Tests unitaires (utest). |
+| `libs-flash.hxml`, `libs-js.hxml` | Bibliothèques de chaque build, versions épinglées. |
+| `src/game` | Le jeu, partagé par les deux builds. |
+| `src/server` | Faux serveur, protocole, progression. |
+| `src/flash`, `src/html5` | Ce qui est propre à chaque build. |
+| `src/editor` | L'éditeur de niveaux de Motion-Twin (avec son `project.xml`). |
+| `res` | Ressources : atlas, sons, traductions, polices, données (dont `levels.json`, les 180 niveaux). |
+| `test/unit`, `test/e2e` | Tests unitaires et de bout en bout. |
+| `web` | Les pages servies telles quelles : `web/flash` à `/`, `web/pixi` à `/pixi/`. |
+| `tools` | Scripts de build, reconstruction des niveaux à partir de la vidéo, des atlas de polices, sonde de performance. |
+| `docs/specs` | Specs et plans. |
+
+Les bibliothèques de Motion-Twin et la couche PixiJS vivent dans leurs dépôts : [`cmnemoi/mt`](https://github.com/cmnemoi/mt), [`cmnemoi/h3d`](https://github.com/cmnemoi/h3d/tree/rockfaller), [`cmnemoi/hxsl`](https://github.com/cmnemoi/hxsl/tree/rockfaller) et [`cmnemoi/pixi-haxe`](https://github.com/cmnemoi/pixi-haxe).
 
 ## Crédits et licence
 
