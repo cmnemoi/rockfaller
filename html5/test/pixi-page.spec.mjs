@@ -260,6 +260,8 @@ test('clicking the duck once the audio runs plays its sound through Web Audio', 
   const { x, y } = await duckOnPage(page);
   await page.mouse.click(x, y);
   await expect.poll(() => page.evaluate(() => window.rockfallerDebug.audio.context.state)).toBe('running');
+  // The game handles a click at its next step: the first click's sound must have played before counting.
+  await expect.poll(() => duckClicks(page)).toBe(1);
   const sourcesBefore = await page.evaluate(() => window.audioSources);
 
   await page.mouse.click(x, y);
