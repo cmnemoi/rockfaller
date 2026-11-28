@@ -59,3 +59,29 @@ test('after a first visit, the game starts and plays without network', async ({ 
   await page.waitForTimeout(3000); // the preloader's steps, then the first screen
   expect(errors).toEqual([]);
 });
+
+/** The canvas's box once the game shows, in a window of the given size. */
+async function canvasBoxIn(page, viewport) {
+  await page.setViewportSize(viewport);
+  await page.goto('/?lang=fr');
+  await expect(page.locator('canvas')).toHaveCount(1, { timeout: 30000 });
+  return page.locator('canvas').boundingBox();
+}
+
+/** @spec pwa::fits-the-screen */
+test('on a phone, the game takes the whole width, without scrolling', async ({ page }) => {
+  const box = await canvasBoxIn(page, { width: 390, height: 844 });
+
+  expect(box.width).toBeCloseTo(390, 0);
+  expect(box.height).toBeCloseTo(390 * 768 / 640, 0);
+  expect(await page.evaluate(() => document.scrollingElement.scrollHeight)).toBeLessThanOrEqual(844);
+});
+
+/** @spec pwa::fits-the-screen */
+test('in a landscape window, the game takes the whole height, centred', async ({ page }) => {
+  const box = await canvasBoxIn(page, { width: 1280, height: 720 });
+
+  expect(box.height).toBeCloseTo(720, 0);
+  expect(box.width).toBeCloseTo(600, 0);
+  expect(box.x).toBeCloseTo((1280 - 600) / 2, 0);
+});
