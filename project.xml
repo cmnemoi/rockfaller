@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The Flash build (OpenFL 3.6.1, Haxe 3.2.1): mise run build. Libraries: libs-flash.hxml. -->
+<!-- The Flash build (OpenFL 3.6.1), kept to run the original if needed: tools/build-flash.sh, with Haxe 3.2.1 and Neko 2.1, which mise.toml pinned until commit 85a79df.
+     Libraries: libs-flash.hxml. -->
 <project>
 	<meta title="RockFaller Mobile" package="com.motiontwin.RFM" version="1.0.0" company="Motion-Twin" />
 

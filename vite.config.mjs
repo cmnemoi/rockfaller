@@ -18,7 +18,7 @@ function rebuildGameOnHaxeChange() {
       const build = () => {
         if (building) return void (changedWhileBuilding = true);
         building = true;
-        const haxe = spawn('mise', ['-E', 'haxe4', 'exec', '--', 'haxe', 'js.hxml']);
+        const haxe = spawn('haxe', ['build.hxml']);
         let errors = '';
         haxe.stdout.on('data', (chunk) => (errors += chunk));
         haxe.stderr.on('data', (chunk) => (errors += chunk));

@@ -1,14 +1,14 @@
 # The site, built and served (docs/specs/packaging.md, step 5).
-# Build: the Flash client (Haxe 3.2.1, OpenFL), the PixiJS client (Haxe 4.3.7) and the pages, with the tools and
-# libraries mise.toml and libs-*.hxml pin. Haxe 3.2.1 and Neko 2.1 exist for x86-64 only: build it for linux/amd64
+# Build: the game (Haxe 4.3.7, PixiJS) and its page, with the tools and libraries mise.toml and libs.hxml pin.
+# mise.toml names Haxe's and Neko's archives for x86-64 Linux only: build it for linux/amd64
 # (docker build --platform linux/amd64; the CI and the devcontainer do).
 # The tools stage is also the devcontainer's image (.devcontainer/devcontainer.json).
 FROM ubuntu:24.04 AS tools
 
-# Neko 2.1 links libgc and libpcre; build-flash.sh runs Python; mise and haxelib fetch with curl and git.
+# Neko links libgc and libpcre; mise and haxelib fetch with curl and git.
 RUN apt-get -o Acquire::Retries=5 update \
  && apt-get -o Acquire::Retries=5 install -y --no-install-recommends \
-      ca-certificates curl git unzip python3 libgc1 libpcre3 \
+      ca-certificates curl git libgc1 libpcre3 \
  && rm -rf /var/lib/apt/lists/*
 
 ARG MISE_VERSION=v2026.11.3
@@ -20,9 +20,9 @@ ENV MISE_YES=1 \
 WORKDIR /rockfaller
 
 # Tools, then libraries, each in a layer of its own: they change less often than the game.
-COPY mise.toml mise.haxe4.toml ./
-RUN mise trust mise.toml && mise trust mise.haxe4.toml && mise install && mise -E haxe4 install
-COPY libs-flash.hxml libs-js.hxml ./
+COPY mise.toml ./
+RUN mise trust mise.toml && mise install
+COPY libs.hxml ./
 COPY package.json package-lock.json ./
 RUN mise run install
 

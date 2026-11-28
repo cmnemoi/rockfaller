@@ -1,4 +1,4 @@
-# The JS build (PixiJS), with Haxe 4.3.7: mise run web, or mise -E haxe4 exec -- haxe js.hxml. Libraries: libs-js.hxml.
+# The game, for the browser (PixiJS): mise run web, or haxe build.hxml. Libraries: libs.hxml.
 # cmnemoi/h3d draws h2d with PixiJS in JS; its extraParams.hxml applies FlashDefaults (Int, Float and Bool fields
 # left unset get Flash's 0 and false, not JS's undefined).
 -cp res

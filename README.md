@@ -15,13 +15,12 @@ Le serveur d'origine n'existe plus. Le jeu tourne donc hors-ligne : un faux serv
 
 ## Construire le jeu
 
-Prérequis : [mise](https://mise.jdx.dev). Il installe Haxe 3.2.1 et Neko 2.1 pour le build Flash (`mise.toml`), Haxe 4.3.7 et Neko 2.4.1 pour le build HTML5 et les tests (`mise.haxe4.toml`, chargé par `mise -E haxe4`), et Node.
+Prérequis : [mise](https://mise.jdx.dev). Il installe Haxe 4.3.7, Neko 2.4.1 et Node (`mise.toml`).
 
 ```bash
-mise run install   # bibliothèques Haxe (libs-*.hxml, dans .haxelib/) et npm
+mise run install   # bibliothèques Haxe (libs.hxml, dans .haxelib/) et npm
 mise run test      # tests unitaires (test.hxml) et de l'extraction des niveaux
 mise run web       # construit le site dans dist/web
-mise run build     # construit le SWF de la version Flash, hors du site
 mise run test:site # tests de bout en bout (Playwright, Chrome), après mise run web
 mise run serve     # sert le site sur http://localhost:8000, et recompile la version HTML5 à chaque changement
 ```
@@ -34,11 +33,11 @@ Le site est déployé sur un VPS par une image Docker (`Dockerfile`, `.github/wo
 
 | Chemin | Contenu |
 |---|---|
-| `project.xml` | Build Flash (OpenFL). |
-| `js.hxml`, `demo.hxml` | Build HTML5, et la page de démo que les tests de bout en bout pilotent. |
+| `build.hxml`, `demo.hxml` | Le jeu, et la page de démo que les tests de bout en bout pilotent. |
 | `test.hxml` | Tests unitaires (utest). |
-| `libs-flash.hxml`, `libs-js.hxml` | Bibliothèques de chaque build, versions épinglées. |
-| `src/game` | Le jeu, partagé par les deux builds. |
+| `libs.hxml` | Bibliothèques, versions épinglées. |
+| `project.xml`, `libs-flash.hxml`, `src/flash` | Le build Flash d'origine, gardé pour le relancer au besoin : `tools/build-flash.sh`, avec Haxe 3.2.1 et Neko 2.1 (le `mise.toml` du commit `85a79df`). |
+| `src/game` | Le jeu, partagé par les deux builds (HTML5 et Flash). |
 | `src/server` | Faux serveur, protocole, progression. |
 | `src/flash`, `src/html5` | Ce qui est propre à chaque build. |
 | `src/editor` | L'éditeur de niveaux de Motion-Twin (avec son `project.xml`). |

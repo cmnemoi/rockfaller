@@ -1,5 +1,5 @@
-# The JS build's libraries, every version pinned (docs/specs/packaging.md). Installed into .haxelib, which both builds
-# share, by `mise run install`: the libraries both list are at the same versions. No library installs its own dependencies.
+# The game's libraries, every version pinned (docs/specs/packaging.md), installed into .haxelib by
+# `mise run install`. No library installs its own dependencies.
 -lib castle:1.6.1
 -lib format:3.2.1
 # The PixiJS 6 externs (cmnemoi's fork of Kadokadeo's), and their only dependency.

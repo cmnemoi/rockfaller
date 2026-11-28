@@ -1,20 +1,20 @@
 # Haxe and Neko releases also ship 32-bit Linux archives: mise could pick them,
-# so each platform names its archive.
+# so each platform names its archive. Haxe 4's haxelib needs a Neko built for this machine.
 [tools.haxe]
-version = "3.2.1"
+version = "4.3.7"
 
 [tools.haxe.platforms]
-linux-x64 = { asset_pattern = "haxe-3.2.1-linux64.tar.gz" }
-macos-x64 = { asset_pattern = "haxe-3.2.1-osx.tar.gz" }
-macos-arm64 = { asset_pattern = "haxe-3.2.1-osx.tar.gz" }
+linux-x64 = { asset_pattern = "haxe-4.3.7-linux64.tar.gz" }
+macos-x64 = { asset_pattern = "haxe-4.3.7-osx.tar.gz" }
+macos-arm64 = { asset_pattern = "haxe-4.3.7-osx.tar.gz" }
 
 [tools.neko]
-version = "2-1-0"
+version = "2-4-1"
 
 [tools.neko.platforms]
-linux-x64 = { asset_pattern = "neko-2.1.0-linux64.tar.gz" }
-macos-x64 = { asset_pattern = "neko-2.1.0-osx64.tar.gz" }
-macos-arm64 = { asset_pattern = "neko-2.1.0-osx64.tar.gz" }
+linux-x64 = { asset_pattern = "neko-2.4.1-linux64.tar.gz" }
+macos-x64 = { asset_pattern = "neko-2.4.1-osx-universal.tar.gz" }
+macos-arm64 = { asset_pattern = "neko-2.4.1-osx-universal.tar.gz" }
 
 # The test tools (Playwright) and the dev server (Vite): Node's LTS.
 [tools.node]
@@ -22,21 +22,20 @@ version = "24.19.0"
 
 [env]
 # Neko loads its libneko and ndll files from here: DYLD on macOS, LD on Linux.
-DYLD_LIBRARY_PATH = "{{env.HOME}}/.local/share/mise/installs/neko/2-1-0"
-LD_LIBRARY_PATH = "{{env.HOME}}/.local/share/mise/installs/neko/2-1-0"
-NEKOPATH = "{{env.HOME}}/.local/share/mise/installs/neko/2-1-0"
-HAXE_STD_PATH = "{{env.HOME}}/.local/share/mise/installs/haxe/3.2.1/std"
-# Project-local haxelib repo, both builds', filled from libs-flash.hxml and libs-js.hxml by `mise run install`.
+DYLD_LIBRARY_PATH = "{{env.HOME}}/.local/share/mise/installs/neko/2-4-1"
+LD_LIBRARY_PATH = "{{env.HOME}}/.local/share/mise/installs/neko/2-4-1"
+NEKOPATH = "{{env.HOME}}/.local/share/mise/installs/neko/2-4-1"
+HAXE_STD_PATH = "{{env.HOME}}/.local/share/mise/installs/haxe/4.3.7/std"
+# Project-local haxelib repo, filled from libs.hxml by `mise run install`.
 HAXELIB_PATH = "{{config_root}}/.haxelib"
 
 # Run `mise tasks` to list them, `mise run <task>` to run one.
 [tasks.install]
-description = "Install both builds' haxelibs from libs-*.hxml into .haxelib (Haxe 4's haxelib), Haxe 4 for the JS build (mise.haxe4.toml), and the npm tools"
+description = "Install the haxelibs libs.hxml pins into .haxelib, and the npm tools"
 run = [
-  "mise -E haxe4 install",
   "mkdir -p .haxelib",
   # haxelib uses the .haxelib of the folder it runs in: the root's.
-  "mise -E haxe4 exec -- bash -c 'haxelib install libs-flash.hxml --always --skip-dependencies && haxelib install libs-js.hxml --always --skip-dependencies'",
+  "haxelib install libs.hxml --always --skip-dependencies",
   "npm ci --no-audit --no-fund",
 ]
 
@@ -50,9 +49,9 @@ run = [
 ]
 
 [tasks."test:unit"]
-description = "Run the game's unit tests: test.hxml (utest, Haxe 4, run by Node), then the page scripts' (node --test)"
+description = "Run the game's unit tests: test.hxml (utest, run by Node), then the page scripts' (node --test)"
 run = [
-  "mise -E haxe4 exec -- haxe test.hxml",
+  "haxe test.hxml",
   "node --test 'test/unit/*.test.mjs'",
 ]
 
@@ -60,32 +59,27 @@ run = [
 description = "Run every test that needs no video"
 depends = ["test:unit", "test:levels"]
 
-[tasks.build]
-description = "Build the release Flash client"
-run = "bash tools/build-flash.sh client release"
-
 [tasks.web]
-description = "Assemble the web version in dist/web: the PixiJS game at /"
+description = "Assemble the web version in dist/web: the game (build.hxml) and its page"
 run = [
   "bash tools/build-web.sh",
-  "mise -E haxe4 exec -- haxe js.hxml",
+  "haxe build.hxml",
 ]
 
 [tasks.serve]
-description = "Serve the web version on http://localhost:8000; the PixiJS game rebuilds and reloads when a .hx file changes"
+description = "Serve the web version on http://localhost:8000; the game rebuilds and reloads when a .hx file changes"
 depends = ["web"]
 run = "npx vite"
 
-# The JS build (PixiJS) runs with Haxe 4.3.7, from mise.haxe4.toml: mise -E haxe4.
 [tasks.perf]
-description = "Measure the PixiJS version's screens in Chrome on the real GPU (not in CI: durations vary): run `mise run web` first. Options: --throttle 4, --texture-units 8, --gpu-time"
+description = "Measure the game's screens in Chrome on the real GPU (not in CI: durations vary): run `mise run web` first. Options: --throttle 4, --texture-units 8, --gpu-time"
 run = "node tools/perf.mjs"
 
 [tasks."test:site"]
 description = "Check the built site in headless Chrome, with the demo page at /demo/: run `mise run web` first"
 run = [
   # The demo is not part of the site: only the tests serve it.
-  "mise -E haxe4 exec -- haxe demo.hxml",
+  "haxe demo.hxml",
   "cp web/demo/index.html res/atlases/assets1.png res/atlases/assets1.xml res/atlases/taupinotron.png res/atlases/taupinotron.xml dist/web/demo/",
   "npx playwright test",
 ]

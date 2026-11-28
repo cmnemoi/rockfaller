@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Assembles the web version in dist/web: the PixiJS game at the root, with PixiJS from npm, so the page depends
-# on no CDN. The game itself (game.js) is built by js.hxml.
+# on no CDN. The game itself (game.js) is built by build.hxml.
 set -eu
 
 cd "$(dirname "$0")/.."

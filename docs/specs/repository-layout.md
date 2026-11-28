@@ -9,14 +9,13 @@ La racine mélangeait le jeu (`client/client/src`), le serveur hors ligne (`src/
 ## Cible
 
 ```
-project.xml        build Flash (OpenFL), ex-client/client/application.xml + include.xml
-js.hxml            build JS (Haxe 4)
+build.hxml         le jeu, pour le navigateur (Haxe 4, PixiJS) ; ex-js.hxml
 demo.hxml          la page de démo PixiJS (/demo/), que les tests de bout en bout pilotent
 test.hxml          tests unitaires du jeu (utest)
-libs-flash.hxml    bibliothèques du build Flash, versions épinglées (ex-deps/flash.hxml)
-libs-js.hxml       bibliothèques du build JS (ex-deps/js.hxml)
-mise.toml          point d'entrée : mise run build, web, test, test:site, serve, perf
-mise.haxe4.toml    Haxe 4.3.7 et Neko 2.4.1 pour le build JS et les tests, chargés par mise -E haxe4
+libs.hxml          bibliothèques, versions épinglées (ex-libs-js.hxml)
+mise.toml          Haxe 4.3.7, Neko 2.4.1, Node ; mise run install, web, test, test:site, serve, perf
+project.xml        build Flash (OpenFL), gardé pour relancer l'original : tools/build-flash.sh, Haxe 3.2.1
+libs-flash.hxml    ses bibliothèques
 src/
   game/            le jeu, partagé par les deux builds (ex-client/client/src)
   server/          serveur hors ligne, protocole, progression (ex-src/com)

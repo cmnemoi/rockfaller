@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Builds the Flash version (project.xml), outside the site. It needs Haxe 3.2.1 and Neko 2.1, which mise.toml pinned until commit 85a79df,
+# and the libraries of libs-flash.hxml.
 set -eu
 
 project="${1:-client}"

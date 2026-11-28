@@ -1,6 +1,6 @@
 {
-  // A backup to mise on your own machine (docs/specs/packaging.md, step 6): the image's tools stage, with Haxe 3.2.1,
-  // Haxe 4.3.7, Neko, Node and both builds' libraries. Linux x86-64, as Haxe 3.2.1 and Neko 2.1 need.
+  // A backup to mise on your own machine (docs/specs/packaging.md, step 6): the image's tools stage, with Haxe 4.3.7,
+  // Neko, Node and the game's libraries. Linux x86-64, the only platform mise.toml names archives for on Linux.
   "name": "Rockfaller",
   "build": {
     "dockerfile": "../Dockerfile",
@@ -10,7 +10,7 @@
   },
   "workspaceFolder": "/workspaces/rockfaller",
   // The workspace is mounted over the image's copy: its .haxelib and node_modules are filled again.
-  "postCreateCommand": "mise trust mise.toml && mise trust mise.haxe4.toml && mise run install",
+  "postCreateCommand": "mise trust mise.toml && mise run install",
   // The dev server (mise run serve), and the Playwright tests' server.
   "forwardPorts": [8000, 4173]
 }
