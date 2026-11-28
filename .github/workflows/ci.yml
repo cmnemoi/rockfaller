@@ -41,7 +41,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          mise trust html5/mise.toml
+          mise trust mise.haxe4.toml
           mise run install
 
       - name: Run unit tests

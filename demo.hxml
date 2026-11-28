@@ -1,0 +1,7 @@
+# The PixiJS demo page (/pixi/), which the end-to-end tests drive: the game's SpriteLib, fonts and sounds on h2d.
+# Each task adds its output: -js dist/web/pixi/main.js (mise run web), or -debug -js dist/html5-test/main.js (test:site).
+-cp src/html5
+-lib h3d
+-lib mt
+-lib pixijs
+-main Demo

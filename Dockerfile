@@ -20,9 +20,8 @@ ENV MISE_YES=1 \
 WORKDIR /rockfaller
 
 # Tools, then libraries, each in a layer of its own: they change less often than the game.
-COPY mise.toml ./
-COPY html5/mise.toml html5/
-RUN mise trust mise.toml && mise trust html5/mise.toml && mise install && mise -C html5 install
+COPY mise.toml mise.haxe4.toml ./
+RUN mise trust mise.toml && mise trust mise.haxe4.toml && mise install && mise -E haxe4 install
 COPY libs-flash.hxml libs-js.hxml ./
 COPY package.json package-lock.json ./
 RUN mise run install

@@ -31,12 +31,12 @@ HAXELIB_PATH = "{{config_root}}/.haxelib"
 
 # Run `mise tasks` to list them, `mise run <task>` to run one.
 [tasks.install]
-description = "Install both builds' haxelibs from libs-*.hxml into .haxelib (Haxe 4's haxelib), Haxe 4 for the JS build (html5/mise.toml), and the npm tools"
+description = "Install both builds' haxelibs from libs-*.hxml into .haxelib (Haxe 4's haxelib), Haxe 4 for the JS build (mise.haxe4.toml), and the npm tools"
 run = [
-  "mise -C html5 install",
+  "mise -E haxe4 install",
   "mkdir -p .haxelib",
   # haxelib uses the .haxelib of the folder it runs in: the root's.
-  "mise -C html5 exec -- bash -c 'cd .. && haxelib install libs-flash.hxml --always --skip-dependencies && haxelib install libs-js.hxml --always --skip-dependencies'",
+  "mise -E haxe4 exec -- bash -c 'haxelib install libs-flash.hxml --always --skip-dependencies && haxelib install libs-js.hxml --always --skip-dependencies'",
   "npm ci --no-audit --no-fund",
 ]
 
@@ -52,7 +52,7 @@ run = [
 [tasks."test:unit"]
 description = "Run the game's unit tests: test.hxml (utest, Haxe 4, run by Node), then the page scripts' (node --test)"
 run = [
-  "mise -C html5 exec -- haxe --cwd .. test.hxml",
+  "mise -E haxe4 exec -- haxe test.hxml",
   "node --test 'test/unit/*.test.mjs'",
 ]
 
@@ -69,8 +69,8 @@ description = "Assemble the web version in dist/web: the Flash page at /, the Pi
 depends = ["build"]
 run = [
   "bash tools/build-web.sh",
-  "mise -C html5 exec -- haxe build.hxml",
-  "mise -C html5 exec -- haxe game.hxml",
+  "mise -E haxe4 exec -- haxe demo.hxml -js dist/web/pixi/main.js",
+  "mise -E haxe4 exec -- haxe js.hxml",
 ]
 
 [tasks.serve]
@@ -78,7 +78,7 @@ description = "Serve the web version on http://localhost:8000; the PixiJS game r
 depends = ["web"]
 run = "npx vite"
 
-# The JS build (PixiJS) runs in html5/, with Haxe 4.3.7 from html5/mise.toml.
+# The JS build (PixiJS) runs with Haxe 4.3.7, from mise.haxe4.toml: mise -E haxe4.
 [tasks.perf]
 description = "Measure the PixiJS version's screens in Chrome on the real GPU (not in CI: durations vary): run `mise run web` first. Options: --throttle 4, --texture-units 8, --gpu-time"
 run = "node tools/perf.mjs"
@@ -86,6 +86,6 @@ run = "node tools/perf.mjs"
 [tasks."test:site"]
 description = "Check the built site in headless Chrome: run `mise run web` first"
 run = [
-  "mise -C html5 exec -- haxe common.hxml -main Demo -debug -js ../dist/html5-test/main.js",
+  "mise -E haxe4 exec -- haxe demo.hxml -debug -js dist/html5-test/main.js",
   "npx playwright test",
 ]

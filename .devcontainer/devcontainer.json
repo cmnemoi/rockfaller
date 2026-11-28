@@ -10,7 +10,7 @@
   },
   "workspaceFolder": "/workspaces/rockfaller",
   // The workspace is mounted over the image's copy: its .haxelib and node_modules are filled again.
-  "postCreateCommand": "mise trust mise.toml && mise trust html5/mise.toml && mise run install",
+  "postCreateCommand": "mise trust mise.toml && mise trust mise.haxe4.toml && mise run install",
   // The dev server (mise run serve), and the Playwright tests' server.
   "forwardPorts": [8000, 4173]
 }

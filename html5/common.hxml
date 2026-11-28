@@ -1,7 +1,0 @@
-# Options shared by the JS builds: run in html5/ through mise (Haxe 4.3.7).
-# cmnemoi/h3d's rockfaller branch draws h2d with PixiJS in JS; its extraParams.hxml applies FlashDefaults
-# (Int, Float and Bool fields left unset get Flash's 0 and false, not JS's undefined).
--cp ../src/html5
--lib h3d
--lib mt
--lib pixijs
