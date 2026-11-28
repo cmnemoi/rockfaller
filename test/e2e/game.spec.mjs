@@ -9,8 +9,7 @@ test('the game preloads its assets and starts without a JavaScript error', async
 
   await page.goto('/?lang=fr');
 
-  await expect(page.locator('.loading')).toHaveCount(0, { timeout: 30000 });
-  await expect(page.locator('canvas')).toHaveCount(1);
+  await expect(page.locator('canvas')).toHaveCount(1, { timeout: 30000 }); // created once everything is loaded
   await page.waitForTimeout(3000); // the preloader's steps, then the first screen
   expect(errors).toEqual([]);
 });
@@ -27,7 +26,7 @@ test('the music started before the first click is heard once the player clicks',
     };
   });
   await page.goto('/?lang=fr');
-  await expect(page.locator('.loading')).toHaveCount(0, { timeout: 30000 });
+  await expect(page.locator('canvas')).toHaveCount(1, { timeout: 30000 }); // created once everything is loaded
   await page.waitForTimeout(3000);
   const box = await page.locator('canvas').boundingBox();
 

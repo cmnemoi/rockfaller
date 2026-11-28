@@ -54,8 +54,7 @@ test('after a first visit, the game starts and plays without network', async ({ 
   await context.setOffline(true);
   await page.reload();
 
-  await expect(page.locator('.loading')).toHaveCount(0, { timeout: 30000 });
-  await expect(page.locator('canvas')).toHaveCount(1);
+  await expect(page.locator('canvas')).toHaveCount(1, { timeout: 30000 }); // created once everything is loaded
   await page.waitForTimeout(3000); // the preloader's steps, then the first screen
   expect(errors).toEqual([]);
 });

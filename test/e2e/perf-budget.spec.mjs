@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 
 async function startGame(page, query) {
   await page.goto(`/?lang=fr${query}`);
-  await expect(page.locator('.loading')).toHaveCount(0, { timeout: 30000 });
+  await expect(page.locator('canvas')).toHaveCount(1, { timeout: 30000 }); // created once everything is loaded
 }
 
 /** @spec html5.perf::meter-off-by-default */
