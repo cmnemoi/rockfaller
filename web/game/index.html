@@ -34,6 +34,7 @@
 <script src="pixi.min.js"></script>
 <script type="module">
   import { chooseLanguage } from "./language.mjs";
+  import { startOnLatestVersion } from "./service-worker.mjs";
 
   const SAVED_LANGUAGE_KEY = "rockfaller.language";
 
@@ -51,6 +52,7 @@
 
   // The game plays in the page's language: it reads it when it starts.
   document.documentElement.lang = language;
+  await startOnLatestVersion();
   const game = document.createElement("script");
   game.src = "game.js";
   document.body.append(game);

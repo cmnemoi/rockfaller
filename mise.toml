@@ -60,10 +60,11 @@ description = "Run every test that needs no video"
 depends = ["test:unit", "test:levels"]
 
 [tasks.web]
-description = "Assemble the web version in dist/web: the game (build.hxml) and its page"
+description = "Assemble the web version in dist/web: the game (build.hxml), its page, and its service worker"
 run = [
   "bash tools/build-web.sh",
   "haxe build.hxml",
+  "node tools/write-service-worker.mjs",
 ]
 
 [tasks.serve]

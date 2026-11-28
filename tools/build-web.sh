@@ -14,7 +14,7 @@ mkdir -p "$site"
 pixi="node_modules/pixi.js/dist/browser/pixi.min.js"
 [ -f "$pixi" ] || { echo "missing $pixi: run npm ci (mise run install)" >&2; exit 1; }
 sed '/^\/\/# sourceMappingURL=/d' "$pixi" > "$site/pixi.min.js"
-cp web/game/index.html web/game/language.mjs web/game/perf-meter.js web/game/favicon.ico web/game/manifest.webmanifest "$site/"
+cp web/game/index.html web/game/language.mjs web/game/service-worker.mjs web/game/perf-meter.js web/game/favicon.ico web/game/manifest.webmanifest "$site/"
 cp -R web/game/icons "$site/icons"
 # The game's assets, under the ids the game asks for (see src/html5/AssetManifest.hx).
 mkdir -p "$site/assets/data" "$site/assets/assets"

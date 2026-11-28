@@ -43,3 +43,19 @@ test('iPhones get an icon for the home screen', async ({ page, request }) => {
 
   expect((await request.get(new URL(href, page.url()).href)).ok()).toBe(true);
 });
+
+/** @spec pwa::offline */
+test('after a first visit, the game starts and plays without network', async ({ page, context }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/?lang=fr');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+
+  await context.setOffline(true);
+  await page.reload();
+
+  await expect(page.locator('.loading')).toHaveCount(0, { timeout: 30000 });
+  await expect(page.locator('canvas')).toHaveCount(1);
+  await page.waitForTimeout(3000); // the preloader's steps, then the first screen
+  expect(errors).toEqual([]);
+});
