@@ -111,13 +111,35 @@ Avant `mt` : la SpriteLib de `mt` utilise `h2d`, et les tests de `mt` en JS ont 
 - Essai d'abord : le haxelib de Haxe 4 peut-il installer aussi les bibliothèques du build Flash, dans `.haxelib` (le format du dépôt local est le même) ? Sinon, le build Flash garde une liste déclarative pour le haxelib de Haxe 3.
 - PixiJS 6.0.2 par npm, copié depuis `node_modules` ; le `curl` de PixiJS disparaît.
 
-### 5. L'image et le déploiement
+### 5. L'image et le déploiement — préparé ici, à finir sur le PC qui a les accès Ansible
 
-- `Dockerfile` en deux étapes ; `compose.prod.yaml` ; CI qui publie sur ghcr.io et déploie par SSH, comme `monster-hotel`.
-- `my-vps` : l'entrée `rockfaller` dans `apps.yml` (domaine, port 8170). C'est un changement dans ton dépôt d'infrastructure : je te le proposerai, tu l'appliques avec Ansible.
-- Test : l'image construite sert la page du jeu, et les tests Playwright passent contre elle.
+Dans ce dépôt :
+- `Dockerfile` en trois étapes : `tools` (mise, Haxe 3.2.1, Haxe 4.3.7, Neko, Node, puis les bibliothèques de `deps/*.hxml` et npm), `build` (`mise run web`), puis le service par `nginx-unprivileged` sur le port 8080. Linux x86-64 seulement, comme Haxe 3.2.1 et Neko 2.1.
+- `compose.prod.yaml`, comme celui de `monster-hotel` : le service `website`, l'image `ghcr.io/cmnemoi/rockfaller:${IMAGE_TAG}`, le port 8080 exposé.
+- `.github/workflows/image.yml` : construit l'image, vérifie qu'elle sert la page Flash, la page du jeu et leurs scripts, la publie sur ghcr.io (étiquettes `sha-…` et `main`), puis déploie par SSH. Le déploiement attend la variable de dépôt `DEPLOY_TO_VPS` à `true`.
 
-### 6. Le devcontainer
+À faire sur le PC qui a les accès Ansible, dans l'ordre :
+1. **`my-vps`, `group_vars/all/main.yml`** : ajouter l'appli, puis `mise exec -- ansible-lint`, `ansible-playbook apps.yml --check --diff`, et `ansible-playbook apps.yml`.
+   ```yaml
+     - name: rockfaller
+       repository: https://github.com/cmnemoi/rockfaller
+       deployed_by: github-actions
+       routes:
+         - domain: rockfaller.cmnemoi.com
+           port: 8170
+           service: website
+           container_port: 8080
+   ```
+   Vérifier d'abord que le port 8170 est libre dans la liste.
+2. **DNS** : `rockfaller.cmnemoi.com` vers le VPS, si aucun enregistrement générique ne le couvre déjà.
+3. **GitHub, dépôt `cmnemoi/rockfaller`** : les secrets `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` et `VPS_PORT`, comme pour `monster-hotel` (la clé de déploiement que `apps.yml` crée), puis la variable `DEPLOY_TO_VPS` à `true`.
+4. **ghcr.io** : après la première publication, rendre le paquet `rockfaller` public, ou donner au VPS de quoi s'y connecter, comme pour `monster-hotel`.
+5. **Relancer le workflow `Image`** sur `main`, puis ouvrir `https://rockfaller.cmnemoi.com/pixi/game.html`.
+
+### 6. Le devcontainer — fait
+
+`.devcontainer/devcontainer.json` part de l'étape `tools` du `Dockerfile`, en linux/amd64. Le dossier de travail est monté par-dessus la copie de l'image : `postCreateCommand` relance `mise run install`, qui remplit ses `.haxelib` et `node_modules`.
+
 
 - `.devcontainer/` sur l'étape de construction de l'image.
 

@@ -1,0 +1,12 @@
+.git
+.haxelib
+html5/.haxelib
+node_modules
+dist
+client/client/bin
+client/levelEditor/bin
+test-results
+playwright-report
+tools/levels/refs
+tools/levels/__pycache__
+*.swp

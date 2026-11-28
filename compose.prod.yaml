@@ -1,0 +1,9 @@
+name: rockfaller
+
+services:
+  website:
+    container_name: rockfaller-website
+    image: ghcr.io/cmnemoi/rockfaller:${IMAGE_TAG:-main}
+    restart: unless-stopped
+    # Caddy, sur l'hôte, sert le domaine et relaie vers ce port local (my-vps : apps.yml, port 8170).
+    expose: ["8080"]
