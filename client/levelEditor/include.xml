@@ -2,5 +2,5 @@
 	<source path="src" />
 	<source path=".." />
 	<source path="../../src/com" />
-	<source path="../client/assets"/>
+	<source path="../../res/fonts"/>
 </extension>

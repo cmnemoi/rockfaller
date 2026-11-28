@@ -5,8 +5,8 @@ project="${1:-client}"
 mode="${2:-release}"
 
 case "$project" in
-  client) dir="client/client"; asset_dir="assetsWeb"; output="rockFallerMobile.swf" ;;
-  editor|levelEditor) dir="client/levelEditor"; asset_dir="../client/assetsWeb"; output="levelEditor.swf" ;;
+  client) dir="client/client"; asset_dir="../../res/atlases"; output="rockFallerMobile.swf" ;;
+  editor|levelEditor) dir="client/levelEditor"; asset_dir="../../res/atlases"; output="levelEditor.swf" ;;
   *) echo "usage: $0 [client|editor] [debug|release]" >&2; exit 2 ;;
 esac
 

@@ -18,8 +18,8 @@ cp web/index.html web/language.mjs web/favicon.ico "$site/"
 mkdir -p "$site/img" "$site/font"
 cp web/img/bg_game.jpg web/img/ogFb.png "$site/img/"
 cp -R web/img/flags "$site/img/"
-cp client/client/assets/BenchNine-Regular.ttf "$site/font/"
-cp -R client/client/sfx "$site/sfx"  # the game's sounds, for the JS build
+cp res/fonts/BenchNine-Regular.ttf "$site/font/"
+cp -R res/sfx "$site/sfx"  # the game's sounds, for the JS build
 cp "$swf" "$site/rockfaller.swf"
 
 archive="$(mktemp)"
@@ -39,10 +39,10 @@ pixi="node_modules/pixi.js/dist/browser/pixi.min.js"
 sed '/^\/\/# sourceMappingURL=/d' "$pixi" > "$site/pixi/pixi.min.js"
 # The game's assets, under the ids the game asks for (see html5/src/AssetManifest.hx).
 mkdir -p "$site/pixi/assets/data" "$site/pixi/assets/assets"
-cp -R client/client/assetsWeb/. "$site/pixi/assets/"
-cp data/loot.json "$site/pixi/assets/data/"
-cp client/client/assets/BenchNine-Regular.ttf client/client/assets/Mouse_Deco.ttf "$site/pixi/assets/assets/"
+cp -R res/atlases/. "$site/pixi/assets/"
+cp res/data/loot.json "$site/pixi/assets/data/"
+cp res/fonts/BenchNine-Regular.ttf res/fonts/Mouse_Deco.ttf "$site/pixi/assets/assets/"
 cp html5/game.html html5/perf-meter.js "$site/pixi/"
-cp html5/index.html client/client/assetsWeb/assets1.png client/client/assetsWeb/assets1.xml client/client/assetsWeb/taupinotron.png client/client/assetsWeb/taupinotron.xml "$site/pixi/"
+cp html5/index.html res/atlases/assets1.png res/atlases/assets1.xml res/atlases/taupinotron.png res/atlases/taupinotron.xml "$site/pixi/"
 
 echo "web version in $site"

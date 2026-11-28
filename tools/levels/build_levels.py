@@ -4,7 +4,7 @@
 """Builds one LevelInfo record per level from the segmented playthrough.
 
 Reads .cache/levels/*/attempts.json and the frames saved next to it by
-segment_video.py, and writes data/levels.json.
+segment_video.py, and writes res/data/levels.json.
 
 Enums are written as ["Constructor", arguments...], for example ["TRHole", 12],
 so the Haxe side can rebuild them with Type.createEnum.
@@ -34,10 +34,10 @@ from read_hud import read_goal, read_moves, read_star_thresholds
 
 ROOT = Path(__file__).parents[2]
 LEVELS_CACHE = ROOT / ".cache/levels"
-OUTPUT = ROOT / "data/levels.json"
+OUTPUT = ROOT / "res/data/levels.json"
 # Hand corrections, by level number, each with a "why"; see apply_overrides.
 OVERRIDES = Path(__file__).parent / "overrides.json"
-ASSETS = ROOT / "client/client/assetsWeb"
+ASSETS = ROOT / "res/atlases"
 LEVEL_VERSION = 1
 # Common.VALIDATE_LEVEL rejects a level whose deck weights do not add up to this.
 DECK_TOTAL = 500

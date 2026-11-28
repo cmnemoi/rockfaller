@@ -4,8 +4,8 @@ import haxe.macro.Expr;
 #end
 
 /**
- * The game's assets, listed at compile time from the classpath's assetsWeb and sfx folders, with the ids the game
- * asks for (paths inside assetsWeb, sound file names). The loading screen preloads them all into mt.AssetStore.
+ * The game's assets, listed at compile time from the classpath's atlases and sfx folders (res/), with the ids the game
+ * asks for (paths inside res/atlases, sound file names). The loading screen preloads them all into mt.AssetStore.
  * @spec html5.boot::everything-preloaded
  */
 class AssetManifest {
@@ -17,13 +17,13 @@ class AssetManifest {
 	#end
 
 	static macro function images():Expr {
-		var entries = [for (id in filesIn("assetsWeb", ".png")) macro {id: $v{id}, keepPixels: $v{StringTools.startsWith(id, "levels")}}];
+		var entries = [for (id in filesIn("atlases", ".png")) macro {id: $v{id}, keepPixels: $v{StringTools.startsWith(id, "levels")}}];
 		return macro $a{entries};
 	}
 
 	static macro function texts():Expr {
-		var found = filesIn("assetsWeb", ".json");
-		found.push("data/loot.json"); // OpenFL renamed the repository's data folder to data
+		var found = filesIn("atlases", ".json");
+		found.push("data/loot.json"); // the Flash build's id for res/data/loot.json
 		return macro $v{found};
 	}
 

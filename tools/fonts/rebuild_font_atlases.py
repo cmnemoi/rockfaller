@@ -3,12 +3,12 @@
 # ///
 """Redraws the bitmap font atlases missing from the archive.
 
-client/client/assetsWeb/benchNineFont.png and birminghamFont.png came empty:
+res/atlases/benchNineFont.png and birminghamFont.png came empty:
 the game drew every text set in those fonts (score goals, end screens, shop...)
 invisible. Their TexturePacker XML survived, so each glyph is drawn back in its
 box from a TrueType font, white on transparent: the game tints it.
 
-Birmingham.ttf comes from client/client/assets/birmingham.zip (regular weight:
+Birmingham.ttf comes from res/fonts/birmingham.zip (regular weight:
 its glyph widths match the atlas boxes best, 2 px apart on average).
 It has no accented letters: those get their letter without the accent. It has
 no ! ¡ ´ ¿ either: BenchNine draws those.
@@ -26,7 +26,7 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).parents[2]
-ATLASES = ROOT / "client/client/assetsWeb"
+ATLASES = ROOT / "res/atlases"
 BENCH_NINE = ROOT / "assets/BenchNine-Regular.ttf"
 BIRMINGHAM = ROOT / "assets/Birmingham.ttf"
 ATLAS_SIZE = (1024, 1024)

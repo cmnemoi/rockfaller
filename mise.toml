@@ -43,11 +43,11 @@ run = [
 
 [tasks."check:protocol"]
 description = "Check the offline server and the 180 levels"
-run = "haxe -cp . -cp src/com -D version2_1 -resource data/levels.json@levels -main tools.ProtocolCheck --interp"
+run = "haxe -cp . -cp src/com -D version2_1 -resource res/data/levels.json@levels -main tools.ProtocolCheck --interp"
 
 [tasks."check:progress"]
 description = "Check the player's progress"
-run = "haxe -cp . -cp src/com -D version2_1 -resource data/levels.json@levels -main tools.ProgressCheck --interp"
+run = "haxe -cp . -cp src/com -D version2_1 -resource res/data/levels.json@levels -main tools.ProgressCheck --interp"
 
 [tasks."test:levels"]
 description = "Test the level extraction (without the videos)"
@@ -88,7 +88,7 @@ run = "npx vite"
 [tasks."html5:check:boot"]
 description = "Check the JS build's progress store and asset list (compiled to JS, run by Node)"
 run = [
-  "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -cp client/client -cp src/com -lib h3d -lib mt -cp html5/src -main tools.BootCheck -js dist/checks/boot.js",
+  "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -cp res -cp src/com -lib h3d -lib mt -cp html5/src -main tools.BootCheck -js dist/checks/boot.js",
   "node dist/checks/boot.js",
 ]
 

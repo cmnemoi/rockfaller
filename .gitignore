@@ -4,7 +4,7 @@ bin/
 .haxelib/
 .cache/
 .vscode/
-client/client/lang/client-translated.pot
+res/lang/client-translated.pot
 dist/
 node_modules/
 test-results/

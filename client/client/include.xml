@@ -1,28 +1,18 @@
 <extension>
-	<assets path="assetsWeb" rename="" if="standalone" exclude="*.eot|*.svg|*.woff" />
+	<assets path="../../res/atlases" rename="" if="standalone" exclude="*.eot|*.svg|*.woff" />
 
-
-	<section unless="standalone">
-		<assets path="assets" rename="" exclude="*.eot|*.svg|*.woff|worlds" />
-		<assets path="assets/worlds" rename="worlds" include="*.meta.json"/>
-
-		<assets path="assets/worlds" rename="worlds" include="*.pvrtc1.pvr.z" if="ios"/>
-		<assets path="assets/worlds" rename="worlds" include="*.etc1.pvr.z" if="android"/>
-		<assets path="assets/worlds" rename="worlds" include="*.8888.pvr.z" unless="mobile"/>
-	</section>
 	
-	<assets path="sfx" include="*.mp3" rename="" unless="cpp" />
-	<assets path="sfx" include="*.ogg" rename="" if="cpp" />
+	<assets path="../../res/sfx" include="*.mp3" rename="" unless="cpp" />
+	<assets path="../../res/sfx" include="*.ogg" rename="" if="cpp" />
 
 	<source path="." />
 	<source path="src" />
 	<source path=".." />
-	<source path="lang" />
 	<source path="../../src/com" />
-	<source path="../../data" />
+	<source path="../../res" />
+	<source path="../../res/data" />
 	
-	<source path="assetsWeb" if="standalone" />
-	<source path="assets" unless="standalone" />
+	<source path="../../res/atlases" if="standalone" />
 	
 	<haxelib name="castle" />
 	<haxelib name="format" version="3.2.1" />
@@ -33,20 +23,20 @@
 	<haxedef name="NoTextureGC"/>
 	<haxedef name="sound"/>
 	<haxedef name="version2_1"/>
-	<haxeflag name="-D" value="resourcesPath=assetsWeb" if="standalone" />
+	<haxeflag name="-D" value="resourcesPath=../../res/atlases" if="standalone" />
 	<haxeflag name="-D" value="resourcesPath=assets" unless="standalone" />
 	
-	<assets path="../../data" rename="data" exclude="goals.*"/>
+	<assets path="../../res/data" rename="data" exclude="goals.*"/>
 	
-	<assets path="assets/BenchNine-Regular.ttf"/>
-	<assets path="assets/Mouse_Deco.ttf"/>
+	<assets path="../../res/fonts/BenchNine-Regular.ttf" rename="assets/BenchNine-Regular.ttf"/>
+	<assets path="../../res/fonts/Mouse_Deco.ttf" rename="assets/Mouse_Deco.ttf"/>
 	
 	<haxeflag name="-resource data.cdb@data" />
 	<haxeflag name="-resource levels.json@levels" />
-	<haxeflag name="-resource lang/client.fr.mo@fr" />
-	<haxeflag name="-resource lang/client.es.mo@es" />
-	<haxeflag name="-resource lang/client.en.mo@en" />
-	<haxeflag name="-resource lang/client.pt.mo@pt" />
-	<haxeflag name="-resource lang/client.it.mo@it" />
-	<haxeflag name="-resource lang/client.de.mo@de" />
+	<haxeflag name="-resource ../../res/lang/client.fr.mo@fr" />
+	<haxeflag name="-resource ../../res/lang/client.es.mo@es" />
+	<haxeflag name="-resource ../../res/lang/client.en.mo@en" />
+	<haxeflag name="-resource ../../res/lang/client.pt.mo@pt" />
+	<haxeflag name="-resource ../../res/lang/client.it.mo@it" />
+	<haxeflag name="-resource ../../res/lang/client.de.mo@de" />
 </extension>

@@ -18,7 +18,7 @@
 	<haxedef name="standalone"/>
 	<haxedef name="advanced-telemetry" if="standalone" />
 	<!--<haxedef name="profileGpu" if="standalone" />-->
-	<haxeflag name="-swf-lib" value="assetsWeb/loading.swf"/>
+	<haxeflag name="-swf-lib" value="../../res/atlases/loading.swf"/>
 	
 	
 	<section unless="debug"> 

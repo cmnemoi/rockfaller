@@ -28,13 +28,13 @@
 	<haxedef name="version2_1"/>
 	<!--<haxedef name="sound"/>-->
 	
-	<assets path="../client/assets" rename="" />
-	<assets path="../client/assetsWeb" rename="" exclude="loading.swf" />
+	<assets path="../../res/fonts" rename="" />
+	<assets path="../../res/atlases" rename="" exclude="loading.swf" />
 	<assets path="../../src/com" rename="com" />
 	
-	<source path="../client/assetsWeb" />
+	<source path="../../res/atlases" />
 	<include path="." />
-	<haxeflag name="-D" value="resourcesPath=../client/assetsWeb" />
+	<haxeflag name="-D" value="resourcesPath=../../res/atlases" />
 	
 	<!--<postBuild if="flash" unless="display" command="obfu9 -fake bin/flash/bin/levelEditor.swf -o ../../www/swf/levelEditor.local.swf"/>-->
 	<!--<postBuild if="flash" unless="display" command="obfu9 -keyfile ../../src/com/obfu.key bin/flash/bin/levelEditor.swf -o ../../www/swf/levelEditor.swf"/>-->

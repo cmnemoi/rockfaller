@@ -3,7 +3,7 @@
 # ///
 """Recognises the piece in each cell of the 9x10 grid on a level start frame.
 
-Each cell is compared with the game's own sprites (client/client/assetsWeb/assets1),
+Each cell is compared with the game's own sprites (res/atlases/assets1),
 scaled to the video. A sprite matches when its shape correlates best and its
 colours are close; a cell that matches no sprite is a hole.
 
@@ -18,7 +18,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-ATLAS = Path(__file__).parents[2] / "client/client/assetsWeb/assets1"
+ATLAS = Path(__file__).parents[2] / "res/atlases/assets1"
 GRID_COLUMNS, GRID_ROWS = 9, 10
 # Centre of the top-left cell and distance between cell centres, in 720p video pixels.
 FIRST_CELL_CENTER = (436, 147)

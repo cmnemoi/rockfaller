@@ -196,7 +196,7 @@ class Protocol {
 
 	/**
 	 * The 180 levels extracted from a playthrough video by tools/levels/build_levels.py,
-	 * embedded with -resource data/levels.json@levels. Enums are ["Constructor", args...].
+	 * embedded with -resource res/data/levels.json@levels. Enums are ["Constructor", args...].
 	 */
 	static function offlineLevels():Array<LevelInfo> {
 		if (levels == null) {

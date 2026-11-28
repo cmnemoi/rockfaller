@@ -90,7 +90,7 @@ class Lang
 		if( l.length == 2 && Lambda.has( haxe.Resource.listNames(), l ) )
 			LANG = l;
 		#if parseGetText
-		GetText.parse("src","lang/client.pot", "lang/client.en.po");
+		GetText.parse("src","../../res/lang/client.pot", "../../res/lang/client.en.po");
 		#end
 		T = new GetText();
 		T.readMo( haxe.Resource.getBytes(LANG) );
