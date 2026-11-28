@@ -111,23 +111,21 @@ Avant `mt` : la SpriteLib de `mt` utilise `h2d`, et les tests de `mt` en JS ont 
 - Essai d'abord : le haxelib de Haxe 4 peut-il installer aussi les bibliothèques du build Flash, dans `.haxelib` (le format du dépôt local est le même) ? Sinon, le build Flash garde une liste déclarative pour le haxelib de Haxe 3.
 - PixiJS 6.0.2 par npm, copié depuis `node_modules` ; le `curl` de PixiJS disparaît.
 
-### 5. L'image et le déploiement — préparé ici, à finir sur le PC qui a les accès Ansible
+### 5. L'image et le déploiement — fait
 
 Dans ce dépôt :
 - `Dockerfile` en trois étapes : `tools` (mise, Haxe 3.2.1, Haxe 4.3.7, Neko, Node, puis les bibliothèques de `deps/*.hxml` et npm), `build` (`mise run web`), puis le service par `nginx-unprivileged` sur le port 8080. Linux x86-64 seulement, comme Haxe 3.2.1 et Neko 2.1.
 - `compose.prod.yaml`, comme celui de `monster-hotel` : le service `website`, l'image `ghcr.io/cmnemoi/rockfaller:${IMAGE_TAG}`, le port 8080 exposé.
-- `.github/workflows/image.yml` : construit l'image, vérifie qu'elle sert la page Flash, la page du jeu et leurs scripts, la publie sur ghcr.io (étiquettes `sha-…` et `main`), puis déploie par SSH. Le déploiement attend la variable de dépôt `DEPLOY_TO_VPS` à `true`.
+- `.github/workflows/cd.yml` (« Continuous Deployment ») : `Build` construit l'image et la publie sur ghcr.io (étiquettes `sha-…` et `main`), `Deploy` la déploie par SSH. Sur une pull request, l'image est construite mais ni publiée ni déployée.
 
 Fait le 28 novembre 2026, sur le PC qui a les accès Ansible :
 - `my-vps` (commit `0ca5e06`, pas encore poussé) : l'appli `rockfaller` dans `group_vars/all/main.yml` (`rockfaller.cmnemoi.com`, port 8190, service `website`, port de conteneur 8080), sa clé de déploiement `files/ssh/deploy/rockfaller.pub`, et la ligne du plan d'adressage. `ansible-lint` passe ; `apps.yml --check` ne change que `rockfaller`.
 - Le DNS de `rockfaller.cmnemoi.com` pointe déjà vers le VPS.
 - Dépôt `cmnemoi/rockfaller` : secrets `VPS_HOST`, `VPS_PORT`, `VPS_USER` (`rockfaller`) et `VPS_SSH_KEY` (la clé privée de déploiement, effacée du poste).
 
-Reste, à lancer par toi (le garde-fou de Claude Code bloque l'application d'Ansible sur la production) :
-1. `cd ~/code/my-vps && mise exec -- ansible-playbook apps.yml --diff`, puis `git push`. Puis `mise exec -- ansible-playbook bootstrap.yml --diff` : le rôle `ssh` y ajoute l'utilisateur de l'appli à `AllowUsers` ; sans lui, sshd refuse la clé de déploiement.
-2. `gh variable set DEPLOY_TO_VPS --body true -R cmnemoi/rockfaller`, puis relancer le workflow `Image` sur `main` (une relance à la main publie et déploie aussi).
-3. Si le VPS ne peut pas tirer l'image : rendre public le paquet `ghcr.io/cmnemoi/rockfaller` (réglages du paquet sur GitHub), comme les autres applis.
-4. Ouvrir `https://rockfaller.cmnemoi.com/pixi/game.html`.
+Puis, par toi : `apps.yml` et `bootstrap.yml` appliqués (le rôle `ssh` de `bootstrap.yml` ajoute l'utilisateur de l'appli à `AllowUsers` de sshd : à refaire pour toute nouvelle appli), et `my-vps` poussé.
+
+Le site tourne sur https://rockfaller.cmnemoi.com depuis le 28 novembre 2026. nginx ne connaissait pas `.mjs` : `nginx/types.conf` le déclare en `text/javascript`, sinon le navigateur refuse le module de la page Flash.
 
 ### 6. Le devcontainer — fait
 
@@ -136,9 +134,10 @@ Reste, à lancer par toi (le garde-fou de Claude Code bloque l'application d'Ans
 
 - `.devcontainer/` sur l'étape de construction de l'image.
 
-### 7. Le retrait de GitHub Pages
+### 7. Le retrait de GitHub Pages — fait
 
-- Quand le VPS sert le site : le job de déploiement Pages disparaît.
+`.github/workflows/ci.yml` (« Continuous Integration ») installe, teste, construit et lance les tests de bout en bout ; il ne déploie plus sur GitHub Pages. Le site Pages reste en ligne avec sa dernière version tant qu'il n'est pas désactivé dans les réglages du dépôt.
+
 
 ## Hors périmètre
 

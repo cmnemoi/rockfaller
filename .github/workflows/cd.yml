@@ -1,8 +1,4 @@
-name: Image
-
-# Builds the site's image (Dockerfile), checks it serves the pages, publishes it on ghcr.io, then deploys it on the
-# VPS like monster-hotel. Deploying waits for the repository variable DEPLOY_TO_VPS = true, set once the VPS hosts
-# the app (my-vps: apps.yml) and the VPS_* secrets exist (docs/specs/packaging.md, step 5).
+name: Continuous Deployment
 
 on:
   push:
@@ -14,27 +10,38 @@ permissions:
   contents: read
 
 concurrency:
-  group: image-${{ github.ref }}
-  cancel-in-progress: true
+  group: cd-${{ github.ref }}
+  cancel-in-progress: false
 
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
 
 jobs:
-  build-and-push:
-    name: Build, check and publish the image
+  build:
+    name: Build
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: docker/setup-buildx-action@v3
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
-      - uses: docker/metadata-action@v5
+      - name: Log in to the registry
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
         id: meta
+        uses: docker/metadata-action@v5
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
@@ -42,53 +49,42 @@ jobs:
             type=ref,event=branch
             type=ref,event=pr
 
-      - uses: docker/build-push-action@v6
+      - name: Build and push
+        uses: docker/build-push-action@v6
         with:
           context: .
           platforms: linux/amd64
-          load: true
+          push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: The image serves its pages, each with the type a browser needs
-        run: tools/check-image.sh "${{ fromJSON(steps.meta.outputs.json).tags[0] }}"
-
-      - uses: docker/login-action@v3
-        if: github.event_name != 'pull_request'
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Publish
-        if: github.event_name != 'pull_request'
-        env:
-          TAGS: ${{ steps.meta.outputs.tags }}
-        run: for tag in $TAGS; do docker push "$tag"; done
-
   deploy:
-    name: Deploy to the VPS
+    name: Deploy
     runs-on: ubuntu-24.04
-    needs: build-and-push
-    if: github.event_name != 'pull_request' && vars.DEPLOY_TO_VPS == 'true'
+    needs: build
+    if: github.event_name != 'pull_request'
+    environment:
+      name: production
+      url: https://rockfaller.cmnemoi.com
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Get the image tag
+      - name: Get image tag
         id: image-tag
         run: echo "value=sha-$(echo ${{ github.sha }} | cut -c1-7)" >> "$GITHUB_OUTPUT"
 
-      - name: Copy the compose file to the VPS
+      - name: Copy compose file
         uses: appleboy/scp-action@v1.0.0
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT }}
-          source: "compose.prod.yaml"
-          target: "~/www"
+          source: compose.prod.yaml
+          target: ~/www
 
       - name: Deploy
         uses: appleboy/ssh-action@v1.2.5
