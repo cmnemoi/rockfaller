@@ -1,6 +1,6 @@
 # The site, built and served (docs/specs/packaging.md, step 5).
 # Build: the Flash client (Haxe 3.2.1, OpenFL), the PixiJS client (Haxe 4.3.7) and the pages, with the tools and
-# libraries mise.toml and deps/*.hxml pin. Haxe 3.2.1 and Neko 2.1 exist for x86-64 only: build it for linux/amd64
+# libraries mise.toml and libs-*.hxml pin. Haxe 3.2.1 and Neko 2.1 exist for x86-64 only: build it for linux/amd64
 # (docker build --platform linux/amd64; the CI and the devcontainer do).
 # The tools stage is also the devcontainer's image (.devcontainer/devcontainer.json).
 FROM ubuntu:24.04 AS tools
@@ -23,7 +23,7 @@ WORKDIR /rockfaller
 COPY mise.toml ./
 COPY html5/mise.toml html5/
 RUN mise trust mise.toml && mise trust html5/mise.toml && mise install && mise -C html5 install
-COPY deps deps
+COPY libs-flash.hxml libs-js.hxml ./
 COPY package.json package-lock.json ./
 RUN mise run install
 

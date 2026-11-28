@@ -1,14 +1,12 @@
-package tools;
-
 import Protocol;
 import Common;
 
 /**
  * Checks the offline server on the levels extracted from the playthrough.
- * Run: haxe -cp . -cp src/server -D version2_1 -resource res/data/levels.json@levels -main tools.ProtocolCheck --interp
+ * Run: mise run test:unit (test.hxml: utest, compiled to JS, run by Node)
  */
-class ProtocolCheck {
-	static function main() {
+class ProtocolTest extends utest.Test {
+	function testTheOfflineServerServesThe180ExtractedLevels() {
 		var levels = initLevels();
 		check(levels.length == 180, "the offline server serves the 180 extracted levels");
 
@@ -20,6 +18,10 @@ class ProtocolCheck {
 		for (level in levels)
 			check(Common.VALIDATE_LEVEL(level), "level " + level.level + " passes the game's validation");
 
+	}
+
+	function testTheExtractedLevelsKeepTheirSpecialRocksAndGoals() {
+		var levels = initLevels();
 		var level88 = levels[87];
 		check(hasManualRock(level88, 4, 0, TypeRock.TRBombCiv(7)), "level 88 has a time bomb at 7 on top of column 4");
 		check(level88.arStepScore.join(",") == "30000,40000,50000", "level 88 star thresholds");
@@ -30,6 +32,9 @@ class ProtocolCheck {
 		var level18 = levels[17];
 		check(level18.type.match(TypeGoal.TGGelatin(_.length => 15)), "level 18 asks for 15 gold cells, 7 of them under ice");
 
+	}
+
+	function testWinningLevel1UnlocksLevel2() {
 		var end = Protocol.offlineResponse(ProtocolCom.DoSendGame({
 			mobileID: null, level: 1, version: 1, date: null,
 			success: TypeEndGame.TEGVictory, score: 1000,
@@ -40,7 +45,7 @@ class ProtocolCheck {
 			case ProtocolCom.SendValidEndGame(userData, _):
 				check(userData.levelMax == 2, "winning level 1 unlocks level 2");
 			default:
-				throw "offline end game did not return validation";
+				check(false, "the offline end game returns a validation");
 		}
 	}
 
@@ -60,8 +65,7 @@ class ProtocolCheck {
 		return false;
 	}
 
-	static function check(condition:Bool, expectation:String) {
-		if (!condition)
-			throw "FAILED: " + expectation;
+	static function check(condition:Bool, expectation:String, ?pos:haxe.PosInfos) {
+		utest.Assert.isTrue(condition, expectation, pos);
 	}
 }

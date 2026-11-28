@@ -1,27 +1,15 @@
-package tools;
-
 import progress.LocalStorageProgressStore;
 import progress.Progress;
 
 /**
  * Checks what the JS build needs to start the game: the progress store and the list of assets to preload.
- * Run: mise run html5:check:boot (compiled to JS, run by Node)
+ * Run: mise run test:unit (test.hxml: utest, compiled to JS, run by Node)
  */
-class BootCheck {
+class BootTest extends utest.Test {
 	static inline var LAST_LEVEL = 180;
 
-	static function main() {
-		savedProgressComesBackOnTheNextVisit();
-		withNothingSavedANewGameStarts();
-		unavailableStorageStartsANewGameAndSavesNothing();
-		theManifestListsTheGameImagesWithTheirIds();
-		onlyTheLevelPathImagesKeepTheirPixels();
-		theManifestListsTheSoundsTheBankAsksFor();
-		trace("PASS");
-	}
-
 	/** @spec html5.boot::progress-in-local-storage */
-	static function savedProgressComesBackOnTheNextVisit() {
+	function testSavedProgressComesBackOnTheNextVisit() {
 		var storage = new FakeStorage();
 		new LocalStorageProgressStore(storage).save(Progress.newGame().recordVictory(1, 4800, LAST_LEVEL));
 
@@ -31,14 +19,14 @@ class BootCheck {
 	}
 
 	/** @spec html5.boot::progress-in-local-storage */
-	static function withNothingSavedANewGameStarts() {
+	function testWithNothingSavedANewGameStarts() {
 		var loaded = new LocalStorageProgressStore(new FakeStorage()).load();
 
 		check(loaded.unlockedLevel == 1, "with nothing saved, a new game starts at level 1");
 	}
 
 	/** @spec html5.boot::progress-in-local-storage: like the Flash store, the game goes on without saving */
-	static function unavailableStorageStartsANewGameAndSavesNothing() {
+	function testUnavailableStorageStartsANewGameAndSavesNothing() {
 		var store = new LocalStorageProgressStore(new FakeStorage(true));
 
 		var loaded = store.load();
@@ -48,7 +36,7 @@ class BootCheck {
 	}
 
 	/** @spec html5.boot::everything-preloaded */
-	static function theManifestListsTheGameImagesWithTheirIds() {
+	function testTheManifestListsTheGameImagesWithTheirIds() {
 		var images = [for (image in AssetManifest.IMAGES) image.id];
 
 		check(images.indexOf("design.png") >= 0 && images.indexOf("worlds/worldMagma.png") >= 0, "design.png and worlds/worldMagma.png are listed by their ids");
@@ -56,7 +44,7 @@ class BootCheck {
 	}
 
 	/** @spec html5.boot::everything-preloaded: pixels cost 16 MB per 2048 px atlas, ButtonLevel only reads the level paths' */
-	static function onlyTheLevelPathImagesKeepTheirPixels() {
+	function testOnlyTheLevelPathImagesKeepTheirPixels() {
 		var kept = [for (image in AssetManifest.IMAGES) if (image.keepPixels) image.id];
 		kept.sort(Reflect.compare);
 
@@ -64,13 +52,12 @@ class BootCheck {
 	}
 
 	/** @spec html5.boot::everything-preloaded */
-	static function theManifestListsTheSoundsTheBankAsksFor() {
+	function testTheManifestListsTheSoundsTheBankAsksFor() {
 		check(AssetManifest.SOUNDS.length == 81 && AssetManifest.SOUNDS.indexOf("Rockfaller_WIN.mp3") >= 0, "the 81 sounds are listed by file name (got " + AssetManifest.SOUNDS.length + ")");
 	}
 
-	static function check(condition:Bool, expectation:String) {
-		if (!condition)
-			throw "FAILED: " + expectation;
+	static function check(condition:Bool, expectation:String, ?pos:haxe.PosInfos) {
+		utest.Assert.isTrue(condition, expectation, pos);
 	}
 }
 

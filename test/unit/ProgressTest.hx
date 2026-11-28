@@ -1,5 +1,3 @@
-package tools;
-
 import Common;
 import Protocol;
 import progress.InMemoryProgressStore;
@@ -11,77 +9,46 @@ import progress.ProgressJson;
 /**
  * Checks the player's progress: unlocking levels, keeping best scores, and saving
  * them through the offline server.
- * Run: haxe -cp . -cp src/server -D version2_1 -resource res/data/levels.json@levels -main tools.ProgressCheck --interp
+ * Run: mise run test:unit (test.hxml: utest, compiled to JS, run by Node)
  */
-class ProgressCheck {
+class ProgressTest extends utest.Test {
 	static inline var LAST_LEVEL = 180;
 
-	static function main() {
-		aNewGameUnlocksOnlyLevel1();
-		winningTheLastUnlockedLevelUnlocksTheNextOne();
-		winningAnOlderLevelKeepsTheUnlockedLevel();
-		aVictoryKeepsTheBestScore();
-		aLevelNotYetUnlockedCannotBeRecorded();
-		winningTheLastLevelUnlocksNothingBeyondIt();
-		progressSurvivesAJsonRoundTrip();
-		unreadableSavedProgressStartsANewGame();
-		theOfflineServerSavesVictoriesAndServesThemBack();
-		theOfflineServerIgnoresDefeats();
-		aNewGameHasSeenNoTutorial();
-		aSeenTutorialIsRemembered();
-		seenTutorialsSurviveAJsonRoundTrip();
-		aSaveWithoutTutorialsHasSeenNone();
-		theOfflineServerSavesSeenTutorials();
-		winningLevels1To3MarksTheirTutorialsSeen();
-		losingLevel1LeavesItsTutorialToSee();
-		aNewGameSkipsTheTutorialsNotCheckedOnExtractedLevels();
-		aNewGameHasOnePickaxeAndNoLoot();
-		usingAPickaxeRemovesOneButNeverGoesBelowZero();
-		lootIsCollectedByKind();
-		theInventorySurvivesAJsonRoundTrip();
-		aSaveWithoutInventoryStartsWithTheStartingOne();
-		theOfflineServerSavesPickaxesUsedAndBought();
-		theOfflineServerCollectsLootFromEveryGameOnUnlockedLevels();
-		theUnlimitedEconomyNeverRunsOut();
-		theOfflineServerSpendsLivesAndGoldThroughTheEconomy();
-		trace("PASS");
-	}
-
-	static function aNewGameUnlocksOnlyLevel1() {
+	function testANewGameUnlocksOnlyLevel1() {
 		var progress = Progress.newGame();
 
 		check(progress.unlockedLevel == 1, "a new game unlocks level 1 only");
 		check(progress.bestScore(1) == null, "a new game has no best score");
 	}
 
-	static function winningTheLastUnlockedLevelUnlocksTheNextOne() {
+	function testWinningTheLastUnlockedLevelUnlocksTheNextOne() {
 		var progress = Progress.newGame().recordVictory(1, 4800, LAST_LEVEL);
 
 		check(progress.unlockedLevel == 2, "winning level 1 unlocks level 2");
 		check(progress.bestScore(1) == 4800, "winning level 1 records its score");
 	}
 
-	static function winningAnOlderLevelKeepsTheUnlockedLevel() {
+	function testWinningAnOlderLevelKeepsTheUnlockedLevel() {
 		var progress = Progress.newGame().recordVictory(1, 4800, LAST_LEVEL).recordVictory(1, 5000, LAST_LEVEL);
 
 		check(progress.unlockedLevel == 2, "winning level 1 again does not unlock level 3");
 	}
 
-	static function aVictoryKeepsTheBestScore() {
+	function testAVictoryKeepsTheBestScore() {
 		var progress = Progress.newGame().recordVictory(1, 4800, LAST_LEVEL);
 
 		check(progress.recordVictory(1, 5000, LAST_LEVEL).bestScore(1) == 5000, "a higher score replaces the best score");
 		check(progress.recordVictory(1, 3000, LAST_LEVEL).bestScore(1) == 4800, "a lower score keeps the best score");
 	}
 
-	static function aLevelNotYetUnlockedCannotBeRecorded() {
+	function testALevelNotYetUnlockedCannotBeRecorded() {
 		var progress = Progress.newGame().recordVictory(5, 9000, LAST_LEVEL);
 
 		check(progress.unlockedLevel == 1, "winning a locked level unlocks nothing");
 		check(progress.bestScore(5) == null, "winning a locked level records no score");
 	}
 
-	static function winningTheLastLevelUnlocksNothingBeyondIt() {
+	function testWinningTheLastLevelUnlocksNothingBeyondIt() {
 		var progress = Progress.newGame();
 		for (level in 1...4)
 			progress = progress.recordVictory(level, 1000, 3);
@@ -90,7 +57,7 @@ class ProgressCheck {
 		check(progress.bestScore(3) == 1000, "winning the last level records its score");
 	}
 
-	static function progressSurvivesAJsonRoundTrip() {
+	function testProgressSurvivesAJsonRoundTrip() {
 		var progress = Progress.newGame().recordVictory(1, 4800, LAST_LEVEL).recordVictory(2, 10875, LAST_LEVEL);
 
 		var restored = ProgressJson.decode(ProgressJson.encode(progress));
@@ -99,12 +66,12 @@ class ProgressCheck {
 		check(restored.bestScore(1) == 4800 && restored.bestScore(2) == 10875, "best scores survive JSON");
 	}
 
-	static function unreadableSavedProgressStartsANewGame() {
+	function testUnreadableSavedProgressStartsANewGame() {
 		for (saved in [null, "", "not json", '{"version":1}', '{"version":99,"unlockedLevel":7,"bestScores":{}}'])
 			check(ProgressJson.decode(saved).unlockedLevel == 1, "unreadable progress starts a new game: " + saved);
 	}
 
-	static function theOfflineServerSavesVictoriesAndServesThemBack() {
+	function testTheOfflineServerSavesVictoriesAndServesThemBack() {
 		var store = new InMemoryProgressStore();
 		Protocol.useProgressStore(store);
 
@@ -116,7 +83,7 @@ class ProgressCheck {
 		check(userData.arHighScore[1] == 4800, "the server serves the saved best score");
 	}
 
-	static function theOfflineServerIgnoresDefeats() {
+	function testTheOfflineServerIgnoresDefeats() {
 		var store = new InMemoryProgressStore();
 		Protocol.useProgressStore(store);
 
@@ -126,11 +93,11 @@ class ProgressCheck {
 		check(initUserData().arHighScore[1] == null, "a defeat records no score");
 	}
 
-	static function aNewGameHasSeenNoTutorial() {
+	function testANewGameHasSeenNoTutorial() {
 		check(!Progress.newGame().hasSeenTutorial(1), "a new game has seen no tutorial");
 	}
 
-	static function aSeenTutorialIsRemembered() {
+	function testASeenTutorialIsRemembered() {
 		var progress = Progress.newGame().markTutorialSeen(4).markTutorialSeen(4);
 
 		check(progress.hasSeenTutorial(4), "a seen tutorial is remembered");
@@ -138,7 +105,7 @@ class ProgressCheck {
 		check(progress.seenTutorials().length == 1, "a tutorial seen twice counts once");
 	}
 
-	static function seenTutorialsSurviveAJsonRoundTrip() {
+	function testSeenTutorialsSurviveAJsonRoundTrip() {
 		var progress = Progress.newGame().markTutorialSeen(4).markTutorialSeen(12);
 
 		var restored = ProgressJson.decode(ProgressJson.encode(progress));
@@ -146,14 +113,14 @@ class ProgressCheck {
 		check(restored.hasSeenTutorial(4) && restored.hasSeenTutorial(12), "seen tutorials survive JSON");
 	}
 
-	static function aSaveWithoutTutorialsHasSeenNone() {
+	function testASaveWithoutTutorialsHasSeenNone() {
 		var progress = ProgressJson.decode('{"version":1,"unlockedLevel":2,"bestScores":{"1":6525}}');
 
 		check(progress.unlockedLevel == 2, "a save from before tutorials keeps its levels");
 		check(progress.seenTutorials().length == 0, "a save from before tutorials has seen none");
 	}
 
-	static function theOfflineServerSavesSeenTutorials() {
+	function testTheOfflineServerSavesSeenTutorials() {
 		var store = new InMemoryProgressStore();
 		Protocol.useProgressStore(store);
 
@@ -169,7 +136,7 @@ class ProgressCheck {
 		}
 	}
 
-	static function winningLevels1To3MarksTheirTutorialsSeen() {
+	function testWinningLevels1To3MarksTheirTutorialsSeen() {
 		var store = new InMemoryProgressStore();
 		Protocol.useProgressStore(store);
 
@@ -179,7 +146,7 @@ class ProgressCheck {
 		check(store.load().seenTutorials().join(",") == "1,2,3", "winning levels 1 to 3 marks only their tutorials seen");
 	}
 
-	static function losingLevel1LeavesItsTutorialToSee() {
+	function testLosingLevel1LeavesItsTutorialToSee() {
 		var store = new InMemoryProgressStore();
 		Protocol.useProgressStore(store);
 
@@ -189,7 +156,7 @@ class ProgressCheck {
 	}
 
 	/** Tutorials 2 and 3 point at cells of Motion-Twin's layouts, which extracted levels lack. */
-	static function aNewGameSkipsTheTutorialsNotCheckedOnExtractedLevels() {
+	function testANewGameSkipsTheTutorialsNotCheckedOnExtractedLevels() {
 		var store = new InMemoryProgressStore();
 		Protocol.useProgressStore(store);
 
@@ -200,14 +167,14 @@ class ProgressCheck {
 		check(store.load().seenTutorials().length == 0, "skipped tutorials are not saved as seen");
 	}
 
-	static function aNewGameHasOnePickaxeAndNoLoot() {
+	function testANewGameHasOnePickaxeAndNoLoot() {
 		var inventory = Progress.newGame().inventory;
 
 		check(inventory.pickaxes == 1, "a new game has one pickaxe");
 		check(inventory.collectedLoots().length == 0, "a new game has no loot");
 	}
 
-	static function usingAPickaxeRemovesOneButNeverGoesBelowZero() {
+	function testUsingAPickaxeRemovesOneButNeverGoesBelowZero() {
 		var inventory = Inventory.starting().usePickaxe();
 
 		check(inventory.pickaxes == 0, "using a pickaxe removes one");
@@ -215,7 +182,7 @@ class ProgressCheck {
 		check(inventory.addPickaxes(5).pickaxes == 5, "bought pickaxes are added");
 	}
 
-	static function lootIsCollectedByKind() {
+	function testLootIsCollectedByKind() {
 		var inventory = Inventory.starting()
 			.collectLoots([{id: "fossilFish", num: 1}, {id: "gearPump", num: 2}])
 			.collectLoots([{id: "fossilFish", num: 3}]);
@@ -225,7 +192,7 @@ class ProgressCheck {
 		check(inventory.lootCount("dragonEgg") == 0, "loot never found counts zero");
 	}
 
-	static function theInventorySurvivesAJsonRoundTrip() {
+	function testTheInventorySurvivesAJsonRoundTrip() {
 		var inventory = Inventory.starting().addPickaxes(5).collectLoots([{id: "fossilFish", num: 2}]);
 		var progress = Progress.newGame().withInventory(inventory);
 
@@ -235,13 +202,13 @@ class ProgressCheck {
 		check(restored.lootCount("fossilFish") == 2, "loot survives JSON");
 	}
 
-	static function aSaveWithoutInventoryStartsWithTheStartingOne() {
+	function testASaveWithoutInventoryStartsWithTheStartingOne() {
 		var inventory = ProgressJson.decode('{"version":1,"unlockedLevel":2,"bestScores":{}}').inventory;
 
 		check(inventory.pickaxes == 1 && inventory.collectedLoots().length == 0, "a save from before the inventory gets the starting one");
 	}
 
-	static function theOfflineServerSavesPickaxesUsedAndBought() {
+	function testTheOfflineServerSavesPickaxesUsedAndBought() {
 		var store = new InMemoryProgressStore();
 		Protocol.useProgressStore(store);
 
@@ -259,7 +226,7 @@ class ProgressCheck {
 		check(initUserData().pickaxe == 5, "the server serves saved pickaxes");
 	}
 
-	static function theOfflineServerCollectsLootFromEveryGameOnUnlockedLevels() {
+	function testTheOfflineServerCollectsLootFromEveryGameOnUnlockedLevels() {
 		var store = new InMemoryProgressStore();
 		Protocol.useProgressStore(store);
 
@@ -271,7 +238,7 @@ class ProgressCheck {
 		check(loots.length == 1 && loots[0].id == "fossilFish" && loots[0].num == 2, "loot from games on unlocked levels is collected");
 	}
 
-	static function theUnlimitedEconomyNeverRunsOut() {
+	function testTheUnlimitedEconomyNeverRunsOut() {
 		var economy = new UnlimitedEconomy();
 		var progress = economy.spendGold(economy.spendLife(Progress.newGame()), Protocol.PRICE_5_LIFES);
 
@@ -279,7 +246,7 @@ class ProgressCheck {
 		check(economy.goldLeft(progress) == 10000, "gold is unlimited");
 	}
 
-	static function theOfflineServerSpendsLivesAndGoldThroughTheEconomy() {
+	function testTheOfflineServerSpendsLivesAndGoldThroughTheEconomy() {
 		Protocol.useProgressStore(new InMemoryProgressStore());
 
 		Protocol.offlineResponse(ProtocolCom.DoLaunchGame(1));
@@ -313,8 +280,7 @@ class ProgressCheck {
 		}
 	}
 
-	static function check(condition:Bool, expectation:String) {
-		if (!condition)
-			throw "FAILED: " + expectation;
+	static function check(condition:Bool, expectation:String, ?pos:haxe.PosInfos) {
+		utest.Assert.isTrue(condition, expectation, pos);
 	}
 }

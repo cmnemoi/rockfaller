@@ -33,17 +33,11 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@v6
 
-      - name: Cache Flash haxelibs
+      - name: Cache haxelibs
         uses: actions/cache@v4
         with:
           path: .haxelib
-          key: haxelib-${{ runner.os }}-${{ hashFiles('deps/flash.hxml') }}
-
-      - name: Cache JS haxelibs
-        uses: actions/cache@v4
-        with:
-          path: html5/.haxelib
-          key: haxelib-html5-${{ runner.os }}-${{ hashFiles('deps/js.hxml') }}
+          key: haxelib-${{ runner.os }}-${{ hashFiles('libs-*.hxml') }}
 
       - name: Install dependencies
         run: |

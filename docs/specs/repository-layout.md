@@ -26,7 +26,7 @@ res/
   sfx/  lang/  fonts/
   data/            levels.json, data.cdb, loot.json, goals.* (gardés pour plus tard)
 test/
-  unit/            tests Haxe du jeu (ex-tools/*Check.hx), avec utest
+  unit/            tests du jeu (ex-tools/*Check.hx, avec utest ; web/language.test.mjs)
   e2e/             tests Playwright (ex-html5/test)
 web/
   flash/           la page Flash (ex-web)
@@ -34,6 +34,8 @@ web/
 tools/             scripts de build, pipeline d'extraction des niveaux (avec ses tests), polices, sonde de performance
 docs/
 ```
+
+Les deux builds partagent un seul dépôt haxelib, `.haxelib` à la racine : les bibliothèques qu'ils ont en commun y sont aux mêmes versions.
 
 Un seul `build.hxml` qui lancerait les deux builds n'est pas possible : Flash et JS utilisent deux versions de Haxe.
 

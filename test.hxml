@@ -1,0 +1,14 @@
+# The game's unit tests (utest, Haxe 4), compiled to JS and run by Node: mise run test:unit.
+# cmnemoi/h3d's extraParams.hxml applies FlashDefaults: an Int left unset is 0, as in the game.
+-cp test/unit
+-cp src/server
+-cp src/html5
+-cp res
+-lib h3d
+-lib mt
+-lib utest
+-D version2_1
+-resource res/data/levels.json@levels
+-main TestMain
+-js dist/tests/unit.js
+--cmd node dist/tests/unit.js

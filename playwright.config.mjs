@@ -4,7 +4,7 @@ import { defineConfig } from '@playwright/test';
 const PORT = 4173;
 
 export default defineConfig({
-  testDir: 'html5/test',
+  testDir: 'test/e2e',
   forbidOnly: !!process.env.CI,
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,

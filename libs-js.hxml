@@ -1,5 +1,5 @@
-# The JS build's libraries, every version pinned (docs/specs/packaging.md). Installed into html5/.haxelib by
-# `mise run install`. No library installs its own dependencies.
+# The JS build's libraries, every version pinned (docs/specs/packaging.md). Installed into .haxelib, which both builds
+# share, by `mise run install`: the libraries both list are at the same versions. No library installs its own dependencies.
 -lib castle:1.6.1
 -lib format:3.2.1
 # The PixiJS 6 externs (cmnemoi's fork of Kadokadeo's), and their only dependency.
@@ -9,3 +9,5 @@
 -lib hxsl:git:https://github.com/cmnemoi/hxsl.git#466c46dec694a53259fbce8db00e42809262cba4
 -lib h3d:git:https://github.com/cmnemoi/h3d.git#ef899e5c096933424cac563c587f6e77323ec30b
 -lib mt:git:https://github.com/cmnemoi/mt.git#dde184180130861d1fe785a02a6591ecedecd7c9
+# The unit tests' framework (test.hxml).
+-lib utest:1.13.2
