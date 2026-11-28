@@ -94,34 +94,34 @@ run = "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -main tools.AtlasChe
 [tasks."html5:check:h2d"]
 description = "Check the h2d layer of the JS build (what it draws), compiled to JS and run by Node like the browser would"
 run = [
-  "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -cp .haxelib/h3d/git -cp html5/src -D h3d --macro \"addGlobalMetadata('', '@:build(FlashDefaults.build())', true, true, false)\" -main tools.H2dCheck -js dist/checks/h2d.js",
+  "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -lib h3d -cp html5/src -main tools.H2dCheck -js dist/checks/h2d.js",
   "node dist/checks/h2d.js",
 ]
 
 [tasks."html5:check:sound"]
 description = "Check the game's Sfx on the JS build's sound classes, with a fake audio backend (compiled to JS, run by Node)"
 run = [
-  "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -cp .haxelib/h3d/git -cp html5/src -D h3d --macro \"addGlobalMetadata('', '@:build(FlashDefaults.build())', true, true, false)\" -main tools.SoundCheck -js dist/checks/sound.js",
+  "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -lib h3d -cp html5/src -main tools.SoundCheck -js dist/checks/sound.js",
   "node dist/checks/sound.js",
 ]
 
 [tasks."html5:check:assets"]
 description = "Check how the JS build serves preloaded assets (compiled to JS, run by Node)"
 run = [
-  "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -cp .haxelib/h3d/git -cp html5/src -D h3d --macro \"addGlobalMetadata('', '@:build(FlashDefaults.build())', true, true, false)\" -main tools.AssetCheck -js dist/checks/assets.js",
+  "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -lib h3d -cp html5/src -main tools.AssetCheck -js dist/checks/assets.js",
   "node dist/checks/assets.js",
 ]
 
 [tasks."html5:check:boot"]
 description = "Check the JS build's progress store and asset list (compiled to JS, run by Node)"
 run = [
-  "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -cp client/client -cp src/com -cp .haxelib/h3d/git -cp html5/src -D h3d --macro \"addGlobalMetadata('', '@:build(FlashDefaults.build())', true, true, false)\" -main tools.BootCheck -js dist/checks/boot.js",
+  "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -cp client/client -cp src/com -lib h3d -cp html5/src -main tools.BootCheck -js dist/checks/boot.js",
   "node dist/checks/boot.js",
 ]
 
 [tasks."html5:check:spritelib"]
 description = "Check the SpriteLib (BLib, HSprite, AnimManager) on the h2d layer, with Haxe 4"
-run = "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -cp .haxelib/h3d/git -cp html5/src -D h3d --macro \"addGlobalMetadata('', '@:build(FlashDefaults.build())', true, true, false)\" -main tools.SpriteLibCheck --interp"
+run = "mise -C html5 exec -- haxe --cwd .. -cp . -cp client -lib h3d -cp html5/src -main tools.SpriteLibCheck --interp"
 
 [tasks.perf]
 description = "Measure the PixiJS version's screens in Chrome on the real GPU (not in CI: durations vary): run `mise run web` first. Options: --throttle 4, --texture-units 8, --gpu-time"

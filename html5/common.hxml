@@ -1,9 +1,7 @@
 # Options shared by the JS builds: run in html5/ through mise (Haxe 4.3.7).
-# The delahee/h3d fork comes first and src last: src's h2d classes replace the fork's GPU ones.
+# cmnemoi/h3d's rockfaller branch draws h2d with PixiJS in JS; its extraParams.hxml applies FlashDefaults
+# (Int, Float and Bool fields left unset get Flash's 0 and false, not JS's undefined).
 -cp ../client
--cp ../.haxelib/h3d/git
 -cp src
+-lib h3d
 -lib pixijs
--D h3d
-# Int, Float and Bool fields left unset get Flash's 0 and false, not JS's undefined.
---macro addGlobalMetadata('', '@:build(FlashDefaults.build())', true, true, false)

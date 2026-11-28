@@ -9,4 +9,5 @@ for lib in openfl:3.6.1 lime:2.9.1 hxsl:2.0.6 castle:1.6.1 format:3.2.1; do
   haxelib install "${lib%%:*}" "${lib##*:}" --always
 done
 haxelib set format 3.2.1 --always # castle pulls a newer format that breaks hxsl
-haxelib git h3d https://github.com/delahee/h3d.git 59f92055b84c4e6058dadcd6032b21258f29a2fd --always
+# cmnemoi's fork of delahee/h3d, 0.1.0: unchanged for Flash, h2d drawn by PixiJS in JS (docs/specs/packaging.md).
+haxelib git h3d https://github.com/cmnemoi/h3d.git 49aba50172eabf2d7aee199482997e66af8232d8 --always

@@ -60,19 +60,30 @@ Chaque étape : ses règles d'abord, puis ses tests, puis le code. Le SWF reste 
 - Étiquette `0.1.0`. Rockfaller l'épingle à la place du dépôt GitLab, et retire ses `untyped`.
 - Vérification : le build JS compile sans `untyped` sur PixiJS ; les tests de Rockfaller passent.
 
-### 2. Le dépôt `mt`
+### 2. Le fork de `h3d` — fait
+
+[`cmnemoi/h3d`](https://github.com/cmnemoi/h3d/tree/rockfaller), branche `rockfaller`, `0.1.0` (commit `49aba50`), épinglé par les deux scripts d'installation jusqu'à l'étape 4.
+- Les 19 fichiers sont des changements du fork, sous `#if (js || interp)` : des blocs fins pour `Sprite`, `Interactive` et `Timer`, les deux versions entières pour les autres. Les fins de ligne CRLF d'origine sont gardées : le diff ne montre que nos ajouts.
+- Le rendu PixiJS est dans `h2d.pixi`. `FlashDefaults.install()` est appelé par `extraParams.hxml` ; il ne fait rien en Flash ni sous Haxe 3.
+- 68 tests utest (`tests/H2dTest.hx`) tournent dans la CI du fork ; les 2 qui dépendent de `mt` restent dans `tools/H2dCheck.hx`.
+- Le SWF de Rockfaller reste identique octet pour octet (`b6745166…`).
+- Écart au plan : `pixijs` n'est pas une dépendance déclarée du fork, car le build Flash la réclamerait aussi. Un projet JS ajoute `-lib pixijs` lui-même.
+
+
+Avant `mt` : la SpriteLib de `mt` utilise `h2d`, et les tests de `mt` en JS ont besoin de `FlashDefaults`.
+
+
+- Branche `rockfaller` de `cmnemoi/h3d`, depuis `59f9205`. Les 19 fichiers masqués deviennent des changements dans les fichiers du fork, sous `#if pixijs` là où Flash et JS diffèrent. `PixiRenderer` et `ColorMatrixBatch` y entrent. `FlashDefaults` aussi, par `extraParams.hxml`. Dépend de `pixi-haxe`.
+- `H2dCheck` et la spec `html5-h2d-layer.md` y passent ; les tests réécrits avec utest.
+- Étiquette `0.1.0`. Rockfaller l'épingle, et ses deux builds le lisent.
+
+### 3. Le dépôt `mt`
 
 - Dépôt `cmnemoi/mt` : l'historique de `client/mt` (filtré depuis ce dépôt, pour garder les commits), et un `haxelib.json`.
 - Les cales JS `mt` et `openfl` de `html5/src` y entrent, sous `#if js`.
 - Les tests qui portent sur `mt` (`SpriteLibCheck`, `AtlasCheck`, `SoundCheck`, `AssetCheck`) y passent, réécrits avec utest. Sa CI les lance en Haxe 4.
 - Essai d'abord : utest et la bibliothèque `mt` compilent-ils encore avec Haxe 3.2.1 pour le build Flash ? Si utest ne le peut pas, les tests restent en Haxe 4 seulement ; le code de `mt` doit, lui, compiler dans les deux.
 - Étiquette `0.1.0`. Rockfaller l'épingle et retire `client/mt`.
-
-### 3. Le fork de `h3d`
-
-- Branche `rockfaller` de `cmnemoi/h3d`, depuis `59f9205`. Les 19 fichiers masqués deviennent des changements dans les fichiers du fork, sous `#if pixijs` là où Flash et JS diffèrent. `PixiRenderer` et `ColorMatrixBatch` y entrent. `FlashDefaults` aussi, par `extraParams.hxml`. Dépend de `pixi-haxe`.
-- `H2dCheck` et la spec `html5-h2d-layer.md` y passent ; les tests réécrits avec utest.
-- Étiquette `0.1.0`. Rockfaller l'épingle, et ses deux builds le lisent.
 
 ### 4. Le manifeste de Rockfaller
 
