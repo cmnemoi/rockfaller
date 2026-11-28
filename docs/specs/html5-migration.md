@@ -81,7 +81,7 @@ Cas décidés :
 - Sauvegarde Ruffle illisible : le jeu démarre à zéro, la sauvegarde Ruffle reste intacte, et la console affiche un avertissement.
 - Une sauvegarde PixiJS existe déjà : elle gagne, et le jeu ne relit plus jamais la sauvegarde Ruffle.
 
-À vérifier à l'étape 5 : la clé que Ruffle utilise dans `localStorage` dépend peut-être du chemin du SWF.
+Fait : `pwa::ruffle-save-migrated`. La clé de Ruffle ne dépend pas du chemin du SWF : le jeu donne le chemin `/` à son `SharedObject`.
 
 ### Le son démarre au premier clic
 
