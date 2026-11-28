@@ -88,6 +88,7 @@ test('in a landscape window, the game takes the whole height, centred', async ({
 /** @spec pwa::install-button */
 test('when the browser can install the game, a button offers it, and asks the browser', async ({ page }) => {
   await page.goto('/?lang=fr');
+  await expect(page.locator('canvas')).toHaveCount(1, { timeout: 30000 }); // the page's scripts have all run
   await page.evaluate(() => {
     const offer = new Event('beforeinstallprompt', { cancelable: true });
     offer.prompt = () => { window.installPrompted = true; return Promise.resolve(); };

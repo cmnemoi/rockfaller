@@ -78,10 +78,11 @@
 
   // The game plays in the page's language: it reads it when it starts.
   document.documentElement.lang = language;
+  // Listens to the browser's install prompt before anything waits: it can come early.
+  offerInstall(language);
   await startOnLatestVersion();
   keepTheSave();
   keepTheScreenOn();
-  offerInstall(language);
   const game = document.createElement("script");
   game.src = "game.js";
   document.body.append(game);
