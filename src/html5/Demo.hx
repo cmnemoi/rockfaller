@@ -17,7 +17,7 @@ class Demo {
 	static inline var GAME_WIDTH = 640;
 	static inline var GAME_HEIGHT = 768;
 	static inline var TITLE_FONT = "BenchNine";
-	static inline var TITLE_FONT_URL = "../font/BenchNine-Regular.ttf";
+	static inline var TITLE_FONT_URL = "../assets/assets/BenchNine-Regular.ttf";
 	static inline var TITLE_SIZE = 44;
 	static inline var DUCK_FRAME = 98;
 	static inline var DUCK_SOUND = "rocks_mouseover2.mp3";

@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
 const HAXE_SOURCES = ['src', 'res/data'];
-const GAME = resolve('dist/web/pixi/game.js');
+const GAME = resolve('dist/web/game.js');
 
 function rebuildGameOnHaxeChange() {
   let building = false;

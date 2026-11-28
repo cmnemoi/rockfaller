@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 
 async function startGame(page, query) {
-  await page.goto(`/pixi/game.html?lang=fr${query}`);
+  await page.goto(`/?lang=fr${query}`);
   await expect(page.locator('.loading')).toHaveCount(0, { timeout: 30000 });
 }
 

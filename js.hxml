@@ -18,7 +18,7 @@
 -D version2_1
 -D resourcesPath=res/atlases
 -main GameMain
--js dist/web/pixi/game.js
+-js dist/web/game.js
 # The resources the Flash build embeds (project.xml).
 -resource res/data/data.cdb@data
 -resource res/data/levels.json@levels

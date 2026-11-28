@@ -12,7 +12,7 @@ export default defineConfig({
   },
   webServer: {
     command: `python3 -m http.server ${PORT} --bind 127.0.0.1 --directory dist/web`,
-    url: `http://127.0.0.1:${PORT}/pixi/`,
+    url: `http://127.0.0.1:${PORT}/`,
     stderr: 'ignore', // python's http.server logs every request there
   },
 });

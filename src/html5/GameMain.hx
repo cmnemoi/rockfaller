@@ -8,7 +8,7 @@ import js.lib.Promise;
  */
 class GameMain {
 	static inline var ASSETS = "assets/";
-	static inline var SOUNDS = "../sfx/";
+	static inline var SOUNDS = "sfx/";
 	static var FONTS = [
 		{id: "assets/BenchNine-Regular.ttf", family: "BenchNine"},
 		{id: "assets/Mouse_Deco.ttf", family: "Mouse Deco"},

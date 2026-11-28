@@ -65,7 +65,7 @@ description = "Build the release Flash client"
 run = "bash tools/build-flash.sh client release"
 
 [tasks.web]
-description = "Assemble the web version in dist/web: the Flash page at /, the PixiJS page at /pixi/"
+description = "Assemble the web version in dist/web: the PixiJS game at /, the Flash version at /flash/"
 depends = ["build"]
 run = [
   "bash tools/build-web.sh",
