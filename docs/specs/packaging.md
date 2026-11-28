@@ -34,6 +34,7 @@ Décisions du 28 novembre 2026, prises en entretien. Ce document est le plan ; c
 
 ```
 cmnemoi/pixi-haxe  (externs PixiJS 6, fork de Kadokadeo)          SemVer
+cmnemoi/hxsl       (fork de ncannasse/hxsl, à hxsl 2.0.6)          SemVer
         ▲
 cmnemoi/h3d        (fork de delahee/h3d : Stage3D + couche PixiJS) SemVer
         ▲            FlashDefaults par extraParams.hxml
@@ -67,6 +68,9 @@ Chaque étape : ses règles d'abord, puis ses tests, puis le code. Le SWF reste 
 - Le rendu PixiJS est dans `h2d.pixi`. `FlashDefaults.install()` est appelé par `extraParams.hxml` ; il ne fait rien en Flash ni sous Haxe 3.
 - 68 tests utest (`tests/H2dTest.hx`) tournent dans la CI du fork ; les 2 qui dépendent de `mt` restent dans `tools/H2dCheck.hx`.
 - Le SWF de Rockfaller reste identique octet pour octet (`b6745166…`).
+- `0.1.1` (commit `ef899e5`) : les deux corrections d'API Flash que `tools/build-flash.sh` appliquait à chaque build (`Stage3dDriver`, `DrawProfiler`).
+- Ajout au plan, dans le même esprit : [`cmnemoi/hxsl`](https://github.com/cmnemoi/hxsl/tree/rockfaller) `0.1.0` (commit `466c46d`), fork de `ncannasse/hxsl` depuis `71a0e548`, le commit identique à `hxsl` 2.0.6 de haxelib. Il porte `Shader.invalidate` et `Shader.clone`, que le build ajoutait aussi à la volée. `build-flash.sh` ne modifie plus aucune bibliothèque, et le SWF reste identique.
+- Le haxelib de Haxe 3 lit ses options avant la commande : `haxelib --never git hxsl …` évite qu'il propose de passer `format` en 3.8.0.
 - Écart au plan : `pixijs` n'est pas une dépendance déclarée du fork, car le build Flash la réclamerait aussi. Un projet JS ajoute `-lib pixijs` lui-même.
 
 
