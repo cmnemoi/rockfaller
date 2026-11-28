@@ -1,0 +1,45 @@
+// The game as an application: installable from the browser, and playable offline.
+import { test, expect } from '@playwright/test';
+
+/** The manifest the game page links to, and its address. */
+async function readManifest(page) {
+  await page.goto('/');
+  const href = await page.locator('link[rel="manifest"]').getAttribute('href');
+  const url = new URL(href, page.url()).href;
+  return { url, manifest: await (await page.request.get(url)).json() };
+}
+
+/** @spec pwa::installable */
+test('the game declares itself an application that opens at the root', async ({ page }) => {
+  const { manifest } = await readManifest(page);
+
+  expect(manifest).toMatchObject({ id: '/', start_url: '/', scope: '/', name: 'Rockfaller Journey', short_name: 'Rockfaller' });
+  expect(['standalone', 'fullscreen']).toContain(manifest.display);
+});
+
+/** @spec pwa::installable */
+test('the application has icons of 192 and 512 px, for any shape and maskable', async ({ page }) => {
+  const { url, manifest } = await readManifest(page);
+
+  for (const purpose of ['any', 'maskable']) {
+    for (const size of [192, 512]) {
+      const icon = manifest.icons.find((candidate) => candidate.sizes === `${size}x${size}` && (candidate.purpose ?? 'any') === purpose);
+      expect(icon, `${purpose} icon of ${size} px`).toBeDefined();
+      const loaded = await page.evaluate((src) => new Promise((resolve) => {
+        const image = new Image();
+        image.onload = () => resolve(image.naturalWidth);
+        image.onerror = () => resolve(0);
+        image.src = src;
+      }), new URL(icon.src, url).href);
+      expect(loaded, `${icon.src} is a ${size} px image`).toBe(size);
+    }
+  }
+});
+
+/** @spec pwa::installable */
+test('iPhones get an icon for the home screen', async ({ page, request }) => {
+  await page.goto('/');
+  const href = await page.locator('link[rel="apple-touch-icon"]').getAttribute('href');
+
+  expect((await request.get(new URL(href, page.url()).href)).ok()).toBe(true);
+});
