@@ -1,9 +1,12 @@
 {
   "name": "rockfaller",
   "private": true,
-  "description": "Test tools and the dev server only: the game itself has no npm dependency.",
+  "description": "PixiJS for the JS build, and the test tools and dev server.",
   "devDependencies": {
     "@playwright/test": "1.65.0",
     "vite": "8.3.8"
+  },
+  "dependencies": {
+    "pixi.js": "6.0.2"
   }
 }

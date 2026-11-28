@@ -98,7 +98,14 @@ Avant `mt` : la SpriteLib de `mt` utilise `h2d`, et les tests de `mt` en JS ont 
 - Essai d'abord : utest et la bibliothèque `mt` compilent-ils encore avec Haxe 3.2.1 pour le build Flash ? Si utest ne le peut pas, les tests restent en Haxe 4 seulement ; le code de `mt` doit, lui, compiler dans les deux.
 - Étiquette `0.1.0`. Rockfaller l'épingle et retire `client/mt`.
 
-### 4. Le manifeste de Rockfaller
+### 4. Le manifeste de Rockfaller — fait
+
+- `deps/flash.hxml` et `deps/js.hxml` listent toutes les bibliothèques de chaque build : version haxelib, ou dépôt git et commit (`-lib h3d:git:URL#commit`). `mise run install` les installe avec `haxelib install … --always --skip-dependencies` : chaque manifeste donne toutes les versions, dépendances indirectes comprises.
+- Essai réussi : le haxelib de Haxe 4 remplit aussi le dépôt du build Flash, et Haxe 3.2.1 le lit. Un seul outil installe les deux builds. haxelib prend le `.haxelib` du dossier où il tourne : la tâche se place à la racine pour Flash, dans `html5/` pour JS.
+- `tools/install-deps.sh` et `html5/install-deps.sh` disparaissent. Les clés de cache de la CI suivent les manifestes.
+- PixiJS 6.0.2 vient de npm (`package.json`, vérifié par `package-lock.json`). `build-web.sh` le copie depuis `node_modules`, sans `curl` ; le fichier servi est identique à l'ancien, octet pour octet.
+- Vérifié sur une installation partie de zéro : SWF `8bae0922…`, tous les tests verts.
+
 
 - Un manifeste haxelib déclaratif par build (`-lib nom:version`, et les dépôts git épinglés par commit), lu par `haxelib install`. Les scripts `install-deps.sh` disparaissent.
 - Essai d'abord : le haxelib de Haxe 4 peut-il installer aussi les bibliothèques du build Flash, dans `.haxelib` (le format du dépôt local est le même) ? Sinon, le build Flash garde une liste déclarative pour le haxelib de Haxe 3.

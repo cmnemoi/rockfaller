@@ -1,14 +1,11 @@
 #!/usr/bin/env bash
 # Assembles the web version in dist/web: the page, the release SWF and a pinned,
-# self-hosted Ruffle (Flash emulator), plus a pinned PixiJS for /pixi/, so the pages depend on no CDN.
+# self-hosted Ruffle (Flash emulator), plus PixiJS from npm for /pixi/, so the pages depend on no CDN.
 # Run tools/build-flash.sh client release first.
 set -eu
 
 ruffle_version="0.7.1"
 ruffle_sha256="ef12edbee135d581a9cd523837d746da30a07a64dbf1cf472d2e472c656f4b5e"
-# PixiJS for the JS build (/pixi/): the version Kadokadeo uses with the pixi-haxe externs.
-pixi_version="6.0.2"
-pixi_sha256="2d44efaa49be95ff02c36b911a492d8699ea2bee5f095619feb624908cef37ab"
 
 cd "$(dirname "$0")/.."
 swf="client/client/bin/flash/bin/rockFallerMobile.swf"
@@ -36,9 +33,10 @@ rm -f "$site"/ruffle/*.map
 sed -i.bak '/^\/\/# sourceMappingURL=/d' "$site"/ruffle/*.js && rm -f "$site"/ruffle/*.bak
 
 mkdir -p "$site/pixi"
-curl -sSLf -o "$archive" "https://registry.npmjs.org/pixi.js/-/pixi.js-$pixi_version.tgz"
-echo "$pixi_sha256  $archive" | shasum -a 256 -c - >/dev/null
-tar xzf "$archive" -O package/dist/browser/pixi.min.js | sed '/^\/\/# sourceMappingURL=/d' > "$site/pixi/pixi.min.js"
+# PixiJS 6.0.2 for the JS build (/pixi/), from npm (package.json, checked by package-lock.json): run `npm ci` first.
+pixi="node_modules/pixi.js/dist/browser/pixi.min.js"
+[ -f "$pixi" ] || { echo "missing $pixi: run npm ci (mise run install)" >&2; exit 1; }
+sed '/^\/\/# sourceMappingURL=/d' "$pixi" > "$site/pixi/pixi.min.js"
 # The game's assets, under the ids the game asks for (see html5/src/AssetManifest.hx).
 mkdir -p "$site/pixi/assets/data" "$site/pixi/assets/assets"
 cp -R client/client/assetsWeb/. "$site/pixi/assets/"

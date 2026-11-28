@@ -26,16 +26,18 @@ DYLD_LIBRARY_PATH = "{{env.HOME}}/.local/share/mise/installs/neko/2-1-0"
 LD_LIBRARY_PATH = "{{env.HOME}}/.local/share/mise/installs/neko/2-1-0"
 NEKOPATH = "{{env.HOME}}/.local/share/mise/installs/neko/2-1-0"
 HAXE_STD_PATH = "{{env.HOME}}/.local/share/mise/installs/haxe/3.2.1/std"
-# Project-local haxelib repo, filled by tools/install-deps.sh.
+# Project-local haxelib repo, filled from deps/flash.hxml by `mise run install`.
 HAXELIB_PATH = "{{config_root}}/.haxelib"
 
 # Run `mise tasks` to list them, `mise run <task>` to run one.
 [tasks.install]
-description = "Install the haxelibs of both builds, Haxe 4 for the JS build (html5/mise.toml), and the npm test tools"
+description = "Install both builds' haxelibs from deps/*.hxml (Haxe 4's haxelib), Haxe 4 for the JS build (html5/mise.toml), and the npm tools"
 run = [
-  "bash tools/install-deps.sh",
   "mise -C html5 install",
-  "mise -C html5 exec -- bash install-deps.sh",
+  "mkdir -p .haxelib html5/.haxelib",
+  # haxelib uses the .haxelib of the folder it runs in: the root's for Flash, html5's for JS.
+  "mise -C html5 exec -- bash -c 'cd .. && haxelib install deps/flash.hxml --always --skip-dependencies'",
+  "mise -C html5 exec -- haxelib install ../deps/js.hxml --always --skip-dependencies",
   "npm ci --no-audit --no-fund",
 ]
 
