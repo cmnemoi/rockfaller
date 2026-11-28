@@ -1,4 +1,4 @@
-// The languages the game ships, in the order of the flags on the page.
+// The languages the game ships.
 export const LANGUAGES = ["fr", "en", "es", "de", "it", "pt"];
 
 const FALLBACK = "en";

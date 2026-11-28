@@ -30,6 +30,9 @@ Le jeu PixiJS s'ouvre à `/`. La version Flash reste jouable à `/flash/` jusqu'
 `{#pwa::old-address-redirects}`
 `/pixi/game.html?lang=en` ouvre `/?lang=en` : les liens déjà partagés gardent leur langue.
 
+`{#pwa::language-chosen}`
+Le jeu choisit sa langue comme le faisait la page Flash : celle de l'adresse (`?lang=`), puis le dernier choix fait par l'adresse, puis la première langue du navigateur que le jeu connaît, puis l'anglais. L'application installée, qui s'ouvre sur `/`, garde ainsi la langue du joueur.
+
 ### Sauvegardes Ruffle
 
 `{#pwa::ruffle-save-migrated}`
@@ -61,7 +64,7 @@ Le jeu demande `navigator.storage.persist()` au lancement, et garde l'écran all
 
 ## Étapes
 
-1. PixiJS à `/`, Flash à `/flash/`, redirection de `/pixi/game.html`.
+1. PixiJS à `/`, Flash à `/flash/`, redirection de `/pixi/game.html`. Le jeu choisit sa langue.
 2. Migration des sauvegardes Ruffle.
 3. Le site ne construit plus Flash ni Ruffle ; la démo sort du site déployé.
 4. Un seul `mise.toml` (Haxe 4) et `build.hxml`.

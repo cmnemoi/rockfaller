@@ -20,7 +20,7 @@ mkdir -p "$site"
 pixi="node_modules/pixi.js/dist/browser/pixi.min.js"
 [ -f "$pixi" ] || { echo "missing $pixi: run npm ci (mise run install)" >&2; exit 1; }
 sed '/^\/\/# sourceMappingURL=/d' "$pixi" > "$site/pixi.min.js"
-cp web/game/index.html web/game/perf-meter.js web/flash/favicon.ico "$site/"
+cp web/game/index.html web/game/language.mjs web/game/perf-meter.js web/flash/favicon.ico "$site/"
 # The game's assets, under the ids the game asks for (see src/html5/AssetManifest.hx).
 mkdir -p "$site/assets/data" "$site/assets/assets"
 cp -R res/atlases/. "$site/assets/"
@@ -35,7 +35,7 @@ cp web/pixi/index.html web/pixi/game.html res/atlases/assets1.png res/atlases/as
 # The Flash version, under /flash/, with a pinned, self-hosted Ruffle.
 flash="$site/flash"
 mkdir -p "$flash/ruffle" "$flash/img" "$flash/font"
-cp web/flash/index.html web/flash/language.mjs web/flash/favicon.ico "$flash/"
+cp web/flash/index.html web/game/language.mjs web/flash/favicon.ico "$flash/"
 cp web/flash/img/bg_game.jpg web/flash/img/ogFb.png "$flash/img/"
 cp -R web/flash/img/flags "$flash/img/"
 cp res/fonts/BenchNine-Regular.ttf "$flash/font/"

@@ -15,6 +15,28 @@
 <body>
 <script src="perf-meter.js"></script>
 <script src="pixi.min.js"></script>
-<script src="game.js"></script>
+<script type="module">
+  import { chooseLanguage } from "./language.mjs";
+
+  const SAVED_LANGUAGE_KEY = "rockfaller.language";
+
+  // Storage can be blocked (private window, cleared site data): the game still starts without it.
+  function savedLanguage() {
+    try { return localStorage.getItem(SAVED_LANGUAGE_KEY); } catch { return null; }
+  }
+  function saveLanguage(language) {
+    try { localStorage.setItem(SAVED_LANGUAGE_KEY, language); } catch {}
+  }
+
+  const requested = new URLSearchParams(location.search).get("lang");
+  const language = chooseLanguage({ requested, saved: savedLanguage(), browserLanguages: navigator.languages ?? [] });
+  if (requested === language) saveLanguage(language);
+
+  // The game plays in the page's language: it reads it when it starts.
+  document.documentElement.lang = language;
+  const game = document.createElement("script");
+  game.src = "game.js";
+  document.body.append(game);
+</script>
 </body>
 </html>

@@ -15,3 +15,22 @@ test('the Flash version stays playable under /flash/', async ({ request }) => {
     expect((await request.get(file)).status(), file).toBe(200);
   }
 });
+
+test.describe('in a German browser', () => {
+  test.use({ locale: 'de-DE' });
+
+  /** @spec pwa::language-chosen */
+  test('the game opens in the browser\'s language', async ({ page }) => {
+    await page.goto('/');
+
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  });
+
+  /** @spec pwa::language-chosen */
+  test('the game keeps the language a link asked for, on the next visits', async ({ page }) => {
+    await page.goto('/?lang=it');
+    await page.goto('/');
+
+    await expect(page.locator('html')).toHaveAttribute('lang', 'it');
+  });
+});

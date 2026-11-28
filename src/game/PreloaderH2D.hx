@@ -164,8 +164,8 @@ class PreloaderH2D extends mt.deepnight.deprecated.HProcess
 			#if flash
 			var l = flash.Lib.current.stage.loaderInfo.parameters.lang;
 			#else
-			// The JS build takes the language from the page's address, like Flash from the page's parameters.
-			var l = new js.html.URLSearchParams(js.Browser.location.search).get("lang");
+			// The JS build plays in the page's language, which the page chose (web/game/language.mjs), as Flash plays in the one the page passed.
+			var l = js.Browser.document.documentElement.lang;
 			#end
 		#else
 			var l = App.current.lang;
