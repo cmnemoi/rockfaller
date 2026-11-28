@@ -1,0 +1,99 @@
+# Packaging : bibliothèques à part, dépendances déclarées, image du site
+
+Décisions du 28 novembre 2026, prises en entretien. Ce document est le plan ; chaque étape écrira ses règles dans la spec concernée avant ses tests.
+
+## Pourquoi
+
+- Les bibliothèques Motion-Twin (`client/mt`, 319 fichiers), la couche h2d sur PixiJS (`html5/src`) et nos ajouts aux externs PixiJS vivent dans ce dépôt, ou en contournement (`untyped`). Elles ne sont ni versionnées, ni réutilisables, ni testées à part.
+- La version HTML5 ne modifie pas `h3d` : elle masque 19 de ses fichiers par l'ordre du classpath. Quatre sont des copies modifiées (`Sprite`, `Interactive`, `Scene`, `Timer`), qui dérivent sans diff lisible.
+- Les dépendances s'installent par deux scripts bash (`tools/install-deps.sh`, `html5/install-deps.sh`) et des `curl` vérifiés par SHA-256 (`tools/build-web.sh`).
+- Le site n'est déployé que sur GitHub Pages ; il doit tourner sur le VPS, comme les autres jeux.
+
+## Décisions
+
+| # | Sujet | Décision |
+|---|---|---|
+| 1 | Conteneur | Une image qui **sert** le site, pour le VPS. Un devcontainer en secours ; mise reste l'outil local. Eternaltwin n'utilise pas de conteneurs (Ansible maison [katal](https://gitlab.com/eternaltwin/katal), systemd) : l'image est pour le VPS seulement. |
+| 2 | Bibliothèques Haxe | **haxelib**, en déclaratif : plus de scripts bash. lix ne gère pas Haxe 3, et Eternaltwin utilise haxelib. |
+| 3 | Bibliothèques JS | PixiJS 6.0.2 par npm maintenant. Ruffle par npm en 0.8.0, après vérification de la version Flash ; d'ici là, son téléchargement épinglé reste. |
+| 4 | `h3d` | Un **vrai fork**, changements dans les fichiers, avec `#if pixijs` là où Flash et JS diffèrent. Il sert aux deux builds. Sur ton GitHub : le fork [`cmnemoi/h3d`](https://github.com/cmnemoi/h3d) de `delahee/h3d` existe déjà ; une branche part du commit `59f9205` utilisé aujourd'hui. |
+| 5 | Contenu du fork `h3d` | **La couche entière** : les fichiers `h2d`, `h3d`, `hxd` remplacés, plus le rendu PixiJS (`PixiRenderer`, `ColorMatrixBatch`). Il dessine un jeu `h2d` avec PixiJS, sans rien de Rockfaller. |
+| 6 | Dépendance aux bibliothèques | Une **étiquette** par livraison, résolue en commit dans le manifeste du jeu. Pas de publication sur haxelib.org. |
+| 7 | Image | `Dockerfile` en deux étapes : construction (Haxe 3.2.1, Haxe 4.3.7, Neko, Node ; linux/amd64), puis service. Publiée sur ghcr.io par la CI. Même modèle que [`monster-hotel`](https://github.com/cmnemoi/monster-hotel). |
+| 8 | Serveur | Le VPS de [`my-vps`](https://github.com/cmnemoi/my-vps) : Podman rootless, Caddy pour le HTTPS. L'image sert en HTTP sur le port 8080 du conteneur (`nginx-unprivileged`) ; la CI copie le `compose.prod.yaml` et lance `pull` puis `up` par SSH. |
+| 9 | Bibliothèques Motion-Twin | Un dépôt **`mt`** sur ton GitHub : `client/mt` importé tel quel, puis nos changements comme commits. Pas de dépôt `mt` commun réutilisable : nos changements l'auraient divergé. |
+| 10 | Cales JS | Les cales `mt` (`mt.Assets`, `mt.audio`) et `openfl` (`Assets`, `Lib`, `URLRequest`) vont dans `mt`, sous `#if js`, à côté de leur version Flash. `FlashDefaults` va dans le fork `h3d`, appliqué par son `extraParams.hxml`. |
+| 11 | Externs PixiJS | Un fork de [`pixi-haxe`](https://gitlab.com/eternaltwin/kadokadeo/pixi-haxe) (celui de Kadokadeo) sur ton GitHub, avec ce qui nous manque (`BatchPluginFactory`, `Matrix.set`…), pour retirer nos `untyped`. À proposer ensuite à Kadokadeo. |
+| 12 | Versions | **SemVer pour les bibliothèques**, à partir de `0.1.0` ; **CalVer pour le jeu** (`2026.11.0`). |
+| 13 | Tests et specs | Ils suivent le code dans les nouveaux dépôts, avec leur CI. Les tests des bibliothèques passent sur un **vrai framework**, [utest](https://lib.haxe.org/p/utest/), en Haxe 4 (Node et `--interp`). Rockfaller garde les tests du jeu et les tests Playwright de bout en bout. |
+| 14 | GitHub Pages | **Retiré** quand le VPS tourne. |
+| 15 | Domaine | `rockfaller.cmnemoi.com`, port local 8170 dans `apps.yml`. |
+| 16 | Ordre | Celui des étapes ci-dessous. |
+
+## Architecture visée
+
+```
+cmnemoi/pixi-haxe  (externs PixiJS 6, fork de Kadokadeo)          SemVer
+        ▲
+cmnemoi/h3d        (fork de delahee/h3d : Stage3D + couche PixiJS) SemVer
+        ▲            FlashDefaults par extraParams.hxml
+cmnemoi/mt         (bibliothèques Motion-Twin + cales JS mt, openfl) SemVer
+        ▲
+cmnemoi/rockfaller (le jeu, ses ressources, ses tests de bout en bout) CalVer
+                     manifeste : toutes les versions, épinglées en commits
+```
+
+- Les bibliothèques déclarent leurs dépendances par nom dans `haxelib.json`. Seul le manifeste du jeu épingle toutes les versions, dépendances indirectes comprises : haxelib ne sait pas bien épingler une dépendance git depuis une bibliothèque.
+- Pour travailler sur une bibliothèque et le jeu ensemble : `haxelib dev h3d ../h3d`. La CI utilise toujours la version épinglée.
+- Les deux builds lisent les mêmes bibliothèques. Tout changement d'une bibliothèque garde le SWF de Rockfaller identique octet pour octet.
+
+## Étapes
+
+Chaque étape : ses règles d'abord, puis ses tests, puis le code. Le SWF reste identique, `mise run test` et `mise run test:site` passent, et le site reste en ligne.
+
+### 1. Le fork de `pixi-haxe`
+
+- Dépôt `cmnemoi/pixi-haxe`, avec l'historique de Kadokadeo, au commit `57a718ce` utilisé aujourd'hui.
+- Ajouts : `BatchPluginFactory`, `Matrix.set`, et les autres membres de PixiJS 6.0.2 que Rockfaller lit en `untyped`.
+- Étiquette `0.1.0`. Rockfaller l'épingle à la place du dépôt GitLab, et retire ses `untyped`.
+- Vérification : le build JS compile sans `untyped` sur PixiJS ; les tests de Rockfaller passent.
+
+### 2. Le dépôt `mt`
+
+- Dépôt `cmnemoi/mt` : l'historique de `client/mt` (filtré depuis ce dépôt, pour garder les commits), et un `haxelib.json`.
+- Les cales JS `mt` et `openfl` de `html5/src` y entrent, sous `#if js`.
+- Les tests qui portent sur `mt` (`SpriteLibCheck`, `AtlasCheck`, `SoundCheck`, `AssetCheck`) y passent, réécrits avec utest. Sa CI les lance en Haxe 4.
+- Essai d'abord : utest et la bibliothèque `mt` compilent-ils encore avec Haxe 3.2.1 pour le build Flash ? Si utest ne le peut pas, les tests restent en Haxe 4 seulement ; le code de `mt` doit, lui, compiler dans les deux.
+- Étiquette `0.1.0`. Rockfaller l'épingle et retire `client/mt`.
+
+### 3. Le fork de `h3d`
+
+- Branche `rockfaller` de `cmnemoi/h3d`, depuis `59f9205`. Les 19 fichiers masqués deviennent des changements dans les fichiers du fork, sous `#if pixijs` là où Flash et JS diffèrent. `PixiRenderer` et `ColorMatrixBatch` y entrent. `FlashDefaults` aussi, par `extraParams.hxml`. Dépend de `pixi-haxe`.
+- `H2dCheck` et la spec `html5-h2d-layer.md` y passent ; les tests réécrits avec utest.
+- Étiquette `0.1.0`. Rockfaller l'épingle, et ses deux builds le lisent.
+
+### 4. Le manifeste de Rockfaller
+
+- Un manifeste haxelib déclaratif par build (`-lib nom:version`, et les dépôts git épinglés par commit), lu par `haxelib install`. Les scripts `install-deps.sh` disparaissent.
+- Essai d'abord : le haxelib de Haxe 4 peut-il installer aussi les bibliothèques du build Flash, dans `.haxelib` (le format du dépôt local est le même) ? Sinon, le build Flash garde une liste déclarative pour le haxelib de Haxe 3.
+- PixiJS 6.0.2 par npm, copié depuis `node_modules` ; le `curl` de PixiJS disparaît.
+
+### 5. L'image et le déploiement
+
+- `Dockerfile` en deux étapes ; `compose.prod.yaml` ; CI qui publie sur ghcr.io et déploie par SSH, comme `monster-hotel`.
+- `my-vps` : l'entrée `rockfaller` dans `apps.yml` (domaine, port 8170). C'est un changement dans ton dépôt d'infrastructure : je te le proposerai, tu l'appliques avec Ansible.
+- Test : l'image construite sert la page du jeu, et les tests Playwright passent contre elle.
+
+### 6. Le devcontainer
+
+- `.devcontainer/` sur l'étape de construction de l'image.
+
+### 7. Le retrait de GitHub Pages
+
+- Quand le VPS sert le site : le job de déploiement Pages disparaît.
+
+## Hors périmètre
+
+- Publier les bibliothèques sur haxelib.org.
+- Les proposer à Eternaltwin ou à Kadokadeo : après, une fois stables.
+- Ruffle 0.8.0 : après vérification de la version Flash.
