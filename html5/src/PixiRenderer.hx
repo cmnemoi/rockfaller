@@ -1,8 +1,14 @@
+import ColorMatrixBatch.ColorMatrixSprite;
 import h2d.RenderContext.DrawCommand;
+import js.html.webgl.RenderingContext;
+import pixi.core.Pixi.BlendModes;
 import pixi.core.display.Container;
 import pixi.core.math.Matrix;
+import pixi.core.renderers.webgl.Renderer;
 import pixi.core.sprites.Sprite;
+import pixi.core.textures.RenderTexture;
 import pixi.core.textures.Texture;
+import pixi.core.utils.Utils;
 
 /**
  * Shows the h2d layer's draw commands with PixiJS: one PixiJS sprite per command, in drawing order.
@@ -24,9 +30,11 @@ class PixiRenderer {
 	static var placement = new Matrix();
 
 	public var root(default, null):Container;
-	var sprites:Array<Sprite>;
+	var sprites:Array<ColorMatrixSprite>;
+	// The alphaMap mask of each sprite, at the same index: made the first time a sprite needs one.
+	var masks:Array<Sprite> = [];
 
-	public function new(pixiRenderer:Dynamic) {
+	public function new(pixiRenderer:Renderer) {
 		root = new Container();
 		sprites = [];
 		addBlendModesMissingFromPixi(pixiRenderer);
@@ -37,20 +45,20 @@ class PixiRenderer {
 	 * @spec html5.h2d::shaders-ready-before-play: the first picture that uses a shader links it, up to 378 ms frozen.
 	 * Each way this renderer draws is drawn once, off the page: the batch, the color plugin, a masked sprite.
 	 */
-	static function prepareShaders(pixiRenderer:Dynamic) {
+	static function prepareShaders(pixiRenderer:Renderer) {
 		var cases = new Container();
 		var batched = new Sprite(Texture.WHITE);
 		cases.addChild(batched);
-		var colored = new Sprite(Texture.WHITE);
+		var colored = new ColorMatrixSprite(Texture.WHITE);
 		colored.pluginName = ColorMatrixBatch.PLUGIN;
-		untyped colored.colorMatrix = [for (index in 0...20) index % 6 == 0 ? 1.0 : 0.0];
+		colored.colorMatrix = [for (index in 0...20) index % 6 == 0 ? 1.0 : 0.0];
 		cases.addChild(colored);
 		var masked = new Sprite(Texture.WHITE);
 		var mask = new Sprite(Texture.WHITE);
 		masked.mask = mask;
 		cases.addChild(mask);
 		cases.addChild(masked);
-		var target = pixi.core.textures.RenderTexture.create(1, 1);
+		var target = RenderTexture.create(1, 1);
 		pixiRenderer.render(cases, target);
 		target.destroy(true);
 		cases.destroy({children: true});
@@ -60,13 +68,11 @@ class PixiRenderer {
 	 * @spec html5.h2d.color::blend-mode-like-fork: the fork's SoftAdd and SoftOverlay are GPU factor pairs, which PixiJS can take as they are.
 	 * PixiJS also looks every mode up in its premultiplied-alpha table, where a missing id would give no mode at all.
 	 */
-	static function addBlendModesMissingFromPixi(pixiRenderer:Dynamic) {
-		var gl = pixiRenderer.gl;
-		var factorsByMode:Array<Array<Int>> = pixiRenderer.state.blendModes;
-		factorsByMode[SOFT_ADD] = [gl.ONE_MINUS_DST_COLOR, gl.ONE];
-		factorsByMode[SOFT_OVERLAY] = [gl.DST_COLOR, gl.ONE];
-		var modeByAlphaMode:Array<Array<Int>> = untyped PIXI.utils.premultiplyBlendMode;
-		for (modes in modeByAlphaMode) {
+	static function addBlendModesMissingFromPixi(pixiRenderer:Renderer) {
+		var factorsByMode = pixiRenderer.state.blendModes;
+		factorsByMode[SOFT_ADD] = [RenderingContext.ONE_MINUS_DST_COLOR, RenderingContext.ONE];
+		factorsByMode[SOFT_OVERLAY] = [RenderingContext.DST_COLOR, RenderingContext.ONE];
+		for (modes in Utils.premultiplyBlendMode) {
 			modes[SOFT_ADD] = SOFT_ADD;
 			modes[SOFT_OVERLAY] = SOFT_OVERLAY;
 		}
@@ -78,7 +84,7 @@ class PixiRenderer {
 	 * @spec html5.h2d.color::color-matrix-in-batch: any other goes into the batch shader, not into a filter,
 	 * which would cost two render target switches per sprite.
 	 */
-	static function showColor(sprite:Sprite, colorMatrix:Array<Float>) {
+	static function showColor(sprite:ColorMatrixSprite, colorMatrix:Array<Float>) {
 		sprite.tint = WHITE;
 		sprite.pluginName = DEFAULT_BATCH;
 		if (colorMatrix == null)
@@ -89,7 +95,7 @@ class PixiRenderer {
 			return;
 		}
 		sprite.pluginName = ColorMatrixBatch.PLUGIN;
-		untyped sprite.colorMatrix = colorMatrix;
+		sprite.colorMatrix = colorMatrix;
 	}
 
 	/** In PixiJS's 5 x 4 matrix, each output's factor of the same input is on the diagonal: every 6th number. */
@@ -111,8 +117,8 @@ class PixiRenderer {
 	 * @spec html5.h2d.color::alpha-map: a PixiJS sprite mask multiplies by its picture's red times its alpha,
 	 * which is the fork's red for an opaque mask. The mask sprite lies exactly over the drawn sprite.
 	 */
-	function showAlphaMap(sprite:Sprite, command:DrawCommand) {
-		var mask:Sprite = untyped sprite.__alphaMap;
+	function showAlphaMap(index:Int, sprite:Sprite, command:DrawCommand) {
+		var mask = masks[index];
 		if (command.alphaMap == null) {
 			if (sprite.mask != null) sprite.mask = null;
 			if (mask != null) mask.visible = false;
@@ -120,7 +126,7 @@ class PixiRenderer {
 		}
 		if (mask == null) {
 			mask = new Sprite(Texture.EMPTY);
-			untyped sprite.__alphaMap = mask;
+			masks[index] = mask;
 			root.addChild(mask);
 		}
 		var map = command.alphaMap;
@@ -128,7 +134,7 @@ class PixiRenderer {
 			mask.texture = new Texture(map.texture.pixiTexture);
 		cutTo(mask.texture, map.cutX, map.cutY, map.cutWidth, map.cutHeight);
 		// The mask's picture is stretched over the drawn cut, like the fork's alphaMap UVs.
-		mask.transform.setFromMatrix(placementOf(command.a * command.cutWidth / map.cutWidth, command.b * command.cutWidth / map.cutWidth,
+		mask.transform.setFromMatrix(placement.set(command.a * command.cutWidth / map.cutWidth, command.b * command.cutWidth / map.cutWidth,
 			command.c * command.cutHeight / map.cutHeight, command.d * command.cutHeight / map.cutHeight, command.tx, command.ty));
 
 		mask.visible = true;
@@ -136,28 +142,17 @@ class PixiRenderer {
 	}
 
 	/** The PixiJS mode with the fork's factor pair (Drawable.setupShader), for premultiplied textures. */
-	static function pixiBlendModeOf(mode:h2d.BlendMode):Int {
-		var pixiModes:Dynamic = untyped PIXI.BLEND_MODES;
+	static function pixiBlendModeOf(mode:h2d.BlendMode):BlendModes {
 		return switch (mode) {
-			case null | Normal: pixiModes.NORMAL;
-			case Add: pixiModes.ADD;
-			case Multiply: pixiModes.MULTIPLY;
-			case None: pixiModes.NONE;
-			case Screen: pixiModes.SCREEN;
-			case Erase: pixiModes.ERASE;
-			case SoftAdd: SOFT_ADD;
-			case SoftOverlay: SOFT_OVERLAY;
+			case null | Normal: BlendModes.NORMAL;
+			case Add: BlendModes.ADD;
+			case Multiply: BlendModes.MULTIPLY;
+			case None: BlendModes.NONE;
+			case Screen: BlendModes.SCREEN;
+			case Erase: BlendModes.ERASE;
+			case SoftAdd: cast SOFT_ADD;
+			case SoftOverlay: cast SOFT_OVERLAY;
 		}
-	}
-
-	static function placementOf(a:Float, b:Float, c:Float, d:Float, tx:Float, ty:Float):Matrix {
-		placement.a = a;
-		placement.b = b;
-		placement.c = c;
-		placement.d = d;
-		placement.tx = tx;
-		placement.ty = ty;
-		return placement;
 	}
 
 	/** A sprite's texture is its own (made when its base changed): its frame is moved in place, not replaced. */
@@ -174,31 +169,31 @@ class PixiRenderer {
 
 	public function show(commands:Array<DrawCommand>) {
 		for (index in 0...commands.length)
-			showCommand(spriteAt(index), commands[index]);
+			showCommand(index, spriteAt(index), commands[index]);
 		for (index in commands.length...sprites.length)
 			sprites[index].visible = false;
 	}
 
-	function spriteAt(index:Int):Sprite {
+	function spriteAt(index:Int):ColorMatrixSprite {
 		if (index == sprites.length) {
-			var sprite = new Sprite(Texture.EMPTY);
+			var sprite = new ColorMatrixSprite(Texture.EMPTY);
 			sprites.push(sprite);
 			root.addChild(sprite);
 		}
 		return sprites[index];
 	}
 
-	function showCommand(sprite:Sprite, command:DrawCommand) {
+	function showCommand(index:Int, sprite:ColorMatrixSprite, command:DrawCommand) {
 		var pixiTexture = command.texture.pixiTexture;
 		if (sprite.texture.baseTexture != pixiTexture)
 			sprite.texture = new Texture(pixiTexture);
 		cutTo(sprite.texture, command.cutX, command.cutY, command.cutWidth, command.cutHeight);
-		sprite.transform.setFromMatrix(placementOf(command.a, command.b, command.c, command.d, command.tx, command.ty));
+		sprite.transform.setFromMatrix(placement.set(command.a, command.b, command.c, command.d, command.tx, command.ty));
 
 		sprite.alpha = command.alpha;
-		sprite.blendMode = cast pixiBlendModeOf(command.blendMode);
+		sprite.blendMode = pixiBlendModeOf(command.blendMode);
 		showColor(sprite, command.colorMatrix);
-		showAlphaMap(sprite, command);
+		showAlphaMap(index, sprite, command);
 		sprite.visible = true;
 	}
 }

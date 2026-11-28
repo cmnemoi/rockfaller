@@ -7,8 +7,8 @@ mkdir -p "$HAXELIB_PATH"
 
 haxelib install perf.js 1.1.8 --always # pixijs's only dependency, pinned before it pulls the latest
 
-# Kadokadeo's fork of the PixiJS externs (blend modes, cursor), used with PixiJS 6.0.2.
-haxelib git pixijs https://gitlab.com/eternaltwin/kadokadeo/pixi-haxe.git 57a718ce5239c62d99fb788529c51770eecf2106 --always
+# cmnemoi's fork of Kadokadeo's PixiJS 6 externs, 0.1.0: what h3d's PixiJS layer reads (docs/specs/packaging.md).
+haxelib git pixijs https://github.com/cmnemoi/pixi-haxe.git acae97876199d46000266231234f4310ce686b1e --always
 
 # CastleDB, for the game's data.cdb; the same version as the Flash build.
 haxelib install castle 1.6.1 --always

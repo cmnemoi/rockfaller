@@ -51,7 +51,7 @@ class Engine {
 	public function init() {
 		#if pixijs
 		ColorMatrixBatch.register();
-		var options:Dynamic = {width: width, height: height, backgroundColor: 0x000000, useContextAlpha: false};
+		var options:Dynamic = {width: width, height: height, backgroundColor: 0x000000, useContextAlpha: false}; // the externs' RenderOptions predate useContextAlpha
 		pixiRenderer = new pixi.core.renderers.webgl.Renderer(options);
 		applyRendererSettings(pixiRenderer);
 		renderer = new PixiRenderer(pixiRenderer);
@@ -68,13 +68,13 @@ class Engine {
 	 * @spec html5.h2d::renderer-settings: hxd.Stage handles the pointer, so PixiJS's interaction manager, its second
 	 * animation frame loop and its hit tests go; textures stay on the GPU, like the Flash build's NoTextureGC.
 	 */
-	static function applyRendererSettings(pixiRenderer:Dynamic) {
+	static function applyRendererSettings(pixiRenderer:pixi.core.renderers.webgl.Renderer) {
 		var plugins:haxe.DynamicAccess<Dynamic> = pixiRenderer.plugins;
 		if (plugins.exists(INTERACTION_PLUGIN)) {
 			plugins.get(INTERACTION_PLUGIN).destroy();
 			plugins.remove(INTERACTION_PLUGIN);
 		}
-		pixiRenderer.textureGC.mode = untyped PIXI.GC_MODES.MANUAL;
+		pixiRenderer.textureGC.mode = pixi.core.Pixi.GCModes.MANUAL;
 	}
 	#end
 

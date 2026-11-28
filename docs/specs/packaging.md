@@ -51,7 +51,9 @@ cmnemoi/rockfaller (le jeu, ses ressources, ses tests de bout en bout) CalVer
 
 Chaque étape : ses règles d'abord, puis ses tests, puis le code. Le SWF reste identique, `mise run test` et `mise run test:site` passent, et le site reste en ligne.
 
-### 1. Le fork de `pixi-haxe`
+### 1. Le fork de `pixi-haxe` — fait
+
+[`cmnemoi/pixi-haxe`](https://github.com/cmnemoi/pixi-haxe) `0.1.0` (commit `acae978`), épinglé par `html5/install-deps.sh` jusqu'à l'étape 4. `PixiRenderer`, `ColorMatrixBatch` et `Engine` n'ont plus de `untyped` ni de `Dynamic` sur PixiJS, sauf deux contrats internes de PixiJS : le prototype du greffon, où `packInterleavedGeometry` se remplace, et les champs privés du sprite qu'il lit.
 
 - Dépôt `cmnemoi/pixi-haxe`, avec l'historique de Kadokadeo, au commit `57a718ce` utilisé aujourd'hui.
 - Ajouts : `BatchPluginFactory`, `Matrix.set`, et les autres membres de PixiJS 6.0.2 que Rockfaller lit en `untyped`.
