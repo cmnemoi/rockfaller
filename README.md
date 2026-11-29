@@ -1,59 +1,60 @@
 # Rockfaller Journey
 
-Remise en route de **Rockfaller Journey** (Motion-Twin, 2015), un jeu de puzzle en Flash, à partir des sources publiées dans les [archives de jeux web de Motion-Twin](https://github.com/motion-twin/WebGamesArchives).
+[![Continuous Integration](https://github.com/cmnemoi/rockfaller/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cmnemoi/rockfaller/actions/workflows/ci.yml)
+[![Continuous Deployment](https://github.com/cmnemoi/rockfaller/actions/workflows/cd.yml/badge.svg?branch=main)](https://github.com/cmnemoi/rockfaller/actions/workflows/cd.yml)
 
-Le serveur d'origine n'existe plus. Le jeu tourne donc hors-ligne : un faux serveur local répond à sa place, et les 180 niveaux ont été reconstruits à partir d'une vidéo de partie.
+**Rockfaller Journey** is a puzzle game made by Motion-Twin in 2015. You turn groups of rocks to match them, and you dig down to the centre of the Earth.
 
-**Jouer dans le navigateur :** https://rockfaller.cmnemoi.com/, la version HTML5 (Haxe 4 et [PixiJS](https://pixijs.com)). Le site ne sert plus la version Flash d'origine ; le build Flash reste dans le dépôt (`project.xml`).
+The game was made in Flash, and its server is gone. This project brings it back to life from the sources in [Motion-Twin's web games archive](https://github.com/motion-twin/WebGamesArchives). It now runs in any browser, phones included, without Flash.
 
-## État
+**Play it here: https://rockfaller.cmnemoi.com/**
 
-- Les 180 niveaux sont jouables. 22 niveaux à gélatine ont peut-être moins de cases de gélatine que dans le jeu d'origine.
-- La progression (niveaux débloqués et meilleurs scores) est sauvegardée dans le stockage local du navigateur. Celle de la version Flash (Ruffle) est reprise au premier lancement.
-- Les mécaniques propres à certains niveaux sont reconstruites depuis toute la partie filmée, et vérifiées à l'œil : l'eau (46 niveaux), la lave (52 entrées), le brouillard (38 niveaux) et les geysers (29 niveaux). ([`docs/specs/level-mechanics.md`](docs/specs/level-mechanics.md)).
-- Les effets (lasers des bombes, éclats, eau, lave) viennent du SWF de la version mobile : l'archive n'avait pas `fx.png` ni `fx2.png`. Ce SWF les garde en 4 bits par canal (`tools/atlases/extract_mobile_atlases.py`).
-- L'éditeur de niveaux ne compile pas.
+## What works
 
-## Construire le jeu
+- All 180 levels are playable. The level data was lost with the server, so the levels were rebuilt from a video of a full playthrough.
+- The special mechanics of the later worlds are back: lava, water, fog and geysers.
+- Your progress (unlocked levels and best scores) stays in your browser. You can install the game as an app and play it offline.
 
-Prérequis : [mise](https://mise.jdx.dev). Il installe Haxe 4.3.7, Neko 2.4.1 et Node (`mise.toml`).
+## What does not work yet
+
+- Some gold levels may have a little less gold than in the original game.
+- The level editor does not compile.
+
+## Build the game
+
+You need [mise](https://mise.jdx.dev). It installs every other tool the project uses.
 
 ```bash
-mise run install   # bibliothèques Haxe (libs.hxml, dans .haxelib/) et npm
-mise run test      # tests unitaires (test.hxml) et de l'extraction des niveaux
-mise run web       # construit le site dans dist/web
-mise run test:site # tests de bout en bout (Playwright, Chrome), après mise run web
-mise run serve     # sert le site sur http://localhost:8000, et recompile la version HTML5 à chaque changement
+mise run install   # get the libraries
+mise run serve     # play on http://localhost:8000; the game rebuilds when you change the code
+mise run test      # run the tests
 ```
 
-`mise tasks` liste toutes les tâches. `tools/levels/test_segment_video.py` demande les vidéos (`tools/levels/download_videos.sh`, 2,8 Go). Avec les vidéos, `tools/levels/scan_mechanics.py` lit chaque partie pour la lave et le brouillard (15 min), `review_mechanics.py` dessine les planches à vérifier, puis `build_levels.py` écrit `levels.json`.
+`mise tasks` lists every task.
 
-Le site est déployé sur un VPS par une image Docker (`Dockerfile`, `.github/workflows/cd.yml`).
+## Project layout
 
-## Organisation
+```
+rockfaller/
+├── src/
+│   ├── game/      the game itself
+│   ├── server/    a small server that runs in the browser, in place of Motion-Twin's
+│   ├── html5/     what only the browser version needs
+│   ├── flash/     what only the original Flash version needs
+│   └── editor/    Motion-Twin's level editor
+├── res/           images, sounds, fonts, translations and the 180 levels
+├── web/           the web pages around the game
+├── test/          unit tests and browser tests
+├── tools/         build scripts, and the tools that rebuilt the levels from the video
+└── docs/specs/    how each part should behave, and why
+```
 
-| Chemin | Contenu |
-|---|---|
-| `build.hxml`, `demo.hxml` | Le jeu, et la page de démo que les tests de bout en bout pilotent. |
-| `test.hxml` | Tests unitaires (utest). |
-| `libs.hxml` | Bibliothèques, versions épinglées. |
-| `project.xml`, `libs-flash.hxml`, `src/flash` | Le build Flash d'origine, gardé pour le relancer au besoin : `tools/build-flash.sh`, avec Haxe 3.2.1 et Neko 2.1 (le `mise.toml` du commit `85a79df`). |
-| `src/game` | Le jeu, partagé par les deux builds (HTML5 et Flash). |
-| `src/server` | Faux serveur, protocole, progression. |
-| `src/flash`, `src/html5` | Ce qui est propre à chaque build. |
-| `src/editor` | L'éditeur de niveaux de Motion-Twin (avec son `project.xml`). |
-| `res` | Ressources : atlas, sons, traductions, polices, données (dont `levels.json`, les 180 niveaux). |
-| `test/unit`, `test/e2e` | Tests unitaires et de bout en bout. |
-| `web` | Les pages servies telles quelles : `web/game` à `/`, `web/pixi` (l'ancienne adresse du jeu) à `/pixi/`, `web/demo` (la démo que pilotent les tests, hors du site déployé) à `/demo/`. |
-| `tools` | Scripts de build, reconstruction des niveaux à partir de la vidéo, des atlas de polices, sonde de performance. |
-| `docs/specs` | Specs et plans. |
+Motion-Twin's libraries and the PixiJS display layer live in their own repositories: [`cmnemoi/mt`](https://github.com/cmnemoi/mt), [`cmnemoi/h3d`](https://github.com/cmnemoi/h3d/tree/rockfaller), [`cmnemoi/hxsl`](https://github.com/cmnemoi/hxsl/tree/rockfaller) and [`cmnemoi/pixi-haxe`](https://github.com/cmnemoi/pixi-haxe).
 
-Les bibliothèques de Motion-Twin et la couche PixiJS vivent dans leurs dépôts : [`cmnemoi/mt`](https://github.com/cmnemoi/mt), [`cmnemoi/h3d`](https://github.com/cmnemoi/h3d/tree/rockfaller), [`cmnemoi/hxsl`](https://github.com/cmnemoi/hxsl/tree/rockfaller) et [`cmnemoi/pixi-haxe`](https://github.com/cmnemoi/pixi-haxe).
+## Credits and licence
 
-## Crédits et licence
+- **Game:** Motion-Twin. Sources and data under [CC BY-NC-SA 4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/).
+- **Levels:** rebuilt from the [“Rockfaller Journey” playlist by Glitch3d](https://www.youtube.com/playlist?list=PLVHaVMlXRNl7CztZj_biaFGHSgDMpAZfT).
+- **Fonts:** BenchNine by Vernon Adams (SIL Open Font License). The licences of Mouse Deco and Birmingham are still to be checked.
 
-- **Jeu :** Motion-Twin. Sources et données sous licence [CC BY-NC-SA 4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/).
-- **Niveaux :** reconstruits à partir de la playlist [« Rockfaller Journey » de Glitch3d](https://www.youtube.com/playlist?list=PLVHaVMlXRNl7CztZj_biaFGHSgDMpAZfT).
-- **Polices :** BenchNine (Vernon Adams, SIL Open Font License). La licence de Mouse Deco et de Birmingham reste à vérifier.
-
-Ce dépôt reste sous la même licence, CC BY-NC-SA 4.0 : pas d'usage commercial.
+This repository keeps the same licence, CC BY-NC-SA 4.0: no commercial use.

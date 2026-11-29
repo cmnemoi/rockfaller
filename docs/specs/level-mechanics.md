@@ -50,6 +50,15 @@ L'extraction produit, pour chaque niveau qui a une mécanique, une planche d'ima
 
 Revue du 29 novembre 2026 : les 93 niveaux avec une mécanique ont été vérifiés. 10 corrections : faux brouillard aux niveaux 67 et 85, zones complétées aux niveaux 100, 108, 110, 118, 136 et 143. Les zones des niveaux 163 et 175 viennent d'une lecture de la vidéo à l'œil : au 163, le brouillard est pâle sur la glace ; au 175, il partage les 4 lignes du bas avec la lave.
 
+## Refaire l'extraction
+
+Dans `tools/levels`, avec les vidéos (`download_videos.sh`, 2,8 Go) :
+
+1. `segment_video.py` découpe chaque vidéo en parties.
+2. `scan_mechanics.py` lit chaque partie gagnée pour la lave et le brouillard (15 min).
+3. `review_mechanics.py` dessine les planches à vérifier.
+4. `build_levels.py` écrit `res/data/levels.json`, avec les corrections de `overrides.json`.
+
 ## Critères d'acceptation
 
 - Étant donné la partie du niveau 36, alors le niveau a une entrée `TGMagma`.
