@@ -10,7 +10,8 @@ Le serveur d'origine n'existe plus. Le jeu tourne donc hors-ligne : un faux serv
 
 - Les 180 niveaux sont jouables. 22 niveaux à gélatine ont peut-être moins de cases de gélatine que dans le jeu d'origine.
 - La progression (niveaux débloqués et meilleurs scores) est sauvegardée dans le stockage local du navigateur. Celle de la version Flash (Ruffle) est reprise au premier lancement.
-- Les mécaniques propres à certains niveaux (eau, magma, motifs, geysers) ne sont pas encore reconstruites.
+- Les mécaniques propres à certains niveaux (magma, motifs, geysers) ne sont pas encore reconstruites : l'extraction des niveaux depuis la vidéo ne les détecte pas. Seule l'eau l'est, dans 46 niveaux.
+- Les effets (lasers des bombes, éclats, eau, lave) viennent du SWF de la version mobile : l'archive n'avait pas `fx.png` ni `fx2.png`. Ce SWF les garde en 4 bits par canal (`tools/atlases/extract_mobile_atlases.py`).
 - L'éditeur de niveaux ne compile pas.
 
 ## Construire le jeu
