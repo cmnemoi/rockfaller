@@ -20,10 +20,16 @@ test.beforeEach(async ({ page }) => {
   await page.waitForFunction(() => window.rockfallerDebug?.context.drawn.length > 2 && window.rockfallerDebug.scene.pendingEvents != null);
 });
 
-/** Every draw command, next to the PixiJS sprite that shows it, read in the same frame. */
+/**
+ * Every draw command, next to the PixiJS sprite that shows it, read in the same frame.
+ * Between two steps, a tile that moved is drawn between its last two places (html5.h2d::draw-between-steps):
+ * two steps drawn in a row, with no update between them, show every tile where it is.
+ */
 function readCommandsAndSprites(page) {
   return page.evaluate(() => {
-    const { context, renderer } = window.rockfallerDebug;
+    const { app, context, renderer } = window.rockfallerDebug;
+    app.render();
+    app.render();
     return {
       commands: context.drawn.map(({ cutX, cutY, cutWidth, cutHeight, a, b, c, d, tx, ty, alpha }) => ({ cutX, cutY, cutWidth, cutHeight, a, b, c, d, tx, ty, alpha })),
       sprites: renderer.sprites.filter((sprite) => sprite.visible).map((sprite) => {

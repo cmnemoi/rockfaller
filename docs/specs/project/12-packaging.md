@@ -69,6 +69,7 @@ Chaque étape : ses règles d'abord, puis ses tests, puis le code. Le SWF reste 
 - 68 tests utest (`tests/H2dTest.hx`) tournent dans la CI du fork ; les 2 qui dépendent de `mt` sont passés dans `mt` à l'étape 3.
 - Le SWF de Rockfaller reste identique octet pour octet (`b6745166…`).
 - `0.1.1` (commit `ef899e5`) : les deux corrections d'API Flash que `tools/build-flash.sh` appliquait à chaque build (`Stage3dDriver`, `DrawProfiler`).
+- `0.2.0` (commit `44bb1bb`) : les images entre deux pas (`../performance/16-interpolated-frames.md`). Seul le build JS la prend : le build Flash reste sur `0.1.1`, à 30 images par seconde.
 - Ajout au plan, dans le même esprit : [`cmnemoi/hxsl`](https://github.com/cmnemoi/hxsl/tree/rockfaller) `0.1.0` (commit `466c46d`), fork de `ncannasse/hxsl` depuis `71a0e548`, le commit identique à `hxsl` 2.0.6 de haxelib. Il porte `Shader.invalidate` et `Shader.clone`, que le build ajoutait aussi à la volée. `build-flash.sh` ne modifie plus aucune bibliothèque, et le SWF reste identique.
 - Le haxelib de Haxe 3 lit ses options avant la commande : `haxelib --never git hxsl …` évite qu'il propose de passer `format` en 3.8.0.
 - Écart au plan : `pixijs` n'est pas une dépendance déclarée du fork, car le build Flash la réclamerait aussi. Un projet JS ajoute `-lib pixijs` lui-même.

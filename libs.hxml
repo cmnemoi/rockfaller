@@ -5,9 +5,10 @@
 # The PixiJS 6 externs (cmnemoi's fork of Kadokadeo's), and their only dependency.
 -lib perf.js:1.1.8
 -lib pixijs:git:https://github.com/cmnemoi/pixi-haxe.git#acae97876199d46000266231234f4310ce686b1e
-# The same forks and commits as the Flash build. h3d declares hxsl, which the JS build does not compile.
+# The same forks as the Flash build. h3d declares hxsl, which the JS build does not compile. h3d is ahead of
+# the Flash build's: 0.2.0 draws the frames between two steps, which only the JS build has.
 -lib hxsl:git:https://github.com/cmnemoi/hxsl.git#466c46dec694a53259fbce8db00e42809262cba4
--lib h3d:git:https://github.com/cmnemoi/h3d.git#ef899e5c096933424cac563c587f6e77323ec30b
+-lib h3d:git:https://github.com/cmnemoi/h3d.git#44bb1bbb38169ebe65021b58abe3ce88255797b4
 -lib mt:git:https://github.com/cmnemoi/mt.git#dde184180130861d1fe785a02a6591ecedecd7c9
 # The unit tests' framework (test.hxml).
 -lib utest:1.13.2
