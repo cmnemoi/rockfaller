@@ -130,7 +130,7 @@ test.describe('on an iPhone', () => {
 });
 
 /** @spec pwa::save-kept */
-test('the game asks to keep its save, and to keep the screen on', async ({ page }) => {
+test('the game asks to keep its save, and leaves the screen to the device', async ({ page }) => {
   await page.addInitScript(() => {
     window.asked = [];
     navigator.storage.persist = () => { window.asked.push('persist'); return Promise.resolve(true); };
@@ -142,5 +142,7 @@ test('the game asks to keep its save, and to keep the screen on', async ({ page 
 
   await page.goto('/?lang=fr');
 
-  await expect.poll(() => page.evaluate(() => window.asked)).toEqual(expect.arrayContaining(['persist', 'wakeLock screen']));
+  await expect.poll(() => page.evaluate(() => window.asked)).toContain('persist');
+  await page.waitForTimeout(1000);
+  expect(await page.evaluate(() => window.asked)).not.toContain('wakeLock screen');
 });

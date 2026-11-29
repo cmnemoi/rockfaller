@@ -66,7 +66,7 @@ Quand le navigateur propose l'installation (`beforeinstallprompt`), un bouton di
 La fenêtre d'installation montre les captures d'origine de Motion-Twin (`www/img/screens`, retrouvées dans l'historique) : cinq en portrait, et une composition de trois en paysage pour les ordinateurs. Le service worker ne les garde pas : elles ne servent qu'en ligne.
 
 `{#pwa::save-kept}`
-Le jeu demande `navigator.storage.persist()` au lancement, et garde l'écran allumé (Wake Lock) tant que la page est visible. Un refus ou une absence de ces API ne change rien au jeu.
+Le jeu demande `navigator.storage.persist()` au lancement. Un refus ou une absence de cette API ne change rien au jeu. Il ne garde pas l'écran allumé : l'appareil le gère, comme pour toute autre page.
 
 ## Étapes
 
