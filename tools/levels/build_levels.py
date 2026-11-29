@@ -9,8 +9,8 @@ segment_video.py, and writes res/data/levels.json.
 Enums are written as ["Constructor", arguments...], for example ["TRHole", 12],
 so the Haxe side can rebuild them with Type.createEnum.
 Each record carries a "review" list: the reasons to check it by hand.
-Not extracted: arGrip, and the arGP mechanics other than water (they do not show
-on the start frame).
+Lava and fog come from the samples of scan_mechanics.py, geysers from the start frame (mechanics.py).
+Not extracted: arGrip.
 
 Usage: uv run build_levels.py
 """
@@ -30,6 +30,7 @@ from classify_cells import (
     classify_grid,
     find_goal_cells,
 )
+from mechanics import game_mechanics
 from read_hud import read_goal, read_moves, read_star_thresholds
 
 ROOT = Path(__file__).parents[2]
@@ -39,6 +40,7 @@ OUTPUT = ROOT / "res/data/levels.json"
 OVERRIDES = Path(__file__).parent / "overrides.json"
 ASSETS = ROOT / "res/atlases"
 LEVEL_VERSION = 1
+NOT_SAMPLED = "lava and fog not sampled"
 # Common.VALIDATE_LEVEL rejects a level whose deck weights do not add up to this.
 DECK_TOTAL = 500
 
@@ -98,9 +100,11 @@ def level_info(
     star_strip: np.ndarray | None,
     biome: str,
     gold_sightings: dict[tuple[int, int], int] | None = None,
+    mechanic_samples: list[dict] | None = None,
 ) -> dict:
     """gold_sightings: the frames on which each cell looked gold during the attempt
-    (see collect_gold_cells.py)."""
+    (see collect_gold_cells.py). mechanic_samples: the attempt sampled for lava and fog
+    (see scan_mechanics.py), None when it was not."""
     grid = classify_grid(start)
     manual_rocks = _manual_rocks(grid)
     moves = read_moves(start)
@@ -118,6 +122,8 @@ def level_info(
         review.append(f"{len(goal_cells['gelatin'])} gelatin cells found for {goal.cell_count} in the goal")
     if star_thresholds is None:
         review.append("star thresholds unreadable")
+    if mechanic_samples is None:
+        review.append(NOT_SAMPLED)
     return {
         "level": level,
         "version": LEVEL_VERSION,
@@ -126,7 +132,7 @@ def level_info(
         "type": _goal_type(goal, goal_cells),
         "arGrip": [],
         "arManualRocks": manual_rocks,
-        "arGP": _game_mechanics(manual_rocks),
+        "arGP": _water(manual_rocks) + game_mechanics(mechanic_samples or [], start),
         "arDeck": _deck(grid),
         "biome": [biome],
         "review": review,
@@ -176,6 +182,8 @@ def _field_under_review(reason: str) -> str:
         return "numMoves"
     if reason == "star thresholds unreadable":
         return "arStepScore"
+    if reason == NOT_SAMPLED:
+        return "arGP"
     return "type"
 
 
@@ -207,7 +215,7 @@ def _manual_rocks(grid: list[list[str]]) -> list[dict]:
     return rocks
 
 
-def _game_mechanics(manual_rocks: list[dict]) -> list[list]:
+def _water(manual_rocks: list[dict]) -> list[list]:
     """The game draws bubbles only in water levels, where they spread each turn."""
     if any(rock["tr"] == ["TRBubble"] for rock in manual_rocks):
         return [["TGWater"]]
@@ -287,6 +295,11 @@ def _gold_sightings(start: Path) -> dict[tuple[int, int], int]:
     return {(row, column): frames for row, column, frames in json.loads(gold_file.read_text())}
 
 
+def _mechanic_samples(start: Path) -> list[dict] | None:
+    samples_file = start.with_name(f"{start.stem}-mechanics.json")
+    return json.loads(samples_file.read_text()) if samples_file.exists() else None
+
+
 def _won_attempts() -> list[tuple[int, Path, Path]]:
     """(level, start frame, star strip) for the won attempt of each level."""
     won = []
@@ -302,14 +315,16 @@ if __name__ == "__main__":
     attempts = _won_attempts()
     starts = [cv2.imread(str(start)) for _, start, _ in attempts]
     sightings = [_gold_sightings(start) for _, start, _ in attempts]
+    mechanic_samples = [_mechanic_samples(start) for _, start, _ in attempts]
     biomes = smooth_biomes([biome_of(start) for start in starts])
     overrides = json.loads(OVERRIDES.read_text())
     levels = [
         apply_overrides(
-            level_info(level, start, cv2.imread(str(star_strip)), biome, gold),
+            level_info(level, start, cv2.imread(str(star_strip)), biome, gold, samples),
             overrides.get(str(level), {}),
         )
-        for (level, _, star_strip), start, biome, gold in zip(attempts, starts, biomes, sightings, strict=True)
+        for (level, _, star_strip), start, biome, gold, samples
+        in zip(attempts, starts, biomes, sightings, mechanic_samples, strict=True)
     ]
     OUTPUT.write_text(json.dumps(levels, indent=1))
     to_review = [level for level in levels if level["review"]]

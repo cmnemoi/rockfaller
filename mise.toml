@@ -46,6 +46,7 @@ run = [
   "uv run test_classify_cells.py",
   "uv run test_read_hud.py",
   "uv run test_build_levels.py",
+  "uv run test_mechanics.py",
 ]
 
 [tasks."test:unit"]
