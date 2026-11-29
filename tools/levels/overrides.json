@@ -375,6 +375,17 @@
     ],
     "why": "Gelatin under ice does not show to the extraction. A yellow outline marks rows 2-7, columns 2-6 inside the ice: 30 cells like the goal. Read by hand on the start frame, cells as (row, column)."
   },
+  "67": {
+    "arGP": [
+      [
+        "TGWater"
+      ],
+      [
+        "TGMagma"
+      ]
+    ],
+    "why": "No fog: the 6 cells were the lava column and the red rocks next to it (review sheet)."
+  },
   "69": {
     "type": [
       "TGGelatin",
@@ -510,6 +521,14 @@
       ]
     ],
     "why": "The gold is symmetric around column 4: the whole column from row 2 to 9 is gold, and gray blocks hide the pair at row 9, columns 2 and 6, and the cell at row 3; a bubble hides row 5. 28 visible + 4 = 32, like the goal. Read by hand, cells as (row, column)."
+  },
+  "85": {
+    "arGP": [
+      [
+        "TGWater"
+      ]
+    ],
+    "why": "No fog: the 6 cells were sparks over breaking blocks (review sheet)."
   },
   "90": {
     "type": [
@@ -703,6 +722,409 @@
     ],
     "why": "The time bomb at row 5, column 5 stands on gold, and so does the rock dragged at row 5, column 4 (seen gold on 22 frames). 10 visible + 2 = 12, like the goal. Read by hand, cells as (row, column)."
   },
+  "100": {
+    "arGP": [
+      [
+        "TGWater"
+      ],
+      [
+        "TGPattern",
+        [
+          {
+            "cX": 0,
+            "cY": 0,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 0,
+            "z": 0
+          },
+          {
+            "cX": 2,
+            "cY": 0,
+            "z": 0
+          },
+          {
+            "cX": 3,
+            "cY": 0,
+            "z": 0
+          },
+          {
+            "cX": 4,
+            "cY": 0,
+            "z": 0
+          },
+          {
+            "cX": 5,
+            "cY": 0,
+            "z": 0
+          },
+          {
+            "cX": 6,
+            "cY": 0,
+            "z": 0
+          },
+          {
+            "cX": 7,
+            "cY": 0,
+            "z": 0
+          },
+          {
+            "cX": 8,
+            "cY": 0,
+            "z": 0
+          },
+          {
+            "cX": 0,
+            "cY": 1,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 1,
+            "z": 0
+          },
+          {
+            "cX": 2,
+            "cY": 1,
+            "z": 0
+          },
+          {
+            "cX": 3,
+            "cY": 1,
+            "z": 0
+          },
+          {
+            "cX": 4,
+            "cY": 1,
+            "z": 0
+          },
+          {
+            "cX": 5,
+            "cY": 1,
+            "z": 0
+          },
+          {
+            "cX": 6,
+            "cY": 1,
+            "z": 0
+          },
+          {
+            "cX": 7,
+            "cY": 1,
+            "z": 0
+          },
+          {
+            "cX": 8,
+            "cY": 1,
+            "z": 0
+          },
+          {
+            "cX": 0,
+            "cY": 2,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 2,
+            "z": 0
+          },
+          {
+            "cX": 2,
+            "cY": 2,
+            "z": 0
+          },
+          {
+            "cX": 3,
+            "cY": 2,
+            "z": 0
+          },
+          {
+            "cX": 4,
+            "cY": 2,
+            "z": 0
+          },
+          {
+            "cX": 5,
+            "cY": 2,
+            "z": 0
+          },
+          {
+            "cX": 6,
+            "cY": 2,
+            "z": 0
+          },
+          {
+            "cX": 7,
+            "cY": 2,
+            "z": 0
+          },
+          {
+            "cX": 8,
+            "cY": 2,
+            "z": 0
+          },
+          {
+            "cX": 6,
+            "cY": 4,
+            "z": 1
+          },
+          {
+            "cX": 7,
+            "cY": 4,
+            "z": 1
+          },
+          {
+            "cX": 8,
+            "cY": 4,
+            "z": 1
+          },
+          {
+            "cX": 6,
+            "cY": 5,
+            "z": 1
+          },
+          {
+            "cX": 7,
+            "cY": 5,
+            "z": 1
+          },
+          {
+            "cX": 8,
+            "cY": 5,
+            "z": 1
+          },
+          {
+            "cX": 6,
+            "cY": 6,
+            "z": 1
+          },
+          {
+            "cX": 7,
+            "cY": 6,
+            "z": 1
+          },
+          {
+            "cX": 8,
+            "cY": 6,
+            "z": 1
+          },
+          {
+            "cX": 6,
+            "cY": 7,
+            "z": 1
+          },
+          {
+            "cX": 7,
+            "cY": 7,
+            "z": 1
+          },
+          {
+            "cX": 8,
+            "cY": 7,
+            "z": 1
+          },
+          {
+            "cX": 0,
+            "cY": 7,
+            "z": 2
+          },
+          {
+            "cX": 1,
+            "cY": 7,
+            "z": 2
+          },
+          {
+            "cX": 2,
+            "cY": 7,
+            "z": 2
+          },
+          {
+            "cX": 3,
+            "cY": 7,
+            "z": 2
+          },
+          {
+            "cX": 4,
+            "cY": 7,
+            "z": 2
+          },
+          {
+            "cX": 5,
+            "cY": 7,
+            "z": 2
+          },
+          {
+            "cX": 6,
+            "cY": 7,
+            "z": 2
+          },
+          {
+            "cX": 7,
+            "cY": 7,
+            "z": 2
+          },
+          {
+            "cX": 8,
+            "cY": 7,
+            "z": 2
+          },
+          {
+            "cX": 0,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 1,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 2,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 3,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 4,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 5,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 6,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 7,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 8,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 0,
+            "cY": 9,
+            "z": 2
+          },
+          {
+            "cX": 1,
+            "cY": 9,
+            "z": 2
+          },
+          {
+            "cX": 2,
+            "cY": 9,
+            "z": 2
+          },
+          {
+            "cX": 3,
+            "cY": 9,
+            "z": 2
+          },
+          {
+            "cX": 4,
+            "cY": 9,
+            "z": 2
+          },
+          {
+            "cX": 5,
+            "cY": 9,
+            "z": 2
+          },
+          {
+            "cX": 6,
+            "cY": 9,
+            "z": 2
+          },
+          {
+            "cX": 7,
+            "cY": 9,
+            "z": 2
+          },
+          {
+            "cX": 8,
+            "cY": 9,
+            "z": 2
+          },
+          {
+            "cX": 0,
+            "cY": 3,
+            "z": 3
+          },
+          {
+            "cX": 1,
+            "cY": 3,
+            "z": 3
+          },
+          {
+            "cX": 2,
+            "cY": 3,
+            "z": 3
+          },
+          {
+            "cX": 0,
+            "cY": 4,
+            "z": 3
+          },
+          {
+            "cX": 1,
+            "cY": 4,
+            "z": 3
+          },
+          {
+            "cX": 2,
+            "cY": 4,
+            "z": 3
+          },
+          {
+            "cX": 0,
+            "cY": 5,
+            "z": 3
+          },
+          {
+            "cX": 1,
+            "cY": 5,
+            "z": 3
+          },
+          {
+            "cX": 2,
+            "cY": 5,
+            "z": 3
+          },
+          {
+            "cX": 0,
+            "cY": 6,
+            "z": 3
+          },
+          {
+            "cX": 1,
+            "cY": 6,
+            "z": 3
+          },
+          {
+            "cX": 2,
+            "cY": 6,
+            "z": 3
+          }
+        ]
+      ]
+    ],
+    "why": "Zone 1 is the 3 by 4 block right of the hole, like zone 3 on its left; one cell was hidden by a combo."
+  },
   "101": {
     "type": [
       "TGGelatin",
@@ -783,6 +1205,409 @@
     ],
     "why": "Rows 8 and 9 are all gold (18 cells, like the goal); rocks dragged under the cursor hide 5 of them. Read by hand, cells as (row, column)."
   },
+  "108": {
+    "arGP": [
+      [
+        "TGMagma"
+      ],
+      [
+        "TGPattern",
+        [
+          {
+            "cX": 1,
+            "cY": 1,
+            "z": 0
+          },
+          {
+            "cX": 2,
+            "cY": 1,
+            "z": 0
+          },
+          {
+            "cX": 3,
+            "cY": 1,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 2,
+            "z": 0
+          },
+          {
+            "cX": 2,
+            "cY": 2,
+            "z": 0
+          },
+          {
+            "cX": 3,
+            "cY": 2,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 2,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 3,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 5,
+            "cY": 1,
+            "z": 1
+          },
+          {
+            "cX": 6,
+            "cY": 1,
+            "z": 1
+          },
+          {
+            "cX": 7,
+            "cY": 1,
+            "z": 1
+          },
+          {
+            "cX": 5,
+            "cY": 2,
+            "z": 1
+          },
+          {
+            "cX": 6,
+            "cY": 2,
+            "z": 1
+          },
+          {
+            "cX": 7,
+            "cY": 2,
+            "z": 1
+          },
+          {
+            "cX": 5,
+            "cY": 3,
+            "z": 1
+          },
+          {
+            "cX": 6,
+            "cY": 3,
+            "z": 1
+          },
+          {
+            "cX": 7,
+            "cY": 3,
+            "z": 1
+          },
+          {
+            "cX": 5,
+            "cY": 5,
+            "z": 2
+          },
+          {
+            "cX": 6,
+            "cY": 5,
+            "z": 2
+          },
+          {
+            "cX": 7,
+            "cY": 5,
+            "z": 2
+          },
+          {
+            "cX": 5,
+            "cY": 6,
+            "z": 2
+          },
+          {
+            "cX": 6,
+            "cY": 6,
+            "z": 2
+          },
+          {
+            "cX": 7,
+            "cY": 6,
+            "z": 2
+          },
+          {
+            "cX": 5,
+            "cY": 7,
+            "z": 2
+          },
+          {
+            "cX": 6,
+            "cY": 7,
+            "z": 2
+          },
+          {
+            "cX": 7,
+            "cY": 7,
+            "z": 2
+          },
+          {
+            "cX": 5,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 6,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 7,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 1,
+            "cY": 5,
+            "z": 3
+          },
+          {
+            "cX": 2,
+            "cY": 5,
+            "z": 3
+          },
+          {
+            "cX": 3,
+            "cY": 5,
+            "z": 3
+          },
+          {
+            "cX": 1,
+            "cY": 6,
+            "z": 3
+          },
+          {
+            "cX": 2,
+            "cY": 6,
+            "z": 3
+          },
+          {
+            "cX": 3,
+            "cY": 6,
+            "z": 3
+          },
+          {
+            "cX": 1,
+            "cY": 7,
+            "z": 3
+          },
+          {
+            "cX": 2,
+            "cY": 7,
+            "z": 3
+          },
+          {
+            "cX": 3,
+            "cY": 7,
+            "z": 3
+          },
+          {
+            "cX": 1,
+            "cY": 8,
+            "z": 3
+          },
+          {
+            "cX": 2,
+            "cY": 8,
+            "z": 3
+          },
+          {
+            "cX": 3,
+            "cY": 8,
+            "z": 3
+          }
+        ]
+      ]
+    ],
+    "why": "Four corner blocks in turn: top left, top right, bottom right, bottom left. The bottom right one never held still for 1.5 s, but the video shows it between the top right and the bottom left each cycle; the top right block lost a stray cell from row 4."
+  },
+  "110": {
+    "arGP": [
+      [
+        "TGPattern",
+        [
+          {
+            "cX": 0,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 2,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 3,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 4,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 5,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 6,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 7,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 8,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 0,
+            "cY": 4,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 4,
+            "z": 0
+          },
+          {
+            "cX": 2,
+            "cY": 4,
+            "z": 0
+          },
+          {
+            "cX": 3,
+            "cY": 4,
+            "z": 0
+          },
+          {
+            "cX": 4,
+            "cY": 4,
+            "z": 0
+          },
+          {
+            "cX": 5,
+            "cY": 4,
+            "z": 0
+          },
+          {
+            "cX": 6,
+            "cY": 4,
+            "z": 0
+          },
+          {
+            "cX": 7,
+            "cY": 4,
+            "z": 0
+          },
+          {
+            "cX": 8,
+            "cY": 4,
+            "z": 0
+          }
+        ]
+      ]
+    ],
+    "why": "Rows 3 and 4 only: the 3 cells of row 9 were blurred rocks, not fog."
+  },
+  "118": {
+    "arGP": [
+      [
+        "TGPattern",
+        [
+          {
+            "cX": 1,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 4,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 5,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 6,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 7,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 8,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 9,
+            "z": 0
+          },
+          {
+            "cX": 7,
+            "cY": 2,
+            "z": 1
+          },
+          {
+            "cX": 7,
+            "cY": 3,
+            "z": 1
+          },
+          {
+            "cX": 7,
+            "cY": 4,
+            "z": 1
+          },
+          {
+            "cX": 7,
+            "cY": 5,
+            "z": 1
+          },
+          {
+            "cX": 7,
+            "cY": 6,
+            "z": 1
+          },
+          {
+            "cX": 7,
+            "cY": 7,
+            "z": 1
+          },
+          {
+            "cX": 7,
+            "cY": 8,
+            "z": 1
+          }
+        ]
+      ]
+    ],
+    "why": "Column 7, rows 2 to 8, like column 1 in zone 0: the cell under the cursor was not fog."
+  },
   "124": {
     "type": [
       "TGMercury",
@@ -861,6 +1686,472 @@
     ],
     "why": "Mercury (cement) shows as a grey halo around the 6 ice cells of column 0 and the 4 bombs, which the colour rule misses. The level popup asks for x60, the HUD shows 50 left: 10 cells covered at start. Read by hand on the start frame, cells as (row, column)."
   },
+  "136": {
+    "arGP": [
+      [
+        "TGMagma"
+      ],
+      [
+        "TGMagma"
+      ],
+      [
+        "TGPattern",
+        [
+          {
+            "cX": 3,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 4,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 5,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 3,
+            "cY": 4,
+            "z": 0
+          },
+          {
+            "cX": 4,
+            "cY": 4,
+            "z": 0
+          },
+          {
+            "cX": 5,
+            "cY": 4,
+            "z": 0
+          },
+          {
+            "cX": 3,
+            "cY": 5,
+            "z": 0
+          },
+          {
+            "cX": 4,
+            "cY": 5,
+            "z": 0
+          },
+          {
+            "cX": 5,
+            "cY": 5,
+            "z": 0
+          },
+          {
+            "cX": 3,
+            "cY": 6,
+            "z": 0
+          },
+          {
+            "cX": 4,
+            "cY": 6,
+            "z": 0
+          },
+          {
+            "cX": 5,
+            "cY": 6,
+            "z": 0
+          },
+          {
+            "cX": 2,
+            "cY": 2,
+            "z": 1
+          },
+          {
+            "cX": 3,
+            "cY": 2,
+            "z": 1
+          },
+          {
+            "cX": 4,
+            "cY": 2,
+            "z": 1
+          },
+          {
+            "cX": 5,
+            "cY": 2,
+            "z": 1
+          },
+          {
+            "cX": 6,
+            "cY": 2,
+            "z": 1
+          },
+          {
+            "cX": 2,
+            "cY": 3,
+            "z": 1
+          },
+          {
+            "cX": 6,
+            "cY": 3,
+            "z": 1
+          },
+          {
+            "cX": 2,
+            "cY": 4,
+            "z": 1
+          },
+          {
+            "cX": 6,
+            "cY": 4,
+            "z": 1
+          },
+          {
+            "cX": 2,
+            "cY": 5,
+            "z": 1
+          },
+          {
+            "cX": 6,
+            "cY": 5,
+            "z": 1
+          },
+          {
+            "cX": 2,
+            "cY": 6,
+            "z": 1
+          },
+          {
+            "cX": 6,
+            "cY": 6,
+            "z": 1
+          },
+          {
+            "cX": 2,
+            "cY": 7,
+            "z": 1
+          },
+          {
+            "cX": 3,
+            "cY": 7,
+            "z": 1
+          },
+          {
+            "cX": 4,
+            "cY": 7,
+            "z": 1
+          },
+          {
+            "cX": 5,
+            "cY": 7,
+            "z": 1
+          },
+          {
+            "cX": 6,
+            "cY": 7,
+            "z": 1
+          },
+          {
+            "cX": 0,
+            "cY": 0,
+            "z": 2
+          },
+          {
+            "cX": 1,
+            "cY": 0,
+            "z": 2
+          },
+          {
+            "cX": 2,
+            "cY": 0,
+            "z": 2
+          },
+          {
+            "cX": 3,
+            "cY": 0,
+            "z": 2
+          },
+          {
+            "cX": 4,
+            "cY": 0,
+            "z": 2
+          },
+          {
+            "cX": 5,
+            "cY": 0,
+            "z": 2
+          },
+          {
+            "cX": 6,
+            "cY": 0,
+            "z": 2
+          },
+          {
+            "cX": 7,
+            "cY": 0,
+            "z": 2
+          },
+          {
+            "cX": 8,
+            "cY": 0,
+            "z": 2
+          },
+          {
+            "cX": 0,
+            "cY": 1,
+            "z": 2
+          },
+          {
+            "cX": 1,
+            "cY": 1,
+            "z": 2
+          },
+          {
+            "cX": 2,
+            "cY": 1,
+            "z": 2
+          },
+          {
+            "cX": 3,
+            "cY": 1,
+            "z": 2
+          },
+          {
+            "cX": 4,
+            "cY": 1,
+            "z": 2
+          },
+          {
+            "cX": 5,
+            "cY": 1,
+            "z": 2
+          },
+          {
+            "cX": 6,
+            "cY": 1,
+            "z": 2
+          },
+          {
+            "cX": 7,
+            "cY": 1,
+            "z": 2
+          },
+          {
+            "cX": 8,
+            "cY": 1,
+            "z": 2
+          },
+          {
+            "cX": 0,
+            "cY": 2,
+            "z": 2
+          },
+          {
+            "cX": 1,
+            "cY": 2,
+            "z": 2
+          },
+          {
+            "cX": 7,
+            "cY": 2,
+            "z": 2
+          },
+          {
+            "cX": 8,
+            "cY": 2,
+            "z": 2
+          },
+          {
+            "cX": 0,
+            "cY": 3,
+            "z": 2
+          },
+          {
+            "cX": 1,
+            "cY": 3,
+            "z": 2
+          },
+          {
+            "cX": 7,
+            "cY": 3,
+            "z": 2
+          },
+          {
+            "cX": 8,
+            "cY": 3,
+            "z": 2
+          },
+          {
+            "cX": 0,
+            "cY": 4,
+            "z": 2
+          },
+          {
+            "cX": 1,
+            "cY": 4,
+            "z": 2
+          },
+          {
+            "cX": 7,
+            "cY": 4,
+            "z": 2
+          },
+          {
+            "cX": 8,
+            "cY": 4,
+            "z": 2
+          },
+          {
+            "cX": 0,
+            "cY": 5,
+            "z": 2
+          },
+          {
+            "cX": 1,
+            "cY": 5,
+            "z": 2
+          },
+          {
+            "cX": 7,
+            "cY": 5,
+            "z": 2
+          },
+          {
+            "cX": 8,
+            "cY": 5,
+            "z": 2
+          },
+          {
+            "cX": 0,
+            "cY": 6,
+            "z": 2
+          },
+          {
+            "cX": 1,
+            "cY": 6,
+            "z": 2
+          },
+          {
+            "cX": 7,
+            "cY": 6,
+            "z": 2
+          },
+          {
+            "cX": 8,
+            "cY": 6,
+            "z": 2
+          },
+          {
+            "cX": 0,
+            "cY": 7,
+            "z": 2
+          },
+          {
+            "cX": 1,
+            "cY": 7,
+            "z": 2
+          },
+          {
+            "cX": 7,
+            "cY": 7,
+            "z": 2
+          },
+          {
+            "cX": 8,
+            "cY": 7,
+            "z": 2
+          },
+          {
+            "cX": 0,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 1,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 2,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 3,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 4,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 5,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 6,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 7,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 8,
+            "cY": 8,
+            "z": 2
+          },
+          {
+            "cX": 0,
+            "cY": 9,
+            "z": 2
+          },
+          {
+            "cX": 1,
+            "cY": 9,
+            "z": 2
+          },
+          {
+            "cX": 2,
+            "cY": 9,
+            "z": 2
+          },
+          {
+            "cX": 3,
+            "cY": 9,
+            "z": 2
+          },
+          {
+            "cX": 4,
+            "cY": 9,
+            "z": 2
+          },
+          {
+            "cX": 5,
+            "cY": 9,
+            "z": 2
+          },
+          {
+            "cX": 6,
+            "cY": 9,
+            "z": 2
+          },
+          {
+            "cX": 7,
+            "cY": 9,
+            "z": 2
+          },
+          {
+            "cX": 8,
+            "cY": 9,
+            "z": 2
+          }
+        ]
+      ]
+    ],
+    "why": "Three nested rings in turn: the 3 by 4 centre, the ring around it, then the 2-cell outer frame. Two lava columns cut the middle ring, which the detection split in two."
+  },
   "138": {
     "type": [
       "TGMercury",
@@ -885,6 +2176,116 @@
       ]
     ],
     "why": "Mercury (cement) shows as a grey halo around the 4 bombs, which the colour rule misses. The level popup asks for x90, the HUD shows 86 left: 4 cells covered at start. Read by hand on the start frame, cells as (row, column)."
+  },
+  "143": {
+    "arGP": [
+      [
+        "TGPattern",
+        [
+          {
+            "cX": 0,
+            "cY": 0,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 0,
+            "z": 0
+          },
+          {
+            "cX": 2,
+            "cY": 0,
+            "z": 0
+          },
+          {
+            "cX": 3,
+            "cY": 0,
+            "z": 0
+          },
+          {
+            "cX": 0,
+            "cY": 1,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 1,
+            "z": 0
+          },
+          {
+            "cX": 2,
+            "cY": 1,
+            "z": 0
+          },
+          {
+            "cX": 3,
+            "cY": 1,
+            "z": 0
+          },
+          {
+            "cX": 0,
+            "cY": 2,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 2,
+            "z": 0
+          },
+          {
+            "cX": 2,
+            "cY": 2,
+            "z": 0
+          },
+          {
+            "cX": 3,
+            "cY": 2,
+            "z": 0
+          },
+          {
+            "cX": 0,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 2,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 3,
+            "cY": 3,
+            "z": 0
+          },
+          {
+            "cX": 0,
+            "cY": 4,
+            "z": 0
+          },
+          {
+            "cX": 1,
+            "cY": 4,
+            "z": 0
+          },
+          {
+            "cX": 2,
+            "cY": 4,
+            "z": 0
+          },
+          {
+            "cX": 3,
+            "cY": 4,
+            "z": 0
+          }
+        ]
+      ]
+    ],
+    "why": "The 4 by 5 block in the top left corner; its ice cell at row 4 hid the fog's colour."
   },
   "145": {
     "type": [

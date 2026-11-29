@@ -10,7 +10,7 @@ Le serveur d'origine n'existe plus. Le jeu tourne donc hors-ligne : un faux serv
 
 - Les 180 niveaux sont jouables. 22 niveaux à gélatine ont peut-être moins de cases de gélatine que dans le jeu d'origine.
 - La progression (niveaux débloqués et meilleurs scores) est sauvegardée dans le stockage local du navigateur. Celle de la version Flash (Ruffle) est reprise au premier lancement.
-- Les mécaniques propres à certains niveaux (magma, motifs, geysers) ne sont pas encore reconstruites : l'extraction des niveaux depuis la vidéo ne les détecte pas. Seule l'eau l'est, dans 46 niveaux.
+- Les mécaniques propres à certains niveaux sont reconstruites depuis toute la partie filmée, et vérifiées à l'œil : l'eau (46 niveaux), la lave (52 entrées), le brouillard (38 niveaux) et les geysers (29 niveaux). Les zones de brouillard des niveaux 163 et 175 sont approchées ([`docs/specs/level-mechanics.md`](docs/specs/level-mechanics.md)).
 - Les effets (lasers des bombes, éclats, eau, lave) viennent du SWF de la version mobile : l'archive n'avait pas `fx.png` ni `fx2.png`. Ce SWF les garde en 4 bits par canal (`tools/atlases/extract_mobile_atlases.py`).
 - L'éditeur de niveaux ne compile pas.
 
@@ -26,7 +26,7 @@ mise run test:site # tests de bout en bout (Playwright, Chrome), après mise run
 mise run serve     # sert le site sur http://localhost:8000, et recompile la version HTML5 à chaque changement
 ```
 
-`mise tasks` liste toutes les tâches. `tools/levels/test_segment_video.py` demande les vidéos (`tools/levels/download_videos.sh`, 2,8 Go).
+`mise tasks` liste toutes les tâches. `tools/levels/test_segment_video.py` demande les vidéos (`tools/levels/download_videos.sh`, 2,8 Go). Avec les vidéos, `tools/levels/scan_mechanics.py` lit chaque partie pour la lave et le brouillard (15 min), `review_mechanics.py` dessine les planches à vérifier, puis `build_levels.py` écrit `levels.json`.
 
 Le site est déployé sur un VPS par une image Docker (`Dockerfile`, `.github/workflows/cd.yml`).
 
