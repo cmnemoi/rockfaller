@@ -372,6 +372,22 @@ Un téléphone Android, dans Chrome, en 4G, avec le compteur `?perf`, pendant le
 
 Le jeu tient ses 30 images par seconde. Cette partie a révélé un bug sans rapport avec les performances : au toucher, les pierres ne tournaient plus après le tutoriel (`html5.h2d.interactive::touch-moves-before-press`, corrigé). Restent à mesurer : la carte, une partie hors tutoriel, et un iPhone.
 
+### Images entre deux pas
+
+Spec : `16-interpolated-frames.md`. Sonde du 29 novembre 2026, Chrome à 60 Hz, sans temps GPU.
+
+| Écran | Images/s, CPU ×1 | JS moyen / p95 (ms) | Images/s, CPU ×4 | JS moyen / p95 (ms) | Ko alloués/image |
+|---|---|---|---|---|---|
+| Tutoriel | 60,5 | 0,59 / 1,10 | 60,5 | 1,07 / 2,10 | 121 |
+| Projecteur | 60,7 | 0,85 / 1,70 | 60,9 | 1,41 / 2,80 | 153 |
+| Carte | 60,6 | 0,71 / 1,30 | 60,6 | 1,63 / 3,10 | 138 |
+| Fenêtre du niveau 5 | 60,7 | 0,70 / 1,30 | 61,0 | 1,38 / 2,60 | 140 |
+| Partie | 60,5 | 0,61 / 1,00 | 60,5 | 1,35 / 2,70 | 136 |
+| Coups | 60,2 | 0,61 / 1,10 | 60,5 | 1,42 / 2,70 | 137 |
+| Défilement de la carte | 60,4 | 0,88 / 1,60 | 60,5 | 1,91 / 3,30 | 144 |
+
+Tous les écrans passent de 30 à 60 images par seconde. Une image entre deux pas ne construit pas de commandes : les Ko par image baissent de moitié, et le débit d'allocation par seconde ne change presque pas. Restent à mesurer : un téléphone modeste, et un écran à 120 Hz.
+
 ## Questions ouvertes
 
 - **Quels téléphones ?** Il faut au moins un téléphone Android modeste, et si possible un iPhone. Le compteur `?perf` du plan permet de mesurer sur l'appareil.

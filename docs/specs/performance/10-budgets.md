@@ -79,7 +79,7 @@ La page reçoit un seul rappel `requestAnimationFrame` par rafraîchissement de 
 
 `{#html5.perf::no-identical-frame}`
 
-Le jeu rend au plus 30 images par seconde, à 60 Hz comme à 120 Hz : une par pas du jeu (`html5.h2d::loop-at-stage-rate`). Vérifié en Node avec des horodatages simulés, car l'écran de la CI a sa propre fréquence.
+La boucle du jeu tourne au plus 30 fois par seconde, à 60 Hz comme à 120 Hz : un pas du jeu chaque fois (`html5.h2d::loop-at-stage-rate`). Entre deux pas, l'écran reçoit une image seulement si une tuile a bougé au dernier pas (`html5.h2d::draw-between-steps`) : un écran immobile rend 30 images par seconde, un écran qui bouge en rend autant que l'écran en affiche. Vérifié en Node avec des horodatages simulés, car l'écran de la CI a sa propre fréquence.
 
 ## Peu de déchets par image
 

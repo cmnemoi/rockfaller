@@ -68,6 +68,8 @@ Si aucune commande ne bouge entre les deux pas, la couche ne redessine pas : un 
 
 ## Lots
 
+Les trois lots sont faits : `cmnemoi/h3d` `0.2.0`, épinglé par `libs.hxml` seulement. Le build Flash reste sur `0.1.1`, à 30 images par seconde. Mesures : `08-audit.md`.
+
 1. Les commandes gardent leur place précédente (`placement-follows-its-owner`, `new-or-jumping-tile-snaps`). Le rendu ne change pas encore.
 2. La boucle et le moteur dessinent entre deux pas (`draw-between-steps`).
 3. Le jeu prend le nouveau commit du fork ; les budgets et l'audit suivent.
