@@ -48,7 +48,7 @@ Un geyser au repos montre un demi-cercle d'eau sur le bord gauche ou droit, à l
 
 L'extraction produit, pour chaque niveau qui a une mécanique, une planche d'images (`review_mechanics.py`) : chaque zone de brouillard, le plus de lave visible, et le départ avec ses geysers, les cases détectées entourées, et l'ordre des zones dans la vidéo. Une erreur se corrige dans `overrides.json`, avec la raison (`why`).
 
-Revue du 29 novembre 2026 : les 93 niveaux avec une mécanique ont été vérifiés. 8 corrections : faux brouillard aux niveaux 67 et 85, zones complétées aux niveaux 100, 108, 110, 118, 136 et 143.
+Revue du 29 novembre 2026 : les 93 niveaux avec une mécanique ont été vérifiés. 10 corrections : faux brouillard aux niveaux 67 et 85, zones complétées aux niveaux 100, 108, 110, 118, 136 et 143. Les zones des niveaux 163 et 175 viennent d'une lecture de la vidéo à l'œil : au 163, le brouillard est pâle sur la glace ; au 175, il partage les 4 lignes du bas avec la lave.
 
 ## Critères d'acceptation
 
@@ -69,4 +69,3 @@ Revue du 29 novembre 2026 : les 93 niveaux avec une mécanique ont été vérifi
 - La colonne où la lave monte : le jeu la tire au hasard.
 - Les parties perdues : seule la partie gagnée de chaque niveau est lue. Elle montre déjà toutes les zones de brouillard, car elles reviennent à chaque cycle.
 - Une zone de brouillard qui n'apparaît jamais dans la partie filmée, par exemple si le niveau est gagné avant. Elle reste inconnue.
-- Les cases exactes des zones pâles ou mêlées à la lave : au niveau 163, le brouillard en diagonales passe sur la glace ; au niveau 175, il partage les 4 lignes du bas avec la lave. Leurs zones sont approchées, à reprendre si quelqu'un a une meilleure vidéo.
