@@ -19,6 +19,7 @@ Une spec par sujet, rangée par thème. Le numéro donne l'ordre dans lequel les
 | 13 | 2026-11-28 | [Organisation du dépôt](project/13-repository-layout.md) |
 | 14 | 2026-11-28 | [Version installable et hors ligne](site/14-pwa.md) |
 | 15 | 2026-11-29 | [Mécaniques des niveaux : lave, brouillard, geysers](levels/15-mechanics.md) |
+| 16 | 2026-11-29 | [Images interpolées](performance/16-interpolated-frames.md) |
 
 ## Thèmes
 
