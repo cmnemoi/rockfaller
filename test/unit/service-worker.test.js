@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { precacheList } from "../../tools/write-service-worker.mjs";
+import { precacheList } from "../../tools/write-service-worker.js";
 
 async function siteWith(files) {
   const site = await mkdtemp(join(tmpdir(), "site-"));

@@ -1,6 +1,7 @@
 {
   "name": "rockfaller",
   "private": true,
+  "type": "module",
   "description": "PixiJS for the JS build, and the test tools and dev server.",
   "devDependencies": {
     "@playwright/test": "1.65.0",

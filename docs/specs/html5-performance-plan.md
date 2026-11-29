@@ -28,8 +28,8 @@ Chaque lot écrit ses règles dans la spec **avant** ses tests.
 | Chemin | Rôle |
 |---|---|
 | `html5/perf-meter.js` | Les compteurs (WebGL, PixiJS, `requestAnimationFrame`) et l'affichage `?perf`. Inactif sans `?perf` dans l'adresse. |
-| `tools/perf.mjs` | La sonde : parcours Playwright, mesures, profil CPU, allocations. |
-| `html5/test/perf-budget.spec.mjs` | Les tests de budget, sur la vraie page du jeu. |
+| `tools/perf.js` | La sonde : parcours Playwright, mesures, profil CPU, allocations. |
+| `html5/test/perf-budget.spec.js` | Les tests de budget, sur la vraie page du jeu. |
 | `html5/src/Demo.hx` | La page de démo gagne un banc de couleurs pour les tests de parité. |
 | `html5/src/PixiRenderer.hx` | Teinte native, greffon de couleur. |
 | `html5/src/ColorMatrixBatch.hx` | Le greffon de lot PixiJS : matrice de couleur par sprite. |
@@ -48,7 +48,7 @@ Règles (`html5-performance-budgets.md`) :
 - `html5.perf::meter-off-by-default` : sans `?perf` dans l'adresse, le compteur ne s'installe pas et la page ne change pas. Avec `?perf`, il compte par image : appels GPU, changements de cible de rendu, sprites filtrés et masqués, programmes liés, envois de textures, rappels `requestAnimationFrame`, temps JS. Il affiche, deux fois par seconde, les images rendues par seconde et ces comptes. Il les expose dans `window.rockfallerPerf`.
 - La spec liste aussi tous les budgets des lots 1 à 8, avec leur lot. Ils sont rouges, sauf ceux déjà tenus.
 
-Tests d'abord (`perf-budget.spec.mjs`) :
+Tests d'abord (`perf-budget.spec.js`) :
 
 - Sans `?perf`, la page n'a ni affichage, ni `window.rockfallerPerf`.
 - Avec `?perf`, après 2 s, le compteur a vu des images, et des appels GPU dans chacune.
@@ -56,7 +56,7 @@ Tests d'abord (`perf-budget.spec.mjs`) :
 Changement :
 
 - `html5/perf-meter.js`, chargé en premier par `game.html`. C'est le code d'instrumentation de la sonde de l'audit, sorti dans un fichier. Il pose ses crochets sur les prototypes WebGL et sur `PIXI.Renderer.prototype.render` avant la création du renderer.
-- `tools/perf.mjs` : les parcours de l'audit (tutoriel, projecteur, carte, défilement, fenêtre de niveau, partie, coups). La sauvegarde « niveau 5 » est écrite dans le script. Options : CPU ralenti, nombre d'unités de texture, temps GPU par `EXT_disjoint_timer_query_webgl2`. Sortie : un JSON et un tableau Markdown, à coller dans l'audit.
+- `tools/perf.js` : les parcours de l'audit (tutoriel, projecteur, carte, défilement, fenêtre de niveau, partie, coups). La sauvegarde « niveau 5 » est écrite dans le script. Options : CPU ralenti, nombre d'unités de texture, temps GPU par `EXT_disjoint_timer_query_webgl2`. Sortie : un JSON et un tableau Markdown, à coller dans l'audit.
 - Tâche `mise run perf`, hors de `mise run test` et hors CI : elle mesure des durées.
 
 Vérification : `mise run perf` redonne les chiffres de l'audit, à 10 % près. Sur un téléphone, `/pixi/game.html?perf` affiche les compteurs.

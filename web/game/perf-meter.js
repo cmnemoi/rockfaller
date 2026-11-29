@@ -1,7 +1,7 @@
 // The performance meter of the game page: off unless the address has ?perf (html5.perf::meter-off-by-default).
 // Loaded before PixiJS, it counts per rendered frame what costs: draw calls, render target switches, filters,
 // masks, linked programs, texture uploads, requestAnimationFrame callbacks. It shows them twice a second and
-// exposes them in window.rockfallerPerf, for the tests and tools/perf.mjs.
+// exposes them in window.rockfallerPerf, for the tests and tools/perf.js.
 (() => {
   if (!new URLSearchParams(location.search).has('perf')) return;
 

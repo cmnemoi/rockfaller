@@ -53,7 +53,7 @@ run = [
 description = "Run the game's unit tests: test.hxml (utest, run by Node), then the page scripts' (node --test)"
 run = [
   "haxe test.hxml",
-  "node --test 'test/unit/*.test.mjs'",
+  "node --test 'test/unit/*.test.js'",
 ]
 
 [tasks.test]
@@ -65,7 +65,7 @@ description = "Assemble the web version in dist/web: the game (build.hxml), its 
 run = [
   "bash tools/build-web.sh",
   "haxe build.hxml",
-  "node tools/write-service-worker.mjs",
+  "node tools/write-service-worker.js",
 ]
 
 [tasks.serve]
@@ -75,7 +75,7 @@ run = "npx vite"
 
 [tasks.perf]
 description = "Measure the game's screens in Chrome on the real GPU (not in CI: durations vary): run `mise run web` first. Options: --throttle 4, --texture-units 8, --gpu-time"
-run = "node tools/perf.mjs"
+run = "node tools/perf.js"
 
 [tasks."test:site"]
 description = "Check the built site in headless Chrome, with the demo page at /demo/: run `mise run web` first"

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { installOffer } from "../../web/game/install.mjs";
+import { installOffer } from "../../web/game/install.js";
 
 const BROWSER = { installed: false, ios: false, promptReady: false, closed: false };
 

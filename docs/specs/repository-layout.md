@@ -27,7 +27,7 @@ res/
   sfx/  lang/  fonts/
   data/            levels.json, data.cdb, loot.json, goals.* (gardés pour plus tard)
 test/
-  unit/            tests du jeu (ex-tools/*Check.hx, avec utest ; web/language.test.mjs)
+  unit/            tests du jeu (ex-tools/*Check.hx, avec utest ; web/language.test.js)
   e2e/             tests Playwright (ex-html5/test)
 web/
   flash/           la page Flash (ex-web)

@@ -125,7 +125,7 @@ Fait le 28 novembre 2026, sur le PC qui a les accès Ansible :
 
 Puis, par toi : `apps.yml` et `bootstrap.yml` appliqués (le rôle `ssh` de `bootstrap.yml` ajoute l'utilisateur de l'appli à `AllowUsers` de sshd : à refaire pour toute nouvelle appli), et `my-vps` poussé.
 
-Le site tourne sur https://rockfaller.cmnemoi.com depuis le 28 novembre 2026. nginx ne connaissait pas `.mjs` : `nginx/types.conf` le déclare en `text/javascript`, sinon le navigateur refuse le module de la page Flash.
+Le site tourne sur https://rockfaller.cmnemoi.com depuis le 28 novembre 2026. nginx ne connaît ni `.mjs` ni `.webmanifest`, et le navigateur refuse un module servi sous un autre type. Les scripts sont donc en `.js` (`package.json` déclare `"type": "module"`) et le manifeste en `.json` : nginx sert tout avec ses types d'origine, sans configuration.
 
 ### 6. Le devcontainer — fait
 

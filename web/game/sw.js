@@ -1,5 +1,5 @@
 // The game's service worker: it keeps every file of the game, so the game starts and plays offline (docs/specs/pwa.md).
-// tools/write-service-worker.mjs writes VERSION and PRECACHE above this line, from the built site.
+// tools/write-service-worker.js writes VERSION and PRECACHE above this line, from the built site.
 // The game has no server: unlike a site, nothing here goes to the network once a version is kept.
 
 const CACHE_PREFIX = "rockfaller-";

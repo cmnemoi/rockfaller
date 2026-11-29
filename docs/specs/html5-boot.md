@@ -1,6 +1,6 @@
 # Démarrage du jeu en JS : progression et ressources
 
-Partie de l'étape 4 de [`html5-migration.md`](html5-migration.md). Ces règles existaient dans le code et les tests (`tools/BootCheck.hx`, `html5/test/game.spec.mjs`, et `tests/AssetTest.hx` de `cmnemoi/mt`) sans spec : l'audit [`html5-performance.md`](html5-performance.md) a relevé cette dérive. Cette spec les écrit telles que les tests les vérifient.
+Partie de l'étape 4 de [`html5-migration.md`](html5-migration.md). Ces règles existaient dans le code et les tests (`tools/BootCheck.hx`, `html5/test/game.spec.js`, et `tests/AssetTest.hx` de `cmnemoi/mt`) sans spec : l'audit [`html5-performance.md`](html5-performance.md) a relevé cette dérive. Cette spec les écrit telles que les tests les vérifient.
 
 ## Pourquoi
 
@@ -54,7 +54,7 @@ Compilés en JS, lancés par Node : `BootCheck` ici pour la progression et le ma
 - Étant donné `data/loot.json` chargé, alors il se lit en texte et en octets, accents gardés ; un texte non chargé échoue en nommant son chemin.
 - Étant donné `assets/BenchNine-Regular.ttf` chargée, alors `openfl.Assets.getFont` donne la famille `BenchNine`.
 
-Playwright (`game.spec.mjs`) :
+Playwright (`game.spec.js`) :
 
 - Étant donné la page du jeu, alors elle charge ses ressources, puis démarre sans erreur JavaScript.
 

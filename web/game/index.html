@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://rockfaller.cmnemoi.com/icons/og.png">
 <meta name="twitter:card" content="summary">
 <!-- The application: its manifest, and what iOS reads instead of it. -->
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#05060b">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -120,10 +120,10 @@
 <script src="perf-meter.js"></script>
 <script src="pixi.min.js"></script>
 <script type="module">
-  import { chooseLanguage } from "./language.mjs";
-  import { startOnLatestVersion } from "./service-worker.mjs";
-  import { offerInstall } from "./install.mjs";
-  import { keepTheSave } from "./keep-save.mjs";
+  import { chooseLanguage } from "./language.js";
+  import { startOnLatestVersion } from "./service-worker.js";
+  import { offerInstall } from "./install.js";
+  import { keepTheSave } from "./keep-save.js";
 
   const PAGE_TEXTS = {
     fr: { play: "Jouer", source: "Code source", licence: "Licence", languages: "Langue", licensed: "sous licence", port: "Portage HTML5 avec" },

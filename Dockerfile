@@ -38,7 +38,6 @@ USER root
 RUN apk upgrade --no-cache
 USER 101
 
-COPY nginx/types.conf /etc/nginx/conf.d/types.conf
 COPY --from=build /rockfaller/dist/web /usr/share/nginx/html
 
 EXPOSE 8080

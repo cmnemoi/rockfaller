@@ -1,6 +1,6 @@
 // The performance probe (mise run perf): plays the audit's screens in Chrome on the real GPU, and measures each one
 // with the page's ?perf meter, a CPU profile and a heap sampling. Durations vary with the machine: not run in CI.
-// Usage: node tools/perf.mjs [--throttle 4] [--texture-units 8] [--gpu-time]
+// Usage: node tools/perf.js [--throttle 4] [--texture-units 8] [--gpu-time]
 // See docs/specs/html5-performance.md (the audit) and html5-performance-budgets.md.
 import { chromium } from '@playwright/test';
 import { spawn } from 'node:child_process';
