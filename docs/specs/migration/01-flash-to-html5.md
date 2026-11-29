@@ -119,9 +119,9 @@ Un sprite pris dans un atlas n'affiche aucun pixel de ses voisins, même réduit
 
 Chaque étape est publiable seule. Chaque étape a sa propre spec quand elle commence.
 
-1. **Page PixiJS minimale** — [`html5-first-pixi-page.md`](html5-first-pixi-page.md).
-2. **Mesure, puis la SpriteLib sur PixiJS** — [`html5-spritelib-on-pixi.md`](html5-spritelib-on-pixi.md).
-   - L'essai de compilation a produit [`html5-inventory.md`](html5-inventory.md). Cet inventaire remplace les estimations de cette spec.
+1. **Page PixiJS minimale** — [`02-first-pixi-page.md`](02-first-pixi-page.md).
+2. **Mesure, puis la SpriteLib sur PixiJS** — [`05-spritelib-on-pixi.md`](05-spritelib-on-pixi.md).
+   - L'essai de compilation a produit [`04-inventory.md`](04-inventory.md). Cet inventaire remplace les estimations de cette spec.
    - La couche `h2d` commence (`html5/src/h2d`). La page joue l'animation `gripAnim` avec les vrais `BLib` et `HSprite`. La grille d'un niveau demandait presque tout le jeu : elle n'est plus la cible.
 3. **Reste de la couche `h2d`.** Les classes de l'inventaire, une par commit, chacune avec un test.
 4. **Le vrai client en Haxe 4.** Un fichier à la fois. Chaque usage de `flash.*` et d'`openfl.*` suit un Parallel Change (son, stockage, événements, préchargeur). Le script de captures de parité commence avec le premier écran réel, l'accueil.

@@ -1,4 +1,4 @@
-# The Flash build's libraries, every version pinned (docs/specs/packaging.md), for tools/build-flash.sh only:
+# The Flash build's libraries, every version pinned (docs/specs/project/12-packaging.md), for tools/build-flash.sh only:
 # `haxelib install libs-flash.hxml --always --skip-dependencies`. No library installs its own dependencies.
 -lib openfl:3.6.1
 -lib lime:2.9.1

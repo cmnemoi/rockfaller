@@ -1,6 +1,6 @@
 # Plan d'implémentation : migration HTML5
 
-Ce plan suit [`html5-migration.md`](html5-migration.md). L'étape 1 est détaillée commit par commit. Les étapes suivantes restent au niveau des lots : chacune aura son détail quand elle commencera.
+Ce plan suit [`01-flash-to-html5.md`](01-flash-to-html5.md). L'étape 1 est détaillée commit par commit. Les étapes suivantes restent au niveau des lots : chacune aura son détail quand elle commencera.
 
 Règle de chaque commit : le build Flash, le build JS et `mise run test` passent, avant et après.
 
@@ -19,7 +19,7 @@ Le code du jeu (`client/client/src`) ne bouge pas : le build JS l'ajoutera à so
 
 ## Étape 1 : page PixiJS minimale
 
-Spec : [`html5-first-pixi-page.md`](html5-first-pixi-page.md).
+Spec : [`02-first-pixi-page.md`](02-first-pixi-page.md).
 
 ### Commit 1.1 : la lecture des atlas devient une fonction pure (Haxe 3)
 
@@ -81,7 +81,7 @@ Vérification dans Chrome, en local (`mise run serve`), puis sur le site déploy
 
 ### Étape 2 : mesure, puis la SpriteLib sur PixiJS
 
-Spec : [`html5-spritelib-on-pixi.md`](html5-spritelib-on-pixi.md). Inventaire : [`html5-inventory.md`](html5-inventory.md) (fait).
+Spec : [`05-spritelib-on-pixi.md`](05-spritelib-on-pixi.md). Inventaire : [`04-inventory.md`](04-inventory.md) (fait).
 
 Méthode Mikado : le but est que la page joue `gripAnim` avec les vrais `BLib` et `HSprite`. Le compilateur Haxe 4 vers JS donne les prérequis un par un. Chaque prérequis devient un commit, dans l'ordre des feuilles vers le but.
 

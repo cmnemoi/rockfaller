@@ -1,6 +1,6 @@
 # Page PixiJS minimale
 
-Étape 1 de [`html5-migration.md`](html5-migration.md).
+Étape 1 de [`01-flash-to-html5.md`](01-flash-to-html5.md).
 
 ## Pourquoi
 
@@ -52,7 +52,7 @@ Si on demande un nom qui n'existe pas dans l'atlas, la recherche échoue avec un
 
 La page `/pixi/` affiche le sprite `animalDuck` de `assets1` dans un canevas de 640 × 768 px, la taille du jeu Flash. Le sprite est dessiné à sa place dans son cadre de 98 × 98 px, sans déformation.
 
-Depuis l'étape 2, le canard passe par la SpriteLib (`HSprite`) et la couche `h2d` : voir [`html5-spritelib-on-pixi.md`](html5-spritelib-on-pixi.md).
+Depuis l'étape 2, le canard passe par la SpriteLib (`HSprite`) et la couche `h2d` : voir [`05-spritelib-on-pixi.md`](05-spritelib-on-pixi.md).
 
 ### Un atlas qui ne charge pas donne une erreur visible
 
@@ -62,13 +62,13 @@ Si l'image ou le XML de l'atlas ne charge pas, la page affiche un message d'erre
 
 ### Les sprites de l'atlas ne bavent pas
 
-`{#html5::atlas-no-bleeding}` (règle de [`html5-migration.md`](html5-migration.md))
+`{#html5::atlas-no-bleeding}` (règle de [`01-flash-to-html5.md`](01-flash-to-html5.md))
 
 Les textures des atlas sont chargées sans mipmaps. Dans PixiJS 6, une texture de 2048 × 2048 px a des mipmaps par défaut.
 
 ### La version Flash ne change pas
 
-`{#html5::flash-stays-until-parity}` (règle de [`html5-migration.md`](html5-migration.md))
+`{#html5::flash-stays-until-parity}` (règle de [`01-flash-to-html5.md`](01-flash-to-html5.md))
 
 La page d'accueil du site sert toujours la version Ruffle. La CI construit encore le SWF avec Haxe 3.2.1 et réussit.
 

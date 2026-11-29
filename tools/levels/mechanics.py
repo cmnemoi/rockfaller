@@ -1,7 +1,7 @@
 # /// script
 # dependencies = ["numpy", "opencv-python-headless"]
 # ///
-"""Finds the mechanics the start frame alone cannot tell: lava, fog and geysers (docs/specs/level-mechanics.md).
+"""Finds the mechanics the start frame alone cannot tell: lava, fog and geysers (docs/specs/levels/15-mechanics.md).
 
 Lava and fog show up during the game, so they are read on samples of the whole won attempt,
 taken by scan_mechanics.py. A sample keeps, per cell, its share of orange pixels and its sharpness,

@@ -22,7 +22,7 @@ if ! haxelib list | grep -q '^format:.*3.2.1'; then
   haxelib install format 3.2.1
 fi
 
-# h3d and hxsl come from cmnemoi's forks, which carry the fixes this build used to patch in (docs/specs/packaging.md).
+# h3d and hxsl come from cmnemoi's forks, which carry the fixes this build used to patch in (docs/specs/project/12-packaging.md).
 
 args=(haxelib run openfl update project.xml flash)
 [ "$mode" = debug ] && args+=( -debug )

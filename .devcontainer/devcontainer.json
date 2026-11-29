@@ -1,5 +1,5 @@
 {
-  // A backup to mise on your own machine (docs/specs/packaging.md, step 6): the image's tools stage, with Haxe 4.3.7,
+  // A backup to mise on your own machine (docs/specs/project/12-packaging.md, step 6): the image's tools stage, with Haxe 4.3.7,
   // Neko, Node and the game's libraries. Linux x86-64, the only platform mise.toml names archives for on Linux.
   "name": "Rockfaller",
   "build": {

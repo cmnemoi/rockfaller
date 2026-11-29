@@ -1,6 +1,6 @@
 # Plan d'implémentation : performances de la version PixiJS
 
-Ce plan suit l'audit [`html5-performance.md`](html5-performance.md). Il corrige ses 7 problèmes en 9 lots, du plus rentable au plus incertain.
+Ce plan suit l'audit [`08-audit.md`](08-audit.md). Il corrige ses 7 problèmes en 9 lots, du plus rentable au plus incertain.
 
 ## Principes
 
@@ -15,11 +15,11 @@ Ce plan suit l'audit [`html5-performance.md`](html5-performance.md). Il corrige 
 
 | Spec | Règles |
 |---|---|
-| `html5-performance-budgets.md` (créée au lot 0) | Les budgets observables : compteur, passes de rendu, programmes, boucle, déchets, mémoire du son, envois de textures |
-| [`html5-h2d-layer.md`](html5-h2d-layer.md), section « Couleur et modes de fusion » | Comment la couleur est dessinée : teinte native, matrice dans le lot |
-| [`html5-h2d-layer.md`](html5-h2d-layer.md), nouvelles sections | Shaders prêts, réglages du renderer, cadence de la boucle |
-| [`html5-sound.md`](html5-sound.md) | Les musiques non gardées décodées |
-| [`html5-boot.md`](html5-boot.md) (créée en avance) | Les règles `html5.boot::*` et `html5.assets::*` déjà citées par le code, et l'envoi des textures |
+| `10-budgets.md` (créée au lot 0) | Les budgets observables : compteur, passes de rendu, programmes, boucle, déchets, mémoire du son, envois de textures |
+| [`../migration/06-h2d-layer.md`](../migration/06-h2d-layer.md), section « Couleur et modes de fusion » | Comment la couleur est dessinée : teinte native, matrice dans le lot |
+| [`../migration/06-h2d-layer.md`](../migration/06-h2d-layer.md), nouvelles sections | Shaders prêts, réglages du renderer, cadence de la boucle |
+| [`../migration/07-sound.md`](../migration/07-sound.md) | Les musiques non gardées décodées |
+| [`../migration/11-boot.md`](../migration/11-boot.md) (créée en avance) | Les règles `html5.boot::*` et `html5.assets::*` déjà citées par le code, et l'envoi des textures |
 
 Chaque lot écrit ses règles dans la spec **avant** ses tests.
 
@@ -43,7 +43,7 @@ Chaque lot écrit ses règles dans la spec **avant** ses tests.
 
 **But.** Mesurer pareil partout : en CI, sur cette machine et sur un téléphone.
 
-Règles (`html5-performance-budgets.md`) :
+Règles (`10-budgets.md`) :
 
 - `html5.perf::meter-off-by-default` : sans `?perf` dans l'adresse, le compteur ne s'installe pas et la page ne change pas. Avec `?perf`, il compte par image : appels GPU, changements de cible de rendu, sprites filtrés et masqués, programmes liés, envois de textures, rappels `requestAnimationFrame`, temps JS. Il affiche, deux fois par seconde, les images rendues par seconde et ces comptes. Il les expose dans `window.rockfallerPerf`.
 - La spec liste aussi tous les budgets des lots 1 à 8, avec leur lot. Ils sont rouges, sauf ceux déjà tenus.
@@ -67,7 +67,7 @@ Vérification : `mise run perf` redonne les chiffres de l'audit, à 10 % près. 
 
 Règles :
 
-- `html5.h2d.color::multiplied-color-as-tint` (`html5-h2d-layer.md`) : une couleur qui multiplie seulement chaque canal, par un facteur entre 0 et 1, est dessinée par la teinte et l'alpha de PixiJS, sans filtre.
+- `html5.h2d.color::multiplied-color-as-tint` (`../migration/06-h2d-layer.md`) : une couleur qui multiplie seulement chaque canal, par un facteur entre 0 et 1, est dessinée par la teinte et l'alpha de PixiJS, sans filtre.
 - `html5.perf::no-render-pass-on-menus` : sur la carte et sur la fenêtre de niveau, aucune image ne change de cible de rendu, et aucun sprite n'a de filtre.
 
 Tests d'abord :
@@ -105,7 +105,7 @@ Si une réponse est non, le lot passe au **repli** : un `PIXI.Mesh` par drawable
 
 Règles :
 
-- `html5.h2d.color::color-matrix-in-batch` (`html5-h2d-layer.md`) : une matrice de couleur qui n'est pas une teinte s'applique à chaque pixel dans le shader de lot, avant le mélange, comme le `DrawableShader` du fork. Le shader lit la texture, enlève la prémultiplication, applique la matrice et le décalage, borne le résultat entre 0 et 1, puis prémultiplie.
+- `html5.h2d.color::color-matrix-in-batch` (`../migration/06-h2d-layer.md`) : une matrice de couleur qui n'est pas une teinte s'applique à chaque pixel dans le shader de lot, avant le mélange, comme le `DrawableShader` du fork. Le shader lit la texture, enlève la prémultiplication, applique la matrice et le décalage, borne le résultat entre 0 et 1, puis prémultiplie.
 - `html5.perf::no-render-pass-in-game` : au tutoriel, en partie et pendant les coups, aucune image ne change de cible de rendu, sauf pour le masque du projecteur (2 changements par sprite masqué). Une image fait au plus 15 appels GPU.
 
 Tests d'abord :
@@ -134,7 +134,7 @@ Risques :
 
 Règles :
 
-- `html5.h2d::shaders-ready-before-play` (`html5-h2d-layer.md`) : pendant le chargement, le moteur dessine une fois chaque cas de rendu (lot normal, greffon de couleur, masque) dans une petite `RenderTexture`, puis la libère.
+- `html5.h2d::shaders-ready-before-play` (`../migration/06-h2d-layer.md`) : pendant le chargement, le moteur dessine une fois chaque cas de rendu (lot normal, greffon de couleur, masque) dans une petite `RenderTexture`, puis la libère.
 - `html5.perf::no-shader-while-playing` : après la première image du jeu, aucun programme n'est lié, jusqu'au projecteur du tutoriel compris.
 
 Tests d'abord : budget rouge, `html5.perf::no-shader-while-playing` (aujourd'hui : 2 programmes, 378 ms).
@@ -149,7 +149,7 @@ Décision prise : le masque PixiJS reste. Un seul sprite est masqué ; lire l'`a
 
 Règles :
 
-- `html5.h2d::renderer-settings` (`html5-h2d-layer.md`) : le renderer n'a pas de gestionnaire d'interaction PixiJS ; il garde ses textures, comme `NoTextureGC` (ramasse-miettes de textures en manuel) ; son canvas est opaque.
+- `html5.h2d::renderer-settings` (`../migration/06-h2d-layer.md`) : le renderer n'a pas de gestionnaire d'interaction PixiJS ; il garde ses textures, comme `NoTextureGC` (ramasse-miettes de textures en manuel) ; son canvas est opaque.
 - `html5.perf::one-loop` : la page reçoit un seul rappel `requestAnimationFrame` par image.
 
 Tests d'abord :
@@ -166,7 +166,7 @@ Risque : Safari sur iOS ignorait autrefois le canvas opaque. Sans effet visible,
 
 Règles :
 
-- `html5.h2d::loop-at-stage-rate` (`html5-h2d-layer.md`) : `hxd.System.setLoop` appelle la boucle du jeu au plus 30 fois par seconde, comme `ENTER_FRAME` à la cadence de la scène Flash. Sur un écran plus lent que 30 Hz, il l'appelle à chaque image. Une petite tolérance absorbe l'irrégularité des horodatages de `requestAnimationFrame`.
+- `html5.h2d::loop-at-stage-rate` (`../migration/06-h2d-layer.md`) : `hxd.System.setLoop` appelle la boucle du jeu au plus 30 fois par seconde, comme `ENTER_FRAME` à la cadence de la scène Flash. Sur un écran plus lent que 30 Hz, il l'appelle à chaque image. Une petite tolérance absorbe l'irrégularité des horodatages de `requestAnimationFrame`.
 - `html5.perf::no-identical-frame` : à 60 Hz comme à 120 Hz, le jeu rend 30 images par seconde, à 1 près.
 
 Tests d'abord (Node, `H2dCheck`, horodatages simulés) :
@@ -189,7 +189,7 @@ Fait après le lot 2, car il change les données que lit le greffon.
 Règles :
 
 - `html5.perf::little-garbage-per-frame` : une image rendue alloue au plus 100 Ko en moyenne, au tutoriel, sur la carte et en partie. Aujourd'hui : environ 1 070 Ko.
-- `html5.h2d::commands-reused` (`html5-h2d-layer.md`) : `RenderContext` réutilise ses commandes d'une image à l'autre ; la couleur d'un drawable est calculée une fois par image, et chaque tuile ne garde que son multiplicateur (couleur de sommet et alpha).
+- `html5.h2d::commands-reused` (`../migration/06-h2d-layer.md`) : `RenderContext` réutilise ses commandes d'une image à l'autre ; la couleur d'un drawable est calculée une fois par image, et chaque tuile ne garde que son multiplicateur (couleur de sommet et alpha).
 
 Tests d'abord :
 
@@ -229,7 +229,7 @@ Un essai de A sur une branche jetable : les deux musiques en boucle, dans Chrome
 
 Règles :
 
-- `html5.sound::music-not-kept-decoded` (`html5-sound.md`) : selon le choix, en flux, ou une seule musique décodée à la fois.
+- `html5.sound::music-not-kept-decoded` (`../migration/07-sound.md`) : selon le choix, en flux, ou une seule musique décodée à la fois.
 - `html5.perf::sound-memory` : au démarrage, au plus 65 Mo de sons décodés avec A, ou 145 Mo avec B (moitié moins pour les bruitages à 24 kHz). Aujourd'hui : 209 Mo, dont 146 Mo de musiques.
 
 Tests d'abord :
@@ -246,7 +246,7 @@ Selon le jalon A.
 
 Règles :
 
-- `html5-boot.md` existe déjà (créée en avance) : la règle s'y ajoute.
+- `../migration/11-boot.md` existe déjà (créée en avance) : la règle s'y ajoute.
 - `html5.boot::textures-sent-while-loading` : les textures sont envoyées au GPU pendant la barre de chargement. C'est toutes, ou celles du monde en cours, selon le jalon A.
 - `html5.perf::no-upload-while-playing` : aucun envoi de texture pendant le défilement de la carte ni pendant une partie.
 

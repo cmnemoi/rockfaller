@@ -1,6 +1,6 @@
 # La SpriteLib sur PixiJS
 
-Étape 2 de [`html5-migration.md`](html5-migration.md). Elle remplace l'ancienne cible « grille d'un niveau » : l'inventaire ([`html5-inventory.md`](html5-inventory.md)) a montré que cette grille demande presque tout le jeu.
+Étape 2 de [`01-flash-to-html5.md`](01-flash-to-html5.md). Elle remplace l'ancienne cible « grille d'un niveau » : l'inventaire ([`04-inventory.md`](04-inventory.md)) a montré que cette grille demande presque tout le jeu.
 
 ## Pourquoi
 

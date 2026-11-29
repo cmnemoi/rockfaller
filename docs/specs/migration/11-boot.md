@@ -1,6 +1,6 @@
 # Démarrage du jeu en JS : progression et ressources
 
-Partie de l'étape 4 de [`html5-migration.md`](html5-migration.md). Ces règles existaient dans le code et les tests (`tools/BootCheck.hx`, `html5/test/game.spec.js`, et `tests/AssetTest.hx` de `cmnemoi/mt`) sans spec : l'audit [`html5-performance.md`](html5-performance.md) a relevé cette dérive. Cette spec les écrit telles que les tests les vérifient.
+Partie de l'étape 4 de [`01-flash-to-html5.md`](01-flash-to-html5.md). Ces règles existaient dans le code et les tests (`tools/BootCheck.hx`, `html5/test/game.spec.js`, et `tests/AssetTest.hx` de `cmnemoi/mt`) sans spec : l'audit [`../performance/08-audit.md`](../performance/08-audit.md) a relevé cette dérive. Cette spec les écrit telles que les tests les vérifient.
 
 ## Pourquoi
 
@@ -60,4 +60,4 @@ Playwright (`game.spec.js`) :
 
 ## À venir
 
-Le lot 8 du plan [`html5-performance-plan.md`](html5-performance-plan.md) ajoutera ici l'envoi des textures au GPU pendant le chargement (`html5.boot::textures-sent-while-loading`), selon la mesure sur téléphone.
+Le lot 8 du plan [`../performance/09-plan.md`](../performance/09-plan.md) ajoutera ici l'envoi des textures au GPU pendant le chargement (`html5.boot::textures-sent-while-loading`), selon la mesure sur téléphone.

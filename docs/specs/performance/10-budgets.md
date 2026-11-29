@@ -1,6 +1,6 @@
 # Budgets de performance de la version PixiJS
 
-Les règles observables qui gardent la version PixiJS rapide. Elles viennent de l'audit [`html5-performance.md`](html5-performance.md) ; le plan [`html5-performance-plan.md`](html5-performance-plan.md) dit quel lot rend chacune vraie.
+Les règles observables qui gardent la version PixiJS rapide. Elles viennent de l'audit [`08-audit.md`](08-audit.md) ; le plan [`09-plan.md`](09-plan.md) dit quel lot rend chacune vraie.
 
 ## Pourquoi
 

@@ -1,4 +1,4 @@
-# The site, built and served (docs/specs/packaging.md, step 5).
+# The site, built and served (docs/specs/project/12-packaging.md, step 5).
 # Build: the game (Haxe 4.3.7, PixiJS) and its page, with the tools and libraries mise.toml and libs.hxml pin.
 # mise.toml names Haxe's and Neko's archives for x86-64 Linux only: build it for linux/amd64
 # (docker build --platform linux/amd64; the CI and the devcontainer do).

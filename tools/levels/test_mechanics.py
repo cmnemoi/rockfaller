@@ -1,7 +1,7 @@
 # /// script
 # dependencies = ["numpy", "opencv-python-headless"]
 # ///
-"""Checks the detection of lava, fog and geysers (docs/specs/level-mechanics.md)."""
+"""Checks the detection of lava, fog and geysers (docs/specs/levels/15-mechanics.md)."""
 from pathlib import Path
 
 import cv2

@@ -78,7 +78,7 @@ Avant `mt` : la SpriteLib de `mt` utilise `h2d`, et les tests de `mt` en JS ont 
 
 
 - Branche `rockfaller` de `cmnemoi/h3d`, depuis `59f9205`. Les 19 fichiers masqués deviennent des changements dans les fichiers du fork, sous `#if pixijs` là où Flash et JS diffèrent. `PixiRenderer` et `ColorMatrixBatch` y entrent. `FlashDefaults` aussi, par `extraParams.hxml`. Dépend de `pixi-haxe`.
-- `H2dCheck` et la spec `html5-h2d-layer.md` y passent ; les tests réécrits avec utest.
+- `H2dCheck` et la spec `../migration/06-h2d-layer.md` y passent ; les tests réécrits avec utest.
 - Étiquette `0.1.0`. Rockfaller l'épingle, et ses deux builds le lisent.
 
 ### 3. Le dépôt `mt` — fait
@@ -100,7 +100,7 @@ Avant `mt` : la SpriteLib de `mt` utilise `h2d`, et les tests de `mt` en JS ont 
 
 ### 4. Le manifeste de Rockfaller — fait
 
-- `deps/flash.hxml` et `deps/js.hxml` (depuis : `libs-flash.hxml` et `libs-js.hxml` à la racine, installés dans un seul `.haxelib` ; voir [`repository-layout.md`](repository-layout.md)) listent toutes les bibliothèques de chaque build : version haxelib, ou dépôt git et commit (`-lib h3d:git:URL#commit`). `mise run install` les installe avec `haxelib install … --always --skip-dependencies` : chaque manifeste donne toutes les versions, dépendances indirectes comprises.
+- `deps/flash.hxml` et `deps/js.hxml` (depuis : `libs-flash.hxml` et `libs-js.hxml` à la racine, installés dans un seul `.haxelib` ; voir [`13-repository-layout.md`](13-repository-layout.md)) listent toutes les bibliothèques de chaque build : version haxelib, ou dépôt git et commit (`-lib h3d:git:URL#commit`). `mise run install` les installe avec `haxelib install … --always --skip-dependencies` : chaque manifeste donne toutes les versions, dépendances indirectes comprises.
 - Essai réussi : le haxelib de Haxe 4 remplit aussi le dépôt du build Flash, et Haxe 3.2.1 le lit. Un seul outil installe les deux builds. haxelib prend le `.haxelib` du dossier où il tourne : la tâche se place à la racine pour Flash, dans `html5/` pour JS.
 - `tools/install-deps.sh` et `html5/install-deps.sh` disparaissent. Les clés de cache de la CI suivent les manifestes.
 - PixiJS 6.0.2 vient de npm (`package.json`, vérifié par `package-lock.json`). `build-web.sh` le copie depuis `node_modules`, sans `curl` ; le fichier servi est identique à l'ancien, octet pour octet.

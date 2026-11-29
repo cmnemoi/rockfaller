@@ -1,4 +1,4 @@
-// The service worker (sw.js), seen from the page: it keeps the game playable offline (docs/specs/pwa.md).
+// The service worker (sw.js), seen from the page: it keeps the game playable offline (docs/specs/site/14-pwa.md).
 
 const SKIP_WAITING = "skipWaiting";
 /** If the waiting version does not take over by then, the game starts on the current one. */

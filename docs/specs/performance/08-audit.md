@@ -1,6 +1,6 @@
 # Performances de la version PixiJS
 
-Audit du 28 novembre 2026, sur le commit `ff186cd`. Partie de l'étape 4 de [`html5-migration.md`](html5-migration.md). Le plan qui en découle : [`html5-performance-plan.md`](html5-performance-plan.md).
+Audit du 28 novembre 2026, sur le commit `ff186cd`. Partie de l'étape 4 de [`../migration/01-flash-to-html5.md`](../migration/01-flash-to-html5.md). Le plan qui en découle : [`09-plan.md`](09-plan.md).
 
 ## En bref
 
@@ -182,7 +182,7 @@ Nuance de la sonde : le temps GPU mesuré par requête (`EXT_disjoint_timer_quer
 
 **Correction.** `hxd.System.setLoop` appelle la boucle du jeu au plus 30 fois par seconde, comme `ENTER_FRAME`. Le changement reste dans la couche : le code partagé ne bouge pas. Le canvas WebGL garde sa dernière image entre deux appels.
 
-**Hors périmètre.** À 144 Hz, les appels tombent toutes les 4 ou 5 images, donc le mouvement est un peu irrégulier. C'est déjà le cas aujourd'hui. Une interpolation entre les pas changerait le rendu du jeu : la règle de parité de [`html5-migration.md`](html5-migration.md) l'exclut.
+**Hors périmètre.** À 144 Hz, les appels tombent toutes les 4 ou 5 images, donc le mouvement est un peu irrégulier. C'est déjà le cas aujourd'hui. Une interpolation entre les pas changerait le rendu du jeu : la règle de parité de [`../migration/01-flash-to-html5.md`](../migration/01-flash-to-html5.md) l'exclut.
 
 ### 4. Environ 1 Mo de déchets par image
 
@@ -278,7 +278,7 @@ Il n'existe pas d'outil qui porte le code d'un jeu Flash vers PixiJS.
 
 ## Dérive constatée
 
-Les règles `html5.boot::*` et `html5.assets::*` étaient citées par les tests (`tools/BootCheck.hx`, `tools/AssetCheck.hx`) et par le code, mais aucun fichier de spec ne les définissait. Corrigé : [`html5-boot.md`](html5-boot.md).
+Les règles `html5.boot::*` et `html5.assets::*` étaient citées par les tests (`tools/BootCheck.hx`, `tools/AssetCheck.hx`) et par le code, mais aucun fichier de spec ne les définissait. Corrigé : [`../migration/11-boot.md`](../migration/11-boot.md).
 
 ## Suivi
 

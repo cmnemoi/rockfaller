@@ -1,6 +1,6 @@
 # Inventaire : ce que le client utilise du moteur
 
-Mesuré le 2026-11-22, à l'étape 2 de [`html5-migration.md`](html5-migration.md). Cet inventaire remplace les estimations de départ (« ~10 classes `h2d`, ~10 fichiers `flash.*` »), qui étaient trop basses.
+Mesuré le 2026-11-22, à l'étape 2 de [`01-flash-to-html5.md`](01-flash-to-html5.md). Cet inventaire remplace les estimations de départ (« ~10 classes `h2d`, ~10 fichiers `flash.*` »), qui étaient trop basses.
 
 ## Méthode et limites
 
